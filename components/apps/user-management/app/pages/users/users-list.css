@@ -1,0 +1,34 @@
+/* Users list. Semantic tokens only. */
+.um-users { display: grid; gap: var(--space-stack-md); }
+.um-users__selected { white-space: nowrap; }
+.um-users__bulk { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); }
+.um-danger-text.ds-button { color: var(--color-foreground-danger-default); }
+
+.um-panel { border: var(--border-width-sm) solid var(--color-border-neutral-subtle); border-radius: var(--radius-lg); background-color: var(--color-background-surface-default); }
+
+.um-user-cell { display: flex; align-items: center; gap: var(--space-inline-sm); min-width: 0; padding-block: var(--space-inset-xs); }
+.um-user-cell__text { display: flex; flex-direction: column; min-width: 0; }
+.um-user-cell__email { color: var(--color-foreground-neutral-subtle); font: var(--text-body-sm); letter-spacing: var(--text-body-sm-letter-spacing); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.um-users .ds-table__td { white-space: nowrap; }
+
+/* Skeleton sizes, on the space scale */
+.um-users__toolbar-skeleton { display: flex; gap: var(--space-inline-sm); }
+.um-skel-search.ds-skeleton { width: var(--size-search-width); height: var(--size-control-sm); }
+.um-skel-filter.ds-skeleton { width: calc(var(--size-control-sm) * 2.5); height: var(--size-control-sm); }
+.um-skel-check.ds-skeleton { width: var(--icon-size-md); height: var(--icon-size-md); min-height: 0; border-radius: var(--radius-sm); }
+.um-skel-search.ds-skeleton, .um-skel-filter.ds-skeleton { min-height: 0; }
+.um-user-cell__text--skeleton { gap: var(--space-stack-xs); }
+.um-skel-name.ds-skeleton { width: calc(var(--space-stack-2xl) * 2.5); }
+.um-skel-email.ds-skeleton { width: calc(var(--space-stack-2xl) * 4); }
+.um-skel-badge.ds-skeleton { width: calc(var(--size-badge-md) * 3); }
+.um-skel-text.ds-skeleton { width: calc(var(--space-stack-2xl) * 2); }
+
+/* Fewer columns on smaller screens; everything stays reachable from the profile. */
+:root[data-viewport="tablet"] .um-col-team { display: none; }
+:root[data-viewport="mobile"] .um-col-team,
+:root[data-viewport="mobile"] .um-col-active,
+:root[data-viewport="mobile"] .um-col-role,
+:root[data-viewport="mobile"] .um-col-status { display: none; }
+.um-user-cell__meta { display: none; align-items: center; gap: var(--space-inline-sm); margin-block-start: var(--space-stack-xs); color: var(--color-foreground-neutral-subtle); font: var(--text-body-sm); }
+:root[data-viewport="mobile"] .um-user-cell__meta { display: flex; }
+:root[data-viewport="mobile"] .um-user-cell__email { max-width: calc(var(--size-search-width) * 0.6); }

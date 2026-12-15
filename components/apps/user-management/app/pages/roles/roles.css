@@ -1,0 +1,7 @@
+/* Roles. Semantic tokens only. */
+.um-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-stack-lg); }
+:root[data-viewport="tablet"] .um-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root[data-viewport="mobile"] .um-roles { grid-template-columns: minmax(0, 1fr); }
+.um-role-card__body { display: grid; gap: var(--space-stack-md); }
+.um-role-card__members { display: flex; align-items: center; gap: var(--space-inline-sm); font: var(--text-body-sm); }
+.um-skel-role.ds-skeleton { height: calc(var(--size-search-width) * 0.65); }

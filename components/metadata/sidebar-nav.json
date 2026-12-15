@@ -1,0 +1,216 @@
+{
+  "name": "Sidebar nav",
+  "slug": "sidebar-nav",
+  "category": "Navigation",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "The app's primary navigation: native links in labelled groups, with the current page marked by aria-current. Collapses to an icon rail inside the app shell.",
+  "import": "import { HlmSidebarNavImports } from '@ds/helm/sidebar-nav';   // imports: [HlmSidebarNavImports]",
+  "layers": {
+    "brain": "none (helm only; links are native, routerLinkActive sets aria-current)",
+    "helm": "src/helm/sidebar-nav/",
+    "styles": "src/helm/sidebar-nav/sidebar-nav.css"
+  },
+  "anatomy": [
+    {
+      "part": "Header",
+      "description": "Product mark or workspace name.",
+      "tokens": [
+        "size.control.md"
+      ]
+    },
+    {
+      "part": "Group",
+      "description": "Named group of links with a caption label.",
+      "tokens": [
+        "text.caption.md",
+        "space.stack.xs"
+      ]
+    },
+    {
+      "part": "Item",
+      "description": "40px link with icon, label and optional meta.",
+      "tokens": [
+        "size.control.md",
+        "radius.md",
+        "text.label.md",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Current item",
+      "description": "Raised surface with a primary icon.",
+      "tokens": [
+        "color.background.surface.default",
+        "shadow.elevation.sm",
+        "color.foreground.primary.default"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "nav[hlmSidebarNav]",
+      "element": "nav",
+      "description": "The navigation landmark. Name it with aria-label.",
+      "props": []
+    },
+    {
+      "name": "hlm-sidebar-nav-header, hlm-sidebar-nav-footer",
+      "element": "—",
+      "description": "Top slot and a footer pinned to the bottom.",
+      "props": []
+    },
+    {
+      "name": "hlm-sidebar-nav-group",
+      "element": "hlm-sidebar-nav-group",
+      "description": "role=\"group\", labelled by its visible label.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Group heading. Empty for an unnamed first group."
+        }
+      ]
+    },
+    {
+      "name": "a[hlmSidebarNavItem]",
+      "element": "a",
+      "description": "A link. Mark the current page with aria-current=\"page\" (routerLinkActive ariaCurrentWhenActive=\"page\").",
+      "props": []
+    },
+    {
+      "name": "[hlmSidebarNavLabel]",
+      "element": "span",
+      "description": "The link text. Visually hidden, still read, in rail mode.",
+      "props": []
+    },
+    {
+      "name": "[hlmSidebarNavMeta]",
+      "element": "span",
+      "description": "Trailing count or badge. Hidden in rail mode.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "expanded",
+      "use": "Default: icons and labels.",
+      "tokens": {
+        "item": "size.control.md"
+      }
+    },
+    {
+      "name": "rail",
+      "use": "Inside any element with data-sidebar=\"rail\" (the app shell on tablet): icons only, centred.",
+      "tokens": {
+        "width": "size.sidebar.rail"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "hover",
+      "description": "color.background.neutral.ghost-hover, text to neutral.default."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Focus ring with spacer."
+    },
+    {
+      "name": "current",
+      "description": "aria-current=\"page\": raised surface (surface.default + shadow.elevation.sm), primary icon."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Top-level destinations of an app, in the app shell sidebar."
+    ],
+    "whenNot": [
+      "Switching views inside a page: use Tabs.",
+      "Actions: use buttons or a Dropdown Menu."
+    ],
+    "do": [
+      "Keep labels to one or two words.",
+      "Give every item an icon, so the rail stays usable.",
+      "Add tooltips with the same label in rail mode."
+    ],
+    "dont": [
+      "Don't nest more than one level.",
+      "Don't style the current item by class; set aria-current."
+    ]
+  },
+  "content": [
+    "Nouns for destinations: Users, Roles, Audit log.",
+    "Group labels in sentence case: People, Workspace."
+  ],
+  "accessibility": {
+    "role": "navigation landmark with named groups of links.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the links."
+      },
+      {
+        "keys": "Enter",
+        "action": "Follows a link."
+      }
+    ],
+    "notes": [
+      "aria-current=\"page\" tells screen readers which page is open.",
+      "Labels stay in the accessibility tree in rail mode.",
+      "In forced colors the current item gets a Highlight outline."
+    ]
+  },
+  "examples": [
+    {
+      "id": "sidebar-nav-basic",
+      "title": "Groups and current page",
+      "description": "A header, two named groups, a count and the current page.",
+      "file": "preview/examples/sidebar-nav/basic.ts"
+    },
+    {
+      "id": "sidebar-nav-rail",
+      "title": "Rail",
+      "description": "Icons only inside data-sidebar=\"rail\", with tooltips.",
+      "file": "preview/examples/sidebar-nav/rail.ts"
+    }
+  ],
+  "aiHints": [
+    "<a hlmSidebarNavItem routerLink=\"/users\" routerLinkActive ariaCurrentWhenActive=\"page\"><hlm-icon [icon]=\"phUsers\" /><span hlmSidebarNavLabel>Users</span></a>.",
+    "Wrap links in <hlm-sidebar-nav-group label=\"People\">.",
+    "In rail mode add hlmTooltipTrigger with tooltipSide=\"right\" and [tooltipDisabled] when not a rail."
+  ],
+  "tokens": [
+    "border-width.md",
+    "border-width.sm",
+    "color.background.neutral.ghost-active",
+    "color.background.neutral.ghost-hover",
+    "color.background.surface.default",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.default",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.md",
+    "motion.duration.100",
+    "motion.easing.standard",
+    "radius.md",
+    "shadow.elevation.sm",
+    "size.control.md",
+    "space.inline.sm",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.inset.xs",
+    "space.stack.lg",
+    "space.stack.xs",
+    "text.body.md",
+    "text.caption.md",
+    "text.label.md"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "nav[hlmSidebarNav] and parts"
+}

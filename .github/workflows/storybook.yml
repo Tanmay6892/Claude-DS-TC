@@ -32,7 +32,7 @@ jobs:
       - name: Check tokens and components still build
         run: |
           node ../scripts/validate.mjs
-          npm run lint:tokens
+          npm run lint:tokens   # component CSS and app CSS under apps/
           npm run typecheck
       - name: Check generated files are up to date
         # Rebuilds tokens, component docs, COMPONENTS.md and the preview site, then fails if any of them
@@ -49,6 +49,12 @@ jobs:
       # prebuild-storybook runs scripts/storybook-sync.mjs first: it fails if a component folder has no
       # metadata, and generates stories for any component that has no hand-written stories file.
       - run: npm run build-storybook
+      # The User Management prototype is published next to Storybook, at /prototypes/user-management/.
+      - name: Build the User Management prototype
+        run: |
+          npm run build:prototype
+          mkdir -p storybook-static/prototypes/user-management
+          cp -r dist/apps/user-management/browser/. storybook-static/prototypes/user-management/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: components/storybook-static

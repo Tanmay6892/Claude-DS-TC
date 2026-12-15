@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.7: User Management prototype and app patterns (2026-12-15)
+
+- **Seven new components**, same brain/helm split, semantic tokens only, each with metadata, generated docs, live examples and Storybook stories:
+  - **App shell** (Layout; brain: `BrnViewport`, `BrnAppShell`, sidebar, trigger, inert): sidebar, app bar and main landmarks. The sidebar is expanded on desktop, an icon rail on tablet and a modal drawer on mobile. Breakpoints come from the `breakpoint.md` and `breakpoint.xl` tokens at runtime, and `BrnViewport` writes `html[data-viewport="mobile|tablet|desktop"]` so any CSS can adapt without raw lengths in `@media`.
+  - **Sidebar nav** (Navigation, helm only): native links in named groups, current page from `aria-current="page"`, labels kept for screen readers in rail mode.
+  - **Page header** (Layout, helm only): breadcrumb, leading avatar, h1, description, meta and actions; actions wrap under the title on mobile.
+  - **Filter bar** (Forms; brain: `BrnFilterSearch`): search field (Escape clears, `/` focuses), filter triggers with a count chip that is part of the accessible name, a live result summary, and a selection bar for bulk actions.
+  - **Empty state** (Feedback, helm only): `empty`, `no-results` and `error`, with a status role for the last two.
+  - **Description list** (Data display, helm only): native `<dl>`, stacked or inline, columns, dividers.
+  - **Timeline** (Data display, helm only): activity and audit history with tinted icon markers and `<time datetime>`.
+- **User Management prototype** in `components/apps/user-management/`: users list (search, role/status/team filters, sorting, bulk select, pagination, row actions), invite dialog with validation, profile (details, access, activity tabs), role and permissions editor with an unsaved-changes guard, deactivate and type-to-confirm delete dialogs, toasts with Undo, loading, empty, no-results and error states, light/dark toggle, and desktop, tablet and mobile layouts. The account menu has a "Prototype data" switch for the empty, loading and error scenarios. Run it with `npm run prototype`; CI builds it and GitHub Pages serves it at `/prototypes/user-management/`.
+- **New tokens:** `size.app-bar.height` (56px), `size.sidebar.width` (248px), `size.sidebar.rail` (64px), `size.page.max-width` (1280px), `size.search.width` (320px) and `size.empty-state.max-width` (400px). 439 tokens; all 122 contrast pairs still pass.
+- **Token lint** now also checks app CSS under `components/apps/`.
+- **New icons:** `user-minus`, `user-check`, `clock-counter-clockwise`, `tray` (129 in all).
+- **Dependency:** `@angular/router` (for the prototype only; the library does not import it).
+- **Storybook:** new Components › Layout group.
+
 ## v2.6: Iconography with Phosphor Icons (2026-12-15)
 
 - **Icon** (`hlm-icon`, helm only): renders [Phosphor](https://phosphoricons.com) icons (MIT) as inline SVG with `currentColor`. Inputs: `icon` (an imported constant, tree-shakable), `name` + `weight` (needs `registerIcons()` / `provideIcons()`), `size` (`xs|sm|md|lg|xl`, bound to `icon-size.*`; unset inherits the text size) and `label` (adds `role="img"` and an accessible name; icons are `aria-hidden` otherwise).

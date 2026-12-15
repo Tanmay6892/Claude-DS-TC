@@ -1,0 +1,220 @@
+{
+  "name": "Empty state",
+  "slug": "empty-state",
+  "category": "Feedback",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "What a list, table or panel shows when it has nothing to display, and why: empty (nothing yet), no-results (filters hide everything) or error (it failed to load), each with a next step.",
+  "import": "import { HlmEmptyStateImports } from '@ds/helm/empty-state';   // imports: [HlmEmptyStateImports]",
+  "layers": {
+    "brain": "none (helm only)",
+    "helm": "src/helm/empty-state/",
+    "styles": "src/helm/empty-state/empty-state.css"
+  },
+  "anatomy": [
+    {
+      "part": "Icon bubble",
+      "description": "Tinted circle with the icon.",
+      "tokens": [
+        "size.avatar.lg",
+        "color.background.surface.subtle",
+        "color.background.danger.subtle"
+      ]
+    },
+    {
+      "part": "Title",
+      "description": "What is missing.",
+      "tokens": [
+        "text.heading.md",
+        "size.empty-state.max-width"
+      ]
+    },
+    {
+      "part": "Description",
+      "description": "Why, and what to do.",
+      "tokens": [
+        "text.body.md",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Actions",
+      "description": "One primary and one secondary at most.",
+      "tokens": [
+        "space.inline.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-empty-state",
+      "element": "hlm-empty-state",
+      "description": "Root.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'empty' | 'no-results' | 'error'",
+          "default": "'empty'",
+          "description": "Why it is empty; sets the default icon and tint."
+        },
+        {
+          "name": "icon",
+          "type": "IconDef | false | null",
+          "default": "variant icon",
+          "description": "Icon for the missing thing; false hides it."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "default": "'md'",
+          "description": "sm for cards and panels."
+        },
+        {
+          "name": "role",
+          "type": "'auto' | 'status' | 'alert' | 'none'",
+          "default": "'auto'",
+          "description": "auto: status for no-results and error, none for empty."
+        }
+      ]
+    },
+    {
+      "name": "[hlmEmptyStateTitle]",
+      "element": "h2",
+      "description": "Title. Use the heading level that fits.",
+      "props": []
+    },
+    {
+      "name": "[hlmEmptyStateDescription]",
+      "element": "p",
+      "description": "One or two sentences.",
+      "props": []
+    },
+    {
+      "name": "hlm-empty-state-actions",
+      "element": "hlm-empty-state-actions",
+      "description": "Buttons.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "empty",
+      "use": "Nothing has been created yet. Invite the first action.",
+      "tokens": {
+        "bubble": "color.background.surface.subtle"
+      }
+    },
+    {
+      "name": "no-results",
+      "use": "Search or filters hide everything. Offer to clear them.",
+      "tokens": {
+        "bubble": "color.background.surface.subtle"
+      }
+    },
+    {
+      "name": "error",
+      "use": "Loading failed. Say what happened and offer Try again.",
+      "tokens": {
+        "bubble": "color.background.danger.subtle",
+        "icon": "color.foreground.danger.default"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "—",
+      "text": "text.body.sm",
+      "icon": "icon-size.md",
+      "use": "Inside cards and panels."
+    },
+    {
+      "name": "md",
+      "height": "—",
+      "text": "text.body.md",
+      "icon": "icon-size.lg",
+      "use": "A page or a table."
+    }
+  ],
+  "states": [
+    {
+      "name": "static",
+      "description": "No interactive states of its own."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "A list, table or panel has nothing to show.",
+      "A section failed to load and can be retried."
+    ],
+    "whenNot": [
+      "A whole page failed: use an error page.",
+      "Loading: use Skeleton."
+    ],
+    "do": [
+      "Say what is missing and why.",
+      "Give the one next step that fixes it.",
+      "Keep the same frame (table border, card) the content would have."
+    ],
+    "dont": [
+      "Don't blame the user.",
+      "Don't use illustrations that need translation or alt text to make sense."
+    ]
+  },
+  "content": [
+    "Empty: Bring your team into Lumen Labs.",
+    "No results: No one matches “zed”.",
+    "Error: We couldn't load your people. Your data is safe."
+  ],
+  "accessibility": {
+    "role": "status for no-results and error (announced when they appear); none for empty.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the actions."
+      }
+    ],
+    "notes": [
+      "The icon is decorative.",
+      "Pass role=\"none\" for empty states that are part of the first render."
+    ]
+  },
+  "examples": [
+    {
+      "id": "empty-state-variants",
+      "title": "Empty, no results and error",
+      "description": "Three reasons, three next steps.",
+      "file": "preview/examples/empty-state/variants.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-empty-state variant=\"no-results\"><h2 hlmEmptyStateTitle>…</h2><p hlmEmptyStateDescription>…</p><hlm-empty-state-actions><button hlmBtn variant=\"secondary\">Clear filters</button></hlm-empty-state-actions></hlm-empty-state>.",
+    "error variant always has a Try again action.",
+    "size=\"sm\" inside cards."
+  ],
+  "tokens": [
+    "color.background.danger.subtle",
+    "color.background.surface.subtle",
+    "color.foreground.danger.default",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "icon-size.lg",
+    "icon-size.md",
+    "radius.full",
+    "size.avatar.lg",
+    "size.avatar.md",
+    "size.empty-state.max-width",
+    "space.inline.sm",
+    "space.inset.lg",
+    "space.inset.md",
+    "space.stack.2xl",
+    "space.stack.sm",
+    "space.stack.xl",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm",
+    "text.heading.md"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-empty-state and parts"
+}

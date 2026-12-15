@@ -27,6 +27,41 @@
         }
       }
     },
+    "user-management": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "apps/user-management",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "apps/user-management/main.ts",
+            "index": "apps/user-management/index.html",
+            "tsConfig": "tsconfig.json",
+            "outputPath": "dist/apps/user-management",
+            "baseHref": "./",
+            "outputHashing": "none",
+            "optimization": true,
+            "sourceMap": false,
+            "extractLicenses": false,
+            "inlineStyleLanguage": "css",
+            "styles": [
+              "../dist/tokens.css",
+              "dist/components.css",
+              "apps/user-management/styles.css"
+            ],
+            "budgets": []
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "user-management:build",
+            "port": 4300
+          }
+        }
+      }
+    },
     "storybook": {
       "projectType": "application",
       "root": "",
@@ -43,25 +78,32 @@
               "src/helm/base.css",
               "src/helm/accordion/accordion.css",
               "src/helm/alert/alert.css",
+              "src/helm/app-shell/app-shell.css",
               "src/helm/avatar/avatar.css",
               "src/helm/badge/badge.css",
               "src/helm/breadcrumb/breadcrumb.css",
               "src/helm/button/button.css",
               "src/helm/card/card.css",
               "src/helm/checkbox/checkbox.css",
+              "src/helm/description-list/description-list.css",
               "src/helm/dialog/dialog.css",
               "src/helm/dropdown-menu/dropdown-menu.css",
+              "src/helm/empty-state/empty-state.css",
               "src/helm/field/field.css",
+              "src/helm/filter-bar/filter-bar.css",
               "src/helm/icon/icon.css",
               "src/helm/input/input.css",
+              "src/helm/page-header/page-header.css",
               "src/helm/pagination/pagination.css",
               "src/helm/popover/popover.css",
               "src/helm/progress/progress.css",
               "src/helm/radio-group/radio-group.css",
               "src/helm/select/select.css",
+              "src/helm/sidebar-nav/sidebar-nav.css",
               "src/helm/skeleton/skeleton.css",
               "src/helm/table/table.css",
               "src/helm/tabs/tabs.css",
+              "src/helm/timeline/timeline.css",
               "src/helm/toast/toast.css",
               "src/helm/tooltip/tooltip.css"
             ],
@@ -80,25 +122,32 @@
               "src/helm/base.css",
               "src/helm/accordion/accordion.css",
               "src/helm/alert/alert.css",
+              "src/helm/app-shell/app-shell.css",
               "src/helm/avatar/avatar.css",
               "src/helm/badge/badge.css",
               "src/helm/breadcrumb/breadcrumb.css",
               "src/helm/button/button.css",
               "src/helm/card/card.css",
               "src/helm/checkbox/checkbox.css",
+              "src/helm/description-list/description-list.css",
               "src/helm/dialog/dialog.css",
               "src/helm/dropdown-menu/dropdown-menu.css",
+              "src/helm/empty-state/empty-state.css",
               "src/helm/field/field.css",
+              "src/helm/filter-bar/filter-bar.css",
               "src/helm/icon/icon.css",
               "src/helm/input/input.css",
+              "src/helm/page-header/page-header.css",
               "src/helm/pagination/pagination.css",
               "src/helm/popover/popover.css",
               "src/helm/progress/progress.css",
               "src/helm/radio-group/radio-group.css",
               "src/helm/select/select.css",
+              "src/helm/sidebar-nav/sidebar-nav.css",
               "src/helm/skeleton/skeleton.css",
               "src/helm/table/table.css",
               "src/helm/tabs/tabs.css",
+              "src/helm/timeline/timeline.css",
               "src/helm/toast/toast.css",
               "src/helm/tooltip/tooltip.css"
             ],

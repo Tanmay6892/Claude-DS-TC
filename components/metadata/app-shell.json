@@ -1,0 +1,231 @@
+{
+  "name": "App shell",
+  "slug": "app-shell",
+  "category": "Layout",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "The frame of an app page: a sidebar, an app bar and the main region. The sidebar is expanded on desktop, an icon rail on tablet and a modal drawer on mobile, chosen from the breakpoint tokens at runtime.",
+  "import": "import { HlmAppShellImports } from '@ds/helm/app-shell';   // imports: [HlmAppShellImports]",
+  "layers": {
+    "brain": "src/brain/app-shell/ (BrnViewport, BrnAppShell, sidebar, trigger, inert)",
+    "helm": "src/helm/app-shell/",
+    "styles": "src/helm/app-shell/app-shell.css"
+  },
+  "anatomy": [
+    {
+      "part": "Sidebar",
+      "description": "Full height, sticky. 248px expanded, 64px rail, off-canvas drawer on mobile.",
+      "tokens": [
+        "size.sidebar.width",
+        "size.sidebar.rail",
+        "color.background.surface.subtle"
+      ]
+    },
+    {
+      "part": "App bar",
+      "description": "Banner landmark, sticky at the top of the frame.",
+      "tokens": [
+        "size.app-bar.height",
+        "color.border.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Main",
+      "description": "Main landmark, centred up to the page max width.",
+      "tokens": [
+        "size.page.max-width",
+        "space.inset.xl"
+      ]
+    },
+    {
+      "part": "Backdrop",
+      "description": "Behind the open drawer on mobile.",
+      "tokens": [
+        "color.background.overlay.default",
+        "z-index.overlay"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-app-shell",
+      "element": "hlm-app-shell",
+      "description": "Root. Exported as hlmAppShell; its shell property exposes mode(), viewport(), expanded() and drawerOpen().",
+      "props": [
+        {
+          "name": "collapsed / (collapsedChange)",
+          "type": "boolean | undefined",
+          "default": "undefined",
+          "description": "Desktop and tablet: the person's choice. undefined follows the viewport (rail on tablet)."
+        }
+      ]
+    },
+    {
+      "name": "hlm-app-shell-sidebar",
+      "element": "hlm-app-shell-sidebar",
+      "description": "The sidebar region. Put nav[hlmSidebarNav] inside. Inert while it is a closed drawer; a modal dialog while open.",
+      "props": []
+    },
+    {
+      "name": "hlm-app-shell-header",
+      "element": "hlm-app-shell-header",
+      "description": "The app bar (role=\"banner\").",
+      "props": []
+    },
+    {
+      "name": "hlm-app-shell-spacer",
+      "element": "hlm-app-shell-spacer",
+      "description": "Pushes the controls after it to the end of the app bar.",
+      "props": []
+    },
+    {
+      "name": "hlm-app-shell-main",
+      "element": "hlm-app-shell-main",
+      "description": "The main landmark (role=\"main\", tabindex -1 so it can take focus after navigation).",
+      "props": [
+        {
+          "name": "fluid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Use the full width instead of size.page.max-width."
+        }
+      ]
+    },
+    {
+      "name": "button[hlmAppShellTrigger]",
+      "element": "button",
+      "description": "Opens the drawer on mobile, collapses or expands the sidebar elsewhere. Sets aria-controls and aria-expanded. Needs aria-label.",
+      "props": []
+    },
+    {
+      "name": "BrnViewport",
+      "element": "—",
+      "description": "Root service. current() is 'mobile' | 'tablet' | 'desktop' from --breakpoint-md and --breakpoint-xl, and it writes html[data-viewport] so any CSS can adapt without raw lengths.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "expanded",
+      "use": "Desktop (breakpoint.xl and up): icons and labels.",
+      "tokens": {
+        "width": "size.sidebar.width"
+      }
+    },
+    {
+      "name": "rail",
+      "use": "Tablet (breakpoint.md to xl), or collapsed on desktop: icons only, labels kept for screen readers.",
+      "tokens": {
+        "width": "size.sidebar.rail"
+      }
+    },
+    {
+      "name": "drawer",
+      "use": "Mobile (below breakpoint.md): off-canvas, opened by the trigger.",
+      "tokens": {
+        "width": "size.sidebar.width",
+        "shadow": "shadow.elevation.lg"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "drawer open",
+      "description": "Sidebar is a modal dialog; the app bar and main are inert; backdrop shows. Escape, the backdrop or a link closes it."
+    },
+    {
+      "name": "collapsed",
+      "description": "Desktop sidebar shown as a rail after the trigger is pressed. Resets when the viewport class changes."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Every page of an app with more than three top-level destinations.",
+      "Admin and settings areas that need persistent navigation."
+    ],
+    "whenNot": [
+      "Marketing pages and single-task flows such as sign-up: use a plain layout.",
+      "Inside a dialog or a card."
+    ],
+    "do": [
+      "Render it once, at the root, around the router outlet.",
+      "Give the trigger an aria-label that says what it does in the current mode.",
+      "Move focus to hlm-app-shell-main after each navigation."
+    ],
+    "dont": [
+      "Don't put page actions in the app bar; they belong in hlm-page-header.",
+      "Don't nest app shells.",
+      "Don't use @media with raw lengths for layout; read html[data-viewport] instead."
+    ]
+  },
+  "content": [
+    "App bar: product or workspace name on mobile, then global controls (theme, account).",
+    "Keep the sidebar to two or three groups of links."
+  ],
+  "accessibility": {
+    "role": "Landmarks: banner (app bar), navigation (the sidebar nav), main. The open drawer is role=\"dialog\" with aria-modal.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the sidebar, app bar and page in order."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "On the trigger: opens, collapses or expands the sidebar."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the drawer and returns focus to the trigger."
+      }
+    ],
+    "notes": [
+      "While the drawer is open everything else is inert, so focus cannot leave it.",
+      "aria-expanded on the trigger reflects the drawer (mobile) or the expanded sidebar (desktop).",
+      "Motion respects prefers-reduced-motion."
+    ]
+  },
+  "examples": [
+    {
+      "id": "app-shell-basic",
+      "title": "App shell",
+      "description": "Sidebar, app bar and main. Resize the window to see rail and drawer.",
+      "file": "preview/examples/app-shell/basic.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-app-shell #app=\"hlmAppShell\"><hlm-app-shell-sidebar><nav hlmSidebarNav aria-label=\"Main\">…</nav></hlm-app-shell-sidebar><hlm-app-shell-header><button hlmBtn variant=\"ghost\" iconOnly hlmAppShellTrigger aria-label=\"Toggle navigation\">…</button></hlm-app-shell-header><hlm-app-shell-main><router-outlet /></hlm-app-shell-main></hlm-app-shell>.",
+    "Use app.shell.mode() to change the trigger label or enable rail tooltips.",
+    "Responsive CSS elsewhere: :root[data-viewport=\"mobile\"] .x { … }, never @media with px."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.overlay.default",
+    "color.background.surface.default",
+    "color.background.surface.raised",
+    "color.background.surface.subtle",
+    "color.border.neutral.subtle",
+    "color.foreground.neutral.default",
+    "motion.duration.200",
+    "motion.duration.250",
+    "motion.easing.enter",
+    "motion.easing.standard",
+    "shadow.elevation.lg",
+    "size.app-bar.height",
+    "size.page.max-width",
+    "size.sidebar.rail",
+    "size.sidebar.width",
+    "space.inline.sm",
+    "space.inset.lg",
+    "space.inset.md",
+    "space.inset.xl",
+    "space.stack.2xl",
+    "space.stack.xl",
+    "text.body.md",
+    "z-index.drawer",
+    "z-index.overlay",
+    "z-index.sticky"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-app-shell and parts"
+}

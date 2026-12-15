@@ -1,0 +1,190 @@
+@if (store.state() === 'loading') {
+  <div class="um-profile" aria-busy="true">
+    <span class="ds-visually-hidden" role="status">Loading profile</span>
+    <div class="um-profile__header-skeleton">
+      <hlm-skeleton variant="circle" size="xl" />
+      <div class="um-profile__header-skeleton-text"><hlm-skeleton class="um-skel-title" /><hlm-skeleton class="um-skel-line" /></div>
+    </div>
+    <hlm-skeleton variant="rect" class="um-skel-card" />
+  </div>
+} @else if (store.state() === 'error') {
+  <hlm-empty-state variant="error">
+    <h1 hlmEmptyStateTitle>We couldn't load this profile</h1>
+    <p hlmEmptyStateDescription>The server didn't respond. Check your connection and try again.</p>
+    <hlm-empty-state-actions><button hlmBtn variant="secondary" (click)="store.retry()">Try again</button></hlm-empty-state-actions>
+  </hlm-empty-state>
+} @else if (user(); as u) {
+  <hlm-page-header>
+    <nav hlmBreadcrumb>
+      <ol hlmBreadcrumbList>
+        <li hlmBreadcrumbItem><a hlmBreadcrumbLink routerLink="/users">Users</a></li>
+        <li hlmBreadcrumbSeparator></li>
+        <li hlmBreadcrumbItem><span hlmBreadcrumbPage>{{ u.name }}</span></li>
+      </ol>
+    </nav>
+    <hlm-page-header-media><hlm-avatar [name]="u.name" size="xl" decorative /></hlm-page-header-media>
+    <h1 hlmPageHeaderTitle>{{ u.name }}@if (isMe()) { <span class="um-subtle"> (you)</span> }</h1>
+    <p hlmPageHeaderDescription>{{ u.title || 'No job title' }} · {{ u.team }}</p>
+    <hlm-page-header-meta>
+      <span hlmBadge appearance="outline">{{ role()!.name }}</span>
+      <span hlmBadge dot [variant]="statusBadge[u.status]">{{ statusLabel[u.status] }}</span>
+      <span>{{ u.email }}</span>
+    </hlm-page-header-meta>
+    <hlm-page-header-actions>
+      @if (u.role !== 'owner') {
+        <button hlmBtn variant="secondary" (click)="actions.editAccess(u)"><hlm-icon [icon]="i.access" /> Edit access</button>
+      }
+      <button hlmBtn variant="secondary" iconOnly [attr.aria-label]="'More actions for ' + u.name" [hlmDropdownMenuTrigger]="more" align="end">
+        <hlm-icon [icon]="i.more" />
+      </button>
+      <ng-template #more>
+        <hlm-dropdown-menu>
+          <button hlmDropdownMenuItem (triggered)="actions.editDetails(u)"><hlm-icon [icon]="i.edit" /> Edit details</button>
+          @if (u.status === 'invited') {
+            <button hlmDropdownMenuItem (triggered)="actions.resendInvite(u)"><hlm-icon [icon]="i.resend" /> Resend invitation</button>
+          }
+          @if (!isMe()) {
+            <hlm-dropdown-menu-separator />
+            @if (u.status === 'deactivated') {
+              <button hlmDropdownMenuItem (triggered)="actions.reactivate([u])"><hlm-icon [icon]="i.reactivate" /> Reactivate</button>
+            } @else {
+              <button hlmDropdownMenuItem (triggered)="actions.deactivate([u])"><hlm-icon [icon]="i.deactivate" /> Deactivate</button>
+            }
+            <button hlmDropdownMenuItem variant="destructive" (triggered)="remove()"><hlm-icon [icon]="i.trash" /> Delete user</button>
+          }
+        </hlm-dropdown-menu>
+      </ng-template>
+    </hlm-page-header-actions>
+  </hlm-page-header>
+
+  @if (u.status === 'deactivated') {
+    <hlm-alert variant="neutral" role="none" class="um-profile__alert">
+      <h2 hlmAlertTitle>{{ firstName() }}'s account is deactivated</h2>
+      <p hlmAlertDescription>They can't sign in to {{ workspace }}. Their projects and files are kept.</p>
+      <div hlmAlertActions><button hlmBtn size="sm" variant="secondary" (click)="actions.reactivate([u])">Reactivate</button></div>
+    </hlm-alert>
+  } @else if (u.status === 'invited') {
+    <hlm-alert variant="info" role="none" class="um-profile__alert">
+      <h2 hlmAlertTitle>Invitation pending</h2>
+      <p hlmAlertDescription>Sent {{ u.invitedAt | ago }} by {{ u.invitedBy }}. It expires 7 days after it was sent.</p>
+      <div hlmAlertActions><button hlmBtn size="sm" variant="secondary" (click)="actions.resendInvite(u)">Resend invitation</button></div>
+    </hlm-alert>
+  }
+
+  <hlm-tabs [(value)]="tab">
+    <hlm-tabs-list aria-label="Profile sections">
+      <button hlmTabsTrigger="overview">Overview</button>
+      <button hlmTabsTrigger="access">Access</button>
+      <button hlmTabsTrigger="activity">Activity</button>
+    </hlm-tabs-list>
+
+    <div hlmTabsContent="overview" class="um-profile__panel">
+      <div class="um-profile__grid">
+        <section hlmCard aria-labelledby="um-details-title" class="um-profile__details">
+          <hlm-card-header>
+            <h2 hlmCardTitle id="um-details-title">Details</h2>
+            <hlm-card-action><button hlmBtn variant="ghost" size="sm" (click)="actions.editDetails(u)"><hlm-icon [icon]="i.edit" /> Edit</button></hlm-card-action>
+          </hlm-card-header>
+          <hlm-card-content>
+            <dl hlmDescriptionList [columns]="2">
+              <hlm-description-item><dt hlmDescriptionTerm>Full name</dt><dd hlmDescriptionDetails>{{ u.name }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>Email</dt><dd hlmDescriptionDetails>{{ u.email }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>Job title</dt><dd hlmDescriptionDetails [class.um-subtle]="!u.title">{{ u.title || 'Not set' }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>Team</dt><dd hlmDescriptionDetails>{{ u.team }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>Phone</dt><dd hlmDescriptionDetails [class.um-subtle]="!u.phone">{{ u.phone || 'Not set' }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>Location</dt><dd hlmDescriptionDetails [class.um-subtle]="!u.location">{{ u.location || 'Not set' }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>{{ u.status === 'invited' ? 'Invited' : 'Joined' }}</dt><dd hlmDescriptionDetails>{{ u.joinedAt | day }}</dd></hlm-description-item>
+              <hlm-description-item><dt hlmDescriptionTerm>Last active</dt><dd hlmDescriptionDetails>{{ u.lastActiveAt | ago }}</dd></hlm-description-item>
+            </dl>
+          </hlm-card-content>
+        </section>
+
+        <div class="um-profile__side">
+          <section hlmCard aria-labelledby="um-security-title">
+            <hlm-card-header><h2 hlmCardTitle id="um-security-title">Security</h2></hlm-card-header>
+            <hlm-card-content>
+              <dl hlmDescriptionList layout="inline">
+                <hlm-description-item>
+                  <dt hlmDescriptionTerm>Two-factor</dt>
+                  <dd hlmDescriptionDetails><span hlmBadge size="sm" [variant]="u.mfa ? 'success' : 'warning'">{{ u.mfa ? 'On' : 'Off' }}</span></dd>
+                </hlm-description-item>
+                <hlm-description-item><dt hlmDescriptionTerm>Sign-in</dt><dd hlmDescriptionDetails>Email and password</dd></hlm-description-item>
+              </dl>
+            </hlm-card-content>
+          </section>
+          <section hlmCard aria-labelledby="um-recent-title">
+            <hlm-card-header>
+              <h2 hlmCardTitle id="um-recent-title">Recent activity</h2>
+              <hlm-card-action><button hlmBtn variant="link" size="sm" (click)="tab.set('activity')">View all</button></hlm-card-action>
+            </hlm-card-header>
+            <hlm-card-content>
+              <ol hlmTimeline aria-label="Recent activity">
+                @for (e of recent(); track e.id) {
+                  <li hlmTimelineItem [icon]="icon[e.kind]" [variant]="variant[e.kind] ?? 'neutral'">
+                    <p hlmTimelineTitle>{{ e.title }}</p>
+                    <time hlmTimelineTime [attr.datetime]="e.at | iso">{{ e.at | ago }}</time>
+                  </li>
+                }
+              </ol>
+            </hlm-card-content>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div hlmTabsContent="access" class="um-profile__panel">
+      <section hlmCard aria-labelledby="um-access-title">
+        <hlm-card-header>
+          <h2 hlmCardTitle id="um-access-title">{{ role()!.name }}@if (custom()) { <span hlmBadge size="sm" variant="warning" class="um-inline-badge">Customised</span> }</h2>
+          <p hlmCardDescription>{{ role()!.description }}</p>
+          @if (u.role !== 'owner') {
+            <hlm-card-action><button hlmBtn variant="secondary" size="sm" (click)="actions.editAccess(u)">Edit role and permissions</button></hlm-card-action>
+          }
+        </hlm-card-header>
+        <hlm-card-content>
+          <div class="um-perm-summary">
+            @for (g of groups; track g.id) {
+              <section class="um-perm-summary__group" [attr.aria-labelledby]="'um-g-' + g.id">
+                <h3 class="um-perm-summary__title" [id]="'um-g-' + g.id">{{ g.name }} <span class="um-subtle">{{ grantedIn(g) }} of {{ g.permissions.length }}</span></h3>
+                <ul class="um-perm-summary__list">
+                  @for (p of g.permissions; track p.id) {
+                    <li [class.um-perm-summary__off]="!granted().has(p.id)">
+                      <hlm-icon [icon]="granted().has(p.id) ? i.yes : i.no" />
+                      {{ p.name }}<span class="ds-visually-hidden">: {{ granted().has(p.id) ? 'allowed' : 'not allowed' }}</span>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+          </div>
+        </hlm-card-content>
+      </section>
+    </div>
+
+    <div hlmTabsContent="activity" class="um-profile__panel">
+      <section hlmCard aria-labelledby="um-activity-title">
+        <hlm-card-header>
+          <h2 hlmCardTitle id="um-activity-title">Activity</h2>
+          <p hlmCardDescription>Sign-ins and changes to {{ firstName() }}'s account, newest first.</p>
+        </hlm-card-header>
+        <hlm-card-content>
+          <ol hlmTimeline aria-labelledby="um-activity-title">
+            @for (e of activity(); track e.id) {
+              <li hlmTimelineItem [icon]="icon[e.kind]" [variant]="variant[e.kind] ?? 'neutral'">
+                <p hlmTimelineTitle>{{ e.title }}</p>
+                <p hlmTimelineDescription>{{ e.detail }}@if (e.actor !== u.name) { · by {{ e.actor }} }</p>
+                <time hlmTimelineTime [attr.datetime]="e.at | iso">{{ e.at | stamp }}</time>
+              </li>
+            }
+          </ol>
+        </hlm-card-content>
+      </section>
+    </div>
+  </hlm-tabs>
+} @else {
+  <hlm-empty-state variant="error" [icon]="i.missing" role="none">
+    <h1 hlmEmptyStateTitle>This person isn't in {{ workspace }}</h1>
+    <p hlmEmptyStateDescription>They may have been deleted, or the link is out of date.</p>
+    <hlm-empty-state-actions><a hlmBtn variant="secondary" routerLink="/users"><hlm-icon [icon]="i.back" /> Back to users</a></hlm-empty-state-actions>
+  </hlm-empty-state>
+}

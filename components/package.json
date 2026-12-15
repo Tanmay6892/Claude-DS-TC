@@ -6,6 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:preview": "ng build preview",
+    "prototype": "ng serve user-management",
+    "build:prototype": "ng build user-management",
     "icons": "node scripts/build-icons.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint:tokens": "node scripts/lint-tokens.mjs",
@@ -21,6 +23,7 @@
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
     "rxjs": "^7.8.0",
     "tslib": "^2.8.0"
   },

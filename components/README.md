@@ -1,6 +1,6 @@
 # Components (Angular, Spartan-style)
 
-Actions (Button, Dropdown Menu, Popover), Forms (Field, Input, Textarea, Select, Checkbox, Radio group, Switch), Feedback (Alert, Toast, Dialog, Progress, Skeleton), Navigation (Tabs, Breadcrumb, Pagination, Accordion) and Data display (Card, Badge, Avatar, Tooltip, Table) for Claude Design System TC, built in Angular 22 with the same architecture as [Spartan UI](https://spartan.ng/components): a headless **brain** layer and a styled **helm** layer. Styles bind only to the semantic tokens in `../tokens.json`.
+Layout (App shell, Page header), Actions (Button, Dropdown Menu, Popover), Forms (Field, Input, Textarea, Select, Checkbox, Radio group, Switch, Filter bar), Feedback (Alert, Toast, Dialog, Progress, Skeleton, Empty state), Navigation (Tabs, Breadcrumb, Pagination, Accordion, Sidebar nav) and Data display (Card, Badge, Avatar, Tooltip, Table, Description list, Timeline) for Claude Design System TC, built in Angular 22 with the same architecture as [Spartan UI](https://spartan.ng/components): a headless **brain** layer and a styled **helm** layer. Styles bind only to the semantic tokens in `../tokens.json`.
 
 ## Layers
 
@@ -44,6 +44,7 @@ Needs `@angular/core`, `@angular/common`, `@angular/platform-browser` and `@angu
 | `preview/examples/**` | Live examples. The docs show each file verbatim as its code snippet. | Yes |
 | `stories/**`, `.storybook/**` | Storybook stories and config. Docs text comes from `metadata/*.json`, Foundations from `../dist/tokens.flat.json`. Run with `npm run storybook`. | Yes |
 | `preview/main.ts`, `preview/playground.ts` | Mounts the examples into the static docs site; Button playground | Yes |
+| `apps/user-management/` | Clickable prototype built from the components (`npm run prototype`). Its CSS is held to the same token lint. | Yes |
 | `docs/*.md` | Full docs per component | No, generated |
 | `COMPONENTS.md` | Short, rule-first reference for LLMs | No, generated |
 | `dist/components.css` | All component CSS | No, generated |

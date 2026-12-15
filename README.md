@@ -2,7 +2,7 @@
 
 A token-first design system with an Angular component library, built so that designers, developers and AI agents all read from the same source of truth. Zendesk Garden supplies the raw palette and measurements; the naming, structure, tooling and components are this system's own.
 
-**What's inside:** 433 design tokens (light and dark) with WCAG AA contrast checks on 122 text/background and indicator/track pairs, and 25 Angular 22 components in five groups (plus 125 Phosphor icons in six weights), documented in a self-contained, Storybook-style preview site.
+**What's inside:** 439 design tokens (light and dark) with WCAG AA contrast checks on 122 text/background and indicator/track pairs, and 32 Angular 22 components in six groups (plus 129 Phosphor icons in six weights), documented in a self-contained, Storybook-style preview site. A clickable User Management prototype shows them working together.
 
 ## Quick look
 
@@ -26,6 +26,7 @@ For a no-install look, open [`preview/index.html`](preview/index.html) in a brow
 │   ├── build.mjs            ← validates, then regenerates dist/, TOKENS.md and the preview
 │   └── lib.mjs
 ├── components/              ← Angular components (Spartan-style brain/helm layers)
+│   ├── apps/user-management/ ← clickable User Management prototype built from the components
 │   ├── src/brain/           ← headless behaviour, keyboard, focus, ARIA
 │   ├── src/helm/            ← styled layer, one CSS file per component, semantic tokens only
 │   ├── metadata/*.json      ← machine-readable spec per component
@@ -66,17 +67,29 @@ Every token records where its value came from in `$extensions`: **Garden** (copi
 
 | Group | Components |
 |---|---|
+| Layout | App shell, Page header |
 | Actions | Button, Dropdown Menu, Popover |
-| Forms | Field, Input, Textarea, Select, Checkbox, Radio group, Switch |
-| Feedback | Alert, Toast, Dialog, Progress, Skeleton |
-| Navigation | Tabs, Breadcrumb, Pagination, Accordion |
-| Data display | Card, Badge, Avatar, Tooltip, Table, Icon |
+| Forms | Field, Input, Textarea, Select, Checkbox, Radio group, Switch, Filter bar |
+| Feedback | Alert, Toast, Dialog, Progress, Skeleton, Empty state |
+| Navigation | Tabs, Breadcrumb, Pagination, Accordion, Sidebar nav |
+| Data display | Card, Badge, Avatar, Tooltip, Table, Icon, Description list, Timeline |
 
 They follow [Spartan UI](https://spartan.ng/components)'s architecture: a headless **brain** layer (behaviour and accessibility, built on Angular CDK) and a styled **helm** layer. Helm uses plain CSS classes on top of the token variables instead of Tailwind, and a lint step fails the build if any component CSS uses a primitive, a raw color or a raw length. See [`components/README.md`](components/README.md).
 
 ## Icons
 
-Icons are [Phosphor](https://phosphoricons.com) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)): a curated set of 125 icons in six weights, shipped as one tree-shakable constant per icon and weight (`phHouse`, `phHouseFill`, `phHouseBold`…). `<hlm-icon [icon]="phHouse" />` paints with `currentColor`, scales with `font-size` or the `icon-size` tokens (`size="xs|sm|md|lg|xl"`), and is hidden from assistive tech unless you pass `label`. To add an icon, put its Phosphor name in `components/src/helm/icon/icon-set.json` and run `npm run build:all`. Details: [`components/docs/icon.md`](components/docs/icon.md).
+Icons are [Phosphor](https://phosphoricons.com) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)): a curated set of 129 icons in six weights, shipped as one tree-shakable constant per icon and weight (`phHouse`, `phHouseFill`, `phHouseBold`…). `<hlm-icon [icon]="phHouse" />` paints with `currentColor`, scales with `font-size` or the `icon-size` tokens (`size="xs|sm|md|lg|xl"`), and is hidden from assistive tech unless you pass `label`. To add an icon, put its Phosphor name in `components/src/helm/icon/icon-set.json` and run `npm run build:all`. Details: [`components/docs/icon.md`](components/docs/icon.md).
+
+## User Management prototype
+
+A clickable flow built only from this system: users list with search, filters, sorting, bulk actions and pagination; invite dialog; profile with details, access and activity; role and permissions editor; deactivate and delete confirmations; toasts; loading, empty, no-results and error states; light and dark; desktop, tablet and mobile. Source in [`components/apps/user-management/`](components/apps/user-management/). Its page-level pieces (App shell, Sidebar nav, Page header, Filter bar, Empty state, Description list, Timeline) are library components with their own docs and stories.
+
+```bash
+npm run prototype         # http://localhost:4300
+npm run prototype:build   # static build in components/dist/apps/user-management/browser/
+```
+
+The account menu (top right) has a **Prototype data** switch to show a new, empty workspace, a slow connection (skeletons) and a server error. CI builds the prototype and GitHub Pages serves it next to Storybook at `/prototypes/user-management/`.
 
 ## Run Storybook
 
@@ -95,7 +108,7 @@ The first start takes about a minute while it compiles. Your browser does not op
 
 - **Introduction**: how this Storybook works.
 - **Foundations**: every token from `tokens.json`, with previews (Color, Typography, Space and size, Shape and elevation, Motion and layers), plus **Iconography**: a searchable gallery of the Phosphor icon set with weights, sizes, usage guidelines and a Playground.
-- **Components**: all 25 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
+- **Components**: all 32 components in six groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
 - **Toolbar**: the paintbrush switches Light and Dark (it sets `data-color-scheme`, exactly as your app would).
 - **Bottom panel**: **Controls** to change inputs live, **Accessibility** for axe results on the current story.
 

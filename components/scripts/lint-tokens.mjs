@@ -5,7 +5,8 @@
 //    icon-size, motion, opacity, z-index)
 //  - no raw colors (hex, rgb, hsl) and no raw lengths (px, rem, em) other than 0
 // Also returns the tokens each component uses, which build.mjs writes into the metadata JSON.
-import { readFileSync, readdirSync } from 'node:fs';
+// App and prototype CSS under apps/ is held to the same rules (errors only, no usage report).
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -20,11 +21,18 @@ export function lintComponents() {
   const byVar = (v) => tokens.get(v) || tokens.get(v.replace(/-letter-spacing$/, ''));
   const errors = [], usage = {};
   const uiDir = path.join(PKG, 'src/helm');
+  const files = [];
   for (const dir of readdirSync(uiDir, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-    for (const file of readdirSync(path.join(uiDir, dir.name)).filter((f) => f.endsWith('.css') && !SKIP.has(f))) {
-      const rel = `src/helm/${dir.name}/${file}`;
+    for (const file of readdirSync(path.join(uiDir, dir.name)).filter((f) => f.endsWith('.css') && !SKIP.has(f))) files.push({ rel: `src/helm/${dir.name}/${file}`, key: dir.name });
+  }
+  const appsDir = path.join(PKG, 'apps');
+  if (existsSync(appsDir)) {
+    for (const f of readdirSync(appsDir, { recursive: true }).map(String).filter((f) => f.endsWith('.css')).sort()) files.push({ rel: `apps/${f.replace(/\\/g, '/')}`, key: null });
+  }
+  for (const { rel, key } of files) {
+    {
       const used = new Set();
-      readFileSync(path.join(uiDir, dir.name, file), 'utf8').split('\n').forEach((raw, i) => {
+      readFileSync(path.join(PKG, rel), 'utf8').split('\n').forEach((raw, i) => {
         const line = raw.replace(/\/\*.*?\*\//g, '');
         const at = `${rel}:${i + 1}`;
         for (const [, v] of line.matchAll(/var\((--[\w-]+)/g)) {
@@ -39,7 +47,7 @@ export function lintComponents() {
         const len = line.match(/(?<![\w-])(\d*\.?\d+)(px|rem|em)\b/);
         if (len && parseFloat(len[1]) !== 0) errors.push(`${at} raw length ${len[0]}`);
       });
-      usage[dir.name] = [...(usage[dir.name] || []), ...used].sort();
+      if (key) usage[key] = [...(usage[key] || []), ...used].sort();
     }
   }
   return { errors, usage };

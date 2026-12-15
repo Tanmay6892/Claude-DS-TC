@@ -1,0 +1,35 @@
+/* Empty state. Semantic tokens only. */
+.ds-empty-state {
+  --_bubble: var(--color-background-surface-subtle);
+  --_glyph: var(--color-foreground-neutral-subtle);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-stack-sm);
+  width: 100%;
+  padding: var(--space-stack-2xl) var(--space-inset-lg);
+  text-align: center;
+  color: var(--color-foreground-neutral-default);
+}
+.ds-empty-state--sm { padding: var(--space-stack-xl) var(--space-inset-md); }
+.ds-empty-state--error { --_bubble: var(--color-background-danger-subtle); --_glyph: var(--color-foreground-danger-default); }
+
+.ds-empty-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+  margin-block-end: var(--space-stack-xs);
+  border-radius: var(--radius-full);
+  background-color: var(--_bubble);
+  color: var(--_glyph);
+  font-size: var(--icon-size-lg);
+}
+.ds-empty-state--sm .ds-empty-state__icon { width: var(--size-avatar-md); height: var(--size-avatar-md); font-size: var(--icon-size-md); }
+
+.ds-empty-state__title { max-width: var(--size-empty-state-max-width); margin: 0; font: var(--text-heading-md); letter-spacing: var(--text-heading-md-letter-spacing); overflow-wrap: anywhere; }
+.ds-empty-state__description { max-width: var(--size-empty-state-max-width); margin: 0; color: var(--color-foreground-neutral-subtle); font: var(--text-body-md); letter-spacing: var(--text-body-md-letter-spacing); }
+.ds-empty-state--sm .ds-empty-state__description { font: var(--text-body-sm); letter-spacing: var(--text-body-sm-letter-spacing); }
+.ds-empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-inline-sm); margin-block-start: var(--space-stack-sm); }

@@ -4,6 +4,7 @@ node_modules/
 # Angular / build caches (the committed outputs live in dist/ and components/dist/)
 .angular/
 components/dist/preview-app/
+components/dist/apps/
 .cache/
 *.tsbuildinfo
 
