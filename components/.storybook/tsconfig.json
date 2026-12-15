@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true
+  },
+  "files": [],
+  "include": ["../src/**/*.ts", "../preview/examples/**/*.ts", "../stories/**/*.ts", "./*.ts"]
+}

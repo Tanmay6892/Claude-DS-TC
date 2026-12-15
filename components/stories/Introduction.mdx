@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Claude Design System TC
+
+A token-first design system with an Angular component library. Designers, developers and AI agents read from the same source of truth: `tokens.json`.
+
+## How to use this Storybook
+
+- **Theme:** switch between Light and Dark with the paintbrush button in the toolbar. It sets `data-color-scheme` on the page, which is exactly what `dist/tokens.css` switches on, so what you see is what ships.
+- **Foundations** shows every token, generated from `dist/tokens.flat.json` (built from `tokens.json`). Swatches and samples use the live CSS variables, so they follow the theme.
+- **Components** has one page per component, grouped as in the README: Actions, Forms, Feedback, Navigation and Data display. The **Docs** page of each component carries the usage guidance (when to use, do and don't, content rules, keyboard and accessibility) from `components/metadata/*.json`.
+- **Controls** (bottom panel) change a story's inputs live. The **Playground** story of each component exposes the most inputs.
+- **Accessibility** (bottom panel) runs axe on the current story and lists any violations.
+
+## Two token layers
+
+**Primitives** such as `color.blue.700` say what a value *is*. **Semantic** tokens such as `color.background.primary.emphasis` say what it is *for*, and carry a light and a dark value. Components only ever use semantic tokens, which is what makes dark mode and rebrands safe.
+
+Names follow `{category}.{property}.{role}.{variant}[-{state}]`. The CSS variable is the same path with hyphens: `--color-background-danger-emphasis-hover`.
+
+## Architecture
+
+Components follow Spartan UI's split: a headless **brain** layer (`components/src/brain/`, behaviour, keyboard, focus and ARIA on Angular CDK) and a styled **helm** layer (`components/src/helm/`, plain CSS on the token variables). A lint step fails the build if component CSS uses a primitive, a raw color or a raw length.
+
+## Source files
+
+| What | Where |
+|---|---|
+| Tokens (edit this) | `tokens.json` |
+| Token reference for people and LLMs | `TOKENS.md` |
+| Component source | `components/src/` |
+| Component specs | `components/metadata/*.json` |
+| Stories | `components/stories/` |
