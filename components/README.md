@@ -42,6 +42,7 @@ Needs `@angular/core`, `@angular/common`, `@angular/platform-browser` and `@angu
 | `src/brain/**`, `src/helm/**` | Component source | Yes |
 | `metadata/*.json` | Machine-readable spec per component: parts, inputs, outputs, variants, states, guidelines, a11y, examples, AI hints. `tokens` is filled in by the build. | Yes (except `tokens`) |
 | `preview/examples/**` | Live examples. The docs show each file verbatim as its code snippet. | Yes |
+| `stories/**`, `.storybook/**` | Storybook stories and config. Docs text comes from `metadata/*.json`, Foundations from `../dist/tokens.flat.json`. Run with `npm run storybook`. | Yes |
 | `preview/main.ts`, `preview/playground.ts` | Mounts the examples into the static docs site; Button playground | Yes |
 | `docs/*.md` | Full docs per component | No, generated |
 | `COMPONENTS.md` | Short, rule-first reference for LLMs | No, generated |

@@ -21,3 +21,6 @@ Thumbs.db
 .env.*
 *.pem
 *.key
+
+# Storybook static build (npm run build-storybook)
+storybook-static/

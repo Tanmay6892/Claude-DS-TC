@@ -1,0 +1,55 @@
+import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
+import { userEvent, within } from 'storybook/test';
+import { HlmFieldImports } from '@ds/helm/field';
+import { HlmSelectImports } from '@ds/helm/select';
+import { SelectBasicExample } from '../../preview/examples/select/basic';
+import { SelectStatesExample } from '../../preview/examples/select/states';
+import spec from '../../metadata/select.json';
+import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+
+const m = spec as ComponentMeta;
+type Args = { label: string; placeholder: string; size: string; disabled: boolean; invalid: boolean; required: boolean };
+
+const meta: Meta<Args> = {
+  title: 'Components/Forms/Select',
+  decorators: [moduleMetadata({ imports: [HlmFieldImports, HlmSelectImports] })],
+  parameters: { docs: { description: { component: componentDocs(m) } } },
+  argTypes: {
+    label: { control: 'text' },
+    ...argTypesFor(m, 'hlm-select', ['placeholder', 'size', 'disabled']),
+    invalid: { control: 'boolean', description: 'Set on the parent hlm-field.' }, required: { control: 'boolean', description: 'Set on the parent hlm-field.' },
+  },
+  args: { label: 'Group', placeholder: 'Choose a group', size: 'md', disabled: false, invalid: false, required: false },
+  render: (args) => ({
+    props: args,
+    template: `
+      <hlm-field [invalid]="invalid" [required]="required" style="width: 300px">
+        <label hlmLabel>{{ label }}</label>
+        <hlm-select [placeholder]="placeholder" [size]="size" [disabled]="disabled">
+          <hlm-option value="billing">Billing</hlm-option>
+          <hlm-option value="support">Support</hlm-option>
+          <hlm-option value="sales">Sales</hlm-option>
+          <hlm-option value="legacy" disabled>Legacy (archived)</hlm-option>
+        </hlm-select>
+        @if (invalid) { <hlm-error>Choose a group to route the ticket.</hlm-error> }
+      </hlm-field>`,
+  }),
+};
+export default meta;
+type Story = StoryObj<Args>;
+
+export const Playground: Story = {};
+export const Small: Story = { args: { size: 'sm' } };
+export const Large: Story = { args: { size: 'lg' } };
+export const Disabled: Story = { args: { disabled: true }, parameters: describe(m, 'states', 'disabled') };
+export const Invalid: Story = { args: { invalid: true, required: true }, parameters: describe(m, 'states', 'invalid') };
+/** Opens the list with a click. Left out of the Docs page so the overlay doesn't cover it. */
+export const Open: Story = {
+  tags: ['!autodocs'],
+  parameters: { ...describe(m, 'states', 'open'), layout: 'padded' },
+  play: async ({ canvasElement }) => { await userEvent.click(within(canvasElement).getByRole('combobox')); },
+};
+
+export const WithNgModel = exampleStory(m, 'select-basic', SelectBasicExample, 'select-basic-example');
+export const AllStates = exampleStory(m, 'select-states', SelectStatesExample, 'select-states-example', { parameters: { layout: 'padded' } });

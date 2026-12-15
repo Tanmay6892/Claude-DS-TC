@@ -6,7 +6,9 @@ A token-first design system with an Angular component library, built so that des
 
 ## Quick look
 
-Open [`preview/index.html`](preview/index.html) in a browser. It is one self-contained file: every token, every component with live examples, a Button playground, theme and viewport switches, and copyable code. Shortcuts: `/` search, `S` sidebar, `A` addons panel, `D` panel position.
+**Storybook** is the main way to browse the system: every token, every component with controls, light and dark themes and an accessibility checker. Run it locally (see [Run Storybook](#run-storybook)) or open the published copy on GitHub Pages once it is switched on.
+
+For a no-install look, open [`preview/index.html`](preview/index.html) in a browser. It is one self-contained file: every token, every component with live examples, a Button playground, theme and viewport switches, and copyable code. Shortcuts: `/` search, `S` sidebar, `A` addons panel, `D` panel position.
 
 ## Repository structure
 
@@ -28,7 +30,9 @@ Open [`preview/index.html`](preview/index.html) in a browser. It is one self-con
 │   ├── metadata/*.json      ← machine-readable spec per component
 │   ├── docs/*.md            ← generated per-component docs
 │   ├── COMPONENTS.md        ← generated rule-first reference for LLMs
-│   ├── preview/examples/    ← live examples shown in the docs site
+│   ├── preview/examples/    ← live examples shown in the docs site (Storybook reuses them)
+│   ├── .storybook/          ← Storybook config: theme toggle, a11y, docs
+│   ├── stories/             ← Storybook stories: Introduction, Foundations, one file per component
 │   ├── scripts/             ← component build and token lint
 │   └── dist/                ← generated components.css and preview.js (used by the preview)
 ├── preview/
@@ -69,9 +73,42 @@ Every token records where its value came from in `$extensions`: **Garden** (copi
 
 They follow [Spartan UI](https://spartan.ng/components)'s architecture: a headless **brain** layer (behaviour and accessibility, built on Angular CDK) and a styled **helm** layer. Helm uses plain CSS classes on top of the token variables instead of Tailwind, and a lint step fails the build if any component CSS uses a primitive, a raw color or a raw length. See [`components/README.md`](components/README.md).
 
+## Run Storybook
+
+**1. Install Node.** You need Node **22** (22.22.3 or newer; 24 and 26 also work). The exact version is pinned in [`.nvmrc`](.nvmrc). Check what you have with `node -v`. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` then `nvm use` in the repo folder and it picks the right one. Otherwise download the LTS installer from [nodejs.org](https://nodejs.org).
+
+**2. Install and start.** From the repo root:
+
+```bash
+npm install          # first time only; installs everything in components/ (takes a minute or two)
+npm run storybook    # starts Storybook at http://localhost:6006
+```
+
+The first start takes about a minute while it compiles. Your browser does not open by itself: go to http://localhost:6006. Leave the terminal running; press `Ctrl+C` to stop. Edit a story, a component or its CSS and the page reloads by itself.
+
+**What you'll see:**
+
+- **Introduction**: how this Storybook works.
+- **Foundations**: every token from `tokens.json`, with previews (Color, Typography, Space and size, Shape and elevation, Motion and layers).
+- **Components**: all 17 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. The **Playground** story has the most controls.
+- **Toolbar**: the paintbrush switches Light and Dark (it sets `data-color-scheme`, exactly as your app would).
+- **Bottom panel**: **Controls** to change inputs live, **Accessibility** for axe results on the current story.
+
+**3. Build a static copy** (optional; this is what GitHub Pages serves):
+
+```bash
+npm run build-storybook   # writes components/storybook-static/
+```
+
+To look at it, serve that folder with any static server, for example `npx http-server components/storybook-static`. Opening its `index.html` straight from disk does not work.
+
+**Published on GitHub Pages:** `.github/workflows/storybook.yml` builds Storybook on every pull request and deploys it on every push to `main`. It needs one switch, once: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site then appears at `https://<owner>.github.io/<repo>/`.
+
+**If something goes wrong:** `Unsupported engine` or Angular complaining about Node means your Node is too old (step 1). `Port 6006 is in use` means Storybook is already running in another terminal. If an install breaks halfway, delete `components/node_modules` and run `npm install` again.
+
 ## Running the builds
 
-You need **Node 18+**.
+You need **Node 22** (see `.nvmrc`) for the component builds. The token scripts run on any Node 18+.
 
 **Tokens** (no packages needed):
 
