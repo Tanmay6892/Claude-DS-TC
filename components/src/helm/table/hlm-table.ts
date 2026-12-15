@@ -9,7 +9,7 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { BrnTableSort } from '@ds/brain/table';
-import { HlmIcon } from '@ds/helm/icon';
+import { HlmIcon, phArrowDownBold, phArrowUpBold, phCaretUpDownBold } from '@ds/helm/icon';
 
 export type TableSize = 'sm' | 'md' | 'lg';
 export type CellAlign = 'start' | 'center' | 'end';
@@ -74,7 +74,7 @@ export class HlmTr {
     @if (sortKey() && _sort) {
       <button type="button" class="ds-table__sort" (click)="_sort.toggle(sortKey()!)">
         <span><ng-container [ngTemplateOutlet]="label" /></span>
-        <hlm-icon class="ds-table__sort-icon" [attr.data-active]="_dir() ? '' : null" [name]="_dir() === 'ascending' ? 'arrow-up' : _dir() === 'descending' ? 'arrow-down' : 'sort'" />
+        <hlm-icon class="ds-table__sort-icon" [attr.data-active]="_dir() ? '' : null" [icon]="_dir() === 'ascending' ? _up : _dir() === 'descending' ? _down : _both" />
       </button>
     } @else {
       <ng-container [ngTemplateOutlet]="label" />
@@ -82,6 +82,9 @@ export class HlmTr {
   `,
 })
 export class HlmTh {
+  protected readonly _up = phArrowUpBold;
+  protected readonly _down = phArrowDownBold;
+  protected readonly _both = phCaretUpDownBold;
   /** Makes the column sortable by this key. */
   readonly sortKey = input<string | null>(null);
   readonly align = input<CellAlign>('start');

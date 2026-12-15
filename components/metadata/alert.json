@@ -81,9 +81,9 @@
         },
         {
           "name": "icon",
-          "type": "IconName | false",
+          "type": "IconDef | false",
           "default": "variant icon",
-          "description": "Another icon from the set, or false for none."
+          "description": "Another icon constant (e.g. phLightning), or false for none."
         },
         {
           "name": "dismissible",

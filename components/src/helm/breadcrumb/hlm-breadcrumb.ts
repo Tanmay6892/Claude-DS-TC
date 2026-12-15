@@ -10,7 +10,7 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, computed, input, output } from '@angular/core';
 import { HlmButton } from '@ds/helm/button';
 import { HlmDropdownMenuImports } from '@ds/helm/dropdown-menu';
-import { HlmIcon } from '@ds/helm/icon';
+import { HlmIcon, phCaretRightBold, phDotsThreeBold } from '@ds/helm/icon';
 
 @Directive({ selector: 'nav[hlmBreadcrumb]', host: { class: 'ds-breadcrumb', '[attr.aria-label]': 'ariaLabel()' } })
 export class HlmBreadcrumb {
@@ -39,9 +39,9 @@ export class HlmBreadcrumbPage {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [HlmIcon],
   host: { class: 'ds-breadcrumb__separator', role: 'presentation', 'aria-hidden': 'true' },
-  template: `<ng-content><hlm-icon name="chevron-right" /></ng-content>`,
+  template: `<ng-content><hlm-icon [icon]="_chevron" /></ng-content>`,
 })
-export class HlmBreadcrumbSeparator {}
+export class HlmBreadcrumbSeparator { protected readonly _chevron = phCaretRightBold; }
 
 export interface BreadcrumbItem { label: string; href?: string; }
 
@@ -59,7 +59,7 @@ export interface BreadcrumbItem { label: string; href?: string; }
           <li hlmBreadcrumbItem>
             @if (part.kind === 'more') {
               <button hlmBtn variant="ghost" size="sm" iconOnly class="ds-breadcrumb__more" [attr.aria-label]="moreLabel() + ' (' + part.hidden.length + ')'" [hlmDropdownMenuTrigger]="more">
-                <hlm-icon name="more" />
+                <hlm-icon [icon]="_more" />
               </button>
               <ng-template #more>
                 <hlm-dropdown-menu>
@@ -81,6 +81,7 @@ export interface BreadcrumbItem { label: string; href?: string; }
   `,
 })
 export class HlmBreadcrumbTrail {
+  protected readonly _more = phDotsThreeBold;
   /** Ancestors first, current page last (its href is ignored). */
   readonly items = input.required<BreadcrumbItem[]>();
   /** Items shown before collapsing: the first, a "more" menu, then the last ones. Minimum 3. */

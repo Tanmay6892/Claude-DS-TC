@@ -1,5 +1,11 @@
 import type { Preview } from '@storybook/angular';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
+import { registerIcons } from '@ds/helm/icon';
+import { ALL_ICONS } from '@ds/helm/icon/catalog.generated';
+
+// Stories and docs examples refer to icons by name (<hlm-icon name="trash" />), which needs them registered.
+// The gallery shows every curated icon, so register them all here. Apps register only what they use.
+registerIcons(...ALL_ICONS);
 
 /**
  * Turns a story template into copy-pasteable markup for the "Show code" blocks and the Code panel:

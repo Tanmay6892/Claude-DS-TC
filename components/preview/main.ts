@@ -4,6 +4,7 @@ import { ApplicationRef, createComponent, provideZonelessChangeDetection, type T
 import { createApplication } from '@angular/platform-browser';
 import { EXAMPLES } from './examples.generated';
 import { ButtonPlayground } from './playground';
+import './icons';
 
 const registry: Record<string, Type<unknown>> = { ...EXAMPLES, 'button-playground': ButtonPlayground };
 

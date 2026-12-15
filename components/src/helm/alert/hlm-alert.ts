@@ -7,13 +7,13 @@
 //   </hlm-alert>
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, booleanAttribute, computed, input, output, signal } from '@angular/core';
 import { HlmButton } from '@ds/helm/button';
-import { HlmIcon, type IconName } from '@ds/helm/icon';
+import { HlmIcon, phBellFill, phCheckCircleFill, phInfoFill, phWarningCircleFill, phWarningFill, phXBold, type IconDef } from '@ds/helm/icon';
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 /** auto: danger is role="alert" (assertive), every other variant role="status" (polite). none: no live role. */
 export type AlertRole = 'auto' | 'status' | 'alert' | 'none';
 
-const ICON: Record<AlertVariant, IconName> = { info: 'info', success: 'success', warning: 'warning', danger: 'danger', neutral: 'bell' };
+const ICON: Record<AlertVariant, IconDef> = { info: phInfoFill, success: phCheckCircleFill, warning: phWarningFill, danger: phWarningCircleFill, neutral: phBellFill };
 
 @Component({
   selector: 'hlm-alert',
@@ -27,20 +27,21 @@ const ICON: Record<AlertVariant, IconName> = { info: 'info', success: 'success',
     '[hidden]': '_dismissed()',
   },
   template: `
-    @if (_icon(); as name) { <hlm-icon class="ds-alert__icon" [name]="name" /> }
+    @if (_icon(); as def) { <hlm-icon class="ds-alert__icon" [icon]="def" /> }
     <div class="ds-alert__content"><ng-content /></div>
     @if (dismissible()) {
-      <button hlmBtn variant="ghost" size="sm" iconOnly class="ds-alert__dismiss" [attr.aria-label]="dismissLabel()" (click)="dismiss()"><hlm-icon name="x" /></button>
+      <button hlmBtn variant="ghost" size="sm" iconOnly class="ds-alert__dismiss" [attr.aria-label]="dismissLabel()" (click)="dismiss()"><hlm-icon [icon]="_x" /></button>
     }
   `,
 })
 export class HlmAlert {
+  protected readonly _x = phXBold;
   /** Intent. Sets the colors and the default icon. */
   readonly variant = input<AlertVariant>('info');
   /** Live-region role. See the accessibility notes for when to use which. */
   readonly role = input<AlertRole>('auto');
-  /** Icon name, or false for no icon. Default: the variant's icon. */
-  readonly icon = input<IconName | false | undefined>(undefined);
+  /** Custom icon constant (e.g. phLightning), or false for no icon. Default: the variant icon. */
+  readonly icon = input<IconDef | false | undefined>(undefined);
   /** Show a dismiss (X) button. */
   readonly dismissible = input(false, { transform: booleanAttribute });
   /** Accessible name of the dismiss button. Make it specific when there are several alerts. */

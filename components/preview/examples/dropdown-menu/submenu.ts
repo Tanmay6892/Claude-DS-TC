@@ -9,7 +9,7 @@ import { HlmIcon } from '@ds/helm/icon';
   imports: [HlmButtonImports, HlmDropdownMenuImports, HlmIcon],
   template: `
     <button hlmBtn iconOnly variant="ghost" aria-label="Ticket actions" [hlmDropdownMenuTrigger]="menu">
-      <hlm-icon name="more" />
+      <hlm-icon name="dots-three" />
     </button>
 
     <ng-template #menu>

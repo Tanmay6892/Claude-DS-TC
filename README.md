@@ -2,7 +2,7 @@
 
 A token-first design system with an Angular component library, built so that designers, developers and AI agents all read from the same source of truth. Zendesk Garden supplies the raw palette and measurements; the naming, structure, tooling and components are this system's own.
 
-**What's inside:** 431 design tokens (light and dark) with WCAG AA contrast checks on 122 text/background and indicator/track pairs, and 24 Angular 22 components in five groups, documented in a self-contained, Storybook-style preview site.
+**What's inside:** 433 design tokens (light and dark) with WCAG AA contrast checks on 122 text/background and indicator/track pairs, and 25 Angular 22 components in five groups (plus 125 Phosphor icons in six weights), documented in a self-contained, Storybook-style preview site.
 
 ## Quick look
 
@@ -17,6 +17,7 @@ For a no-install look, open [`preview/index.html`](preview/index.html) in a brow
 ├── tokens.json              ← single source of truth (W3C DTCG format). Edit this.
 ├── TOKENS.md                ← generated token reference with usage rules (give it to an LLM)
 ├── CHANGELOG.md             ← what changed in each version
+├── THIRD_PARTY_NOTICES.md   ← licenses of bundled third-party material (Phosphor Icons, MIT)
 ├── dist/
 │   ├── tokens.css           ← generated CSS variables, light + dark, text and focus helpers
 │   └── tokens.flat.json     ← generated one-record-per-token manifest (AI agents, Figma sync, docs)
@@ -69,9 +70,13 @@ Every token records where its value came from in `$extensions`: **Garden** (copi
 | Forms | Field, Input, Textarea, Select, Checkbox, Radio group, Switch |
 | Feedback | Alert, Toast, Dialog, Progress, Skeleton |
 | Navigation | Tabs, Breadcrumb, Pagination, Accordion |
-| Data display | Card, Badge, Avatar, Tooltip, Table |
+| Data display | Card, Badge, Avatar, Tooltip, Table, Icon |
 
 They follow [Spartan UI](https://spartan.ng/components)'s architecture: a headless **brain** layer (behaviour and accessibility, built on Angular CDK) and a styled **helm** layer. Helm uses plain CSS classes on top of the token variables instead of Tailwind, and a lint step fails the build if any component CSS uses a primitive, a raw color or a raw length. See [`components/README.md`](components/README.md).
+
+## Icons
+
+Icons are [Phosphor](https://phosphoricons.com) (MIT, see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)): a curated set of 125 icons in six weights, shipped as one tree-shakable constant per icon and weight (`phHouse`, `phHouseFill`, `phHouseBold`…). `<hlm-icon [icon]="phHouse" />` paints with `currentColor`, scales with `font-size` or the `icon-size` tokens (`size="xs|sm|md|lg|xl"`), and is hidden from assistive tech unless you pass `label`. To add an icon, put its Phosphor name in `components/src/helm/icon/icon-set.json` and run `npm run build:all`. Details: [`components/docs/icon.md`](components/docs/icon.md).
 
 ## Run Storybook
 
@@ -89,8 +94,8 @@ The first start takes about a minute while it compiles. Your browser does not op
 **What you'll see:**
 
 - **Introduction**: how this Storybook works.
-- **Foundations**: every token from `tokens.json`, with previews (Color, Typography, Space and size, Shape and elevation, Motion and layers).
-- **Components**: all 24 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
+- **Foundations**: every token from `tokens.json`, with previews (Color, Typography, Space and size, Shape and elevation, Motion and layers), plus **Iconography**: a searchable gallery of the Phosphor icon set with weights, sizes, usage guidelines and a Playground.
+- **Components**: all 25 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
 - **Toolbar**: the paintbrush switches Light and Dark (it sets `data-color-scheme`, exactly as your app would).
 - **Bottom panel**: **Controls** to change inputs live, **Accessibility** for axe results on the current story.
 

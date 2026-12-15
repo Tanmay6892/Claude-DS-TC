@@ -6,10 +6,10 @@
 import { ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation, booleanAttribute, effect, inject, input, numberAttribute, viewChild } from '@angular/core';
 import { BrnToastService, type ToastItem, type ToastVariant } from '@ds/brain/toast';
 import { HlmButton } from '@ds/helm/button';
-import { HlmIcon, type IconName } from '@ds/helm/icon';
+import { HlmIcon, phCheckCircleFill, phInfoFill, phWarningCircleFill, phWarningFill, phXBold, type IconDef } from '@ds/helm/icon';
 
 export type ToastPosition = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end';
-const ICON: Record<ToastVariant, IconName | null> = { neutral: null, info: 'info', success: 'success', warning: 'warning', danger: 'danger' };
+const ICON: Record<ToastVariant, IconDef | null> = { neutral: null, info: phInfoFill, success: phCheckCircleFill, warning: phWarningFill, danger: phWarningCircleFill };
 
 /** The service, under its helm name (Spartan's `toast()` equivalent). */
 export { BrnToastService as HlmToastService } from '@ds/brain/toast';
@@ -30,7 +30,7 @@ export type { ToastOptions, ToastAction, ToastVariant } from '@ds/brain/toast';
           @for (t of _svc.visible(); track t.id) {
             <li class="ds-toast" [class]="'ds-toast ds-toast--' + t.variant" [attr.data-state]="t.state" [attr.data-toast-id]="t.id"
               (animationend)="_onAnimationEnd(t, $event)" (keydown.escape)="_escape(t, $event)">
-              @if (_icon(t.variant); as name) { <hlm-icon class="ds-toast__icon" [name]="name" /> }
+              @if (_icon(t.variant); as def) { <hlm-icon class="ds-toast__icon" [icon]="def" /> }
               <div class="ds-toast__content">
                 <p class="ds-toast__title">{{ t.title }}</p>
                 @if (t.description) { <p class="ds-toast__description">{{ t.description }}</p> }
@@ -39,7 +39,7 @@ export type { ToastOptions, ToastAction, ToastVariant } from '@ds/brain/toast';
                 <button hlmBtn size="sm" variant="secondary" class="ds-toast__action" (click)="_svc.runAction(t)">{{ a.label }}</button>
               }
               @if (t.dismissible) {
-                <button hlmBtn size="sm" variant="ghost" iconOnly class="ds-toast__close" [attr.aria-label]="closeLabel()" (click)="_svc.dismiss(t.id)"><hlm-icon name="x" /></button>
+                <button hlmBtn size="sm" variant="ghost" iconOnly class="ds-toast__close" [attr.aria-label]="closeLabel()" (click)="_svc.dismiss(t.id)"><hlm-icon [icon]="_x" /></button>
               }
             </li>
           }
@@ -51,6 +51,7 @@ export type { ToastOptions, ToastAction, ToastVariant } from '@ds/brain/toast';
   `,
 })
 export class HlmToaster {
+  protected readonly _x = phXBold;
   /** Corner or edge of the viewport the stack sits in. */
   readonly position = input<ToastPosition>('bottom-end');
   /** How many toasts show at once. Newer ones push older ones into a queue. */

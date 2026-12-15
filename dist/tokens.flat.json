@@ -1,6 +1,6 @@
 {
   "generatedFrom": "tokens.json",
-  "count": 431,
+  "count": 433,
   "tokens": [
     {
       "name": "color.white",
@@ -6370,6 +6370,22 @@
       "contrast": []
     },
     {
+      "name": "icon-size.xs",
+      "cssVar": "--icon-size-xs",
+      "type": "dimension",
+      "tier": "primitive",
+      "description": "Icon size xs = 10px. Glyph-level only: tiny indicators beside caption text.",
+      "use": null,
+      "avoid": null,
+      "aliasLight": null,
+      "aliasDark": null,
+      "light": "10px",
+      "dark": "10px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
       "name": "icon-size.sm",
       "cssVar": "--icon-size-sm",
       "type": "dimension",
@@ -6415,6 +6431,22 @@
       "dark": "26px",
       "provenance": "garden",
       "source": "@zendeskgarden/react-theming@9.16.1 dist/esm/elements/theme/index.js",
+      "contrast": []
+    },
+    {
+      "name": "icon-size.xl",
+      "cssVar": "--icon-size-xl",
+      "type": "dimension",
+      "tier": "primitive",
+      "description": "Icon size xl = 32px. Empty states, feature tiles and large touch targets.",
+      "use": null,
+      "avoid": null,
+      "aliasLight": null,
+      "aliasDark": null,
+      "light": "32px",
+      "dark": "32px",
+      "provenance": "custom",
+      "source": null,
       "contrast": []
     },
     {

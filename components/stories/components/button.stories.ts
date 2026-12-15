@@ -42,13 +42,13 @@ export const Large: Story = { args: { size: 'lg' } };
 
 export const WithIcon: Story = {
   args: { variant: 'secondary', label: 'Export' },
-  render: (args) => ({ props: args, template: `<button hlmBtn [variant]="variant" [size]="size" [disabled]="disabled"><hlm-icon name="download" />{{ label }}</button>` }),
+  render: (args) => ({ props: args, template: `<button hlmBtn [variant]="variant" [size]="size" [disabled]="disabled"><hlm-icon name="download-simple" />{{ label }}</button>` }),
 };
 
 export const IconOnly: Story = {
   args: { variant: 'ghost', label: 'Settings' },
   parameters: { docs: { description: { story: 'Square button with only an icon. It must have an aria-label, which the label control sets here.' } } },
-  render: (args) => ({ props: args, template: `<button hlmBtn iconOnly [variant]="variant" [size]="size" [disabled]="disabled" [attr.aria-label]="label"><hlm-icon name="settings" /></button>` }),
+  render: (args) => ({ props: args, template: `<button hlmBtn iconOnly [variant]="variant" [size]="size" [disabled]="disabled" [attr.aria-label]="label"><hlm-icon name="gear" /></button>` }),
 };
 
 export const Loading: Story = { args: { loading: true, label: 'Saving' }, parameters: describe(m, 'states', 'loading') };

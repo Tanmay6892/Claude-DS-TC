@@ -1,0 +1,238 @@
+{
+  "name": "Icon",
+  "slug": "icon",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Phosphor icons (MIT) as inline SVG. Six weights, five sizes bound to the icon-size tokens, painted with currentColor, decorative by default. Tree-shakable: only the icons you import are bundled.",
+  "import": "import { HlmIconImports, phHouse } from '@ds/helm/icon';   // imports: [HlmIconImports]",
+  "layers": {
+    "brain": "none (helm only)",
+    "helm": "src/helm/icon/",
+    "styles": "src/helm/icon/icon.css"
+  },
+  "anatomy": [
+    {
+      "part": "Glyph",
+      "description": "Inline SVG on a 256×256 grid, drawn with currentColor. One export per icon and weight, such as phHouse, phHouseFill.",
+      "tokens": [
+        "icon-size.*"
+      ]
+    },
+    {
+      "part": "Wrapper",
+      "description": "<hlm-icon> inline-flex box that sizes the glyph with font-size.",
+      "tokens": [
+        "icon-size.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-icon",
+      "element": "hlm-icon",
+      "description": "Renders one icon. Hidden from assistive tech unless label is set.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "IconDef | null",
+          "default": "null",
+          "description": "Imported icon constant, e.g. phHouse. Tree-shakable and needs no registration. Wins over name."
+        },
+        {
+          "name": "name",
+          "type": "string | null",
+          "default": "null",
+          "description": "Phosphor name, e.g. 'house'. The icon must be registered with registerIcons() or provideIcons()."
+        },
+        {
+          "name": "weight",
+          "type": "'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone'",
+          "default": "'regular'",
+          "description": "Weight, used with name. Falls back to regular if that weight isn't registered."
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | null",
+          "default": "null",
+          "description": "Size from the icon-size tokens. Unset: inherits the surrounding font-size (1em)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Accessible name. Sets role=\"img\" and aria-label; without it the icon is aria-hidden."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "regular",
+      "use": "Default for navigation, actions and form chrome.",
+      "tokens": {
+        "color": "currentColor"
+      }
+    },
+    {
+      "name": "bold",
+      "use": "Small sizes and control chrome (chevrons, checks, close) that need to hold at 12–16px.",
+      "tokens": {
+        "color": "currentColor"
+      }
+    },
+    {
+      "name": "fill",
+      "use": "Selected or active state, and status icons in alerts and toasts.",
+      "tokens": {
+        "color": "currentColor"
+      }
+    },
+    {
+      "name": "thin / light",
+      "use": "Large decorative icons (xl and above) where regular looks heavy.",
+      "tokens": {
+        "color": "currentColor"
+      }
+    },
+    {
+      "name": "duotone",
+      "use": "Empty states and feature tiles. The back layer is 20% opacity of the same color.",
+      "tokens": {
+        "color": "currentColor"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "xs",
+      "height": "icon-size.xs (10px)",
+      "text": "caption",
+      "icon": "icon-size.xs",
+      "use": "Tiny indicators beside caption text."
+    },
+    {
+      "name": "sm",
+      "height": "icon-size.sm (12px)",
+      "text": "caption, badge",
+      "icon": "icon-size.sm",
+      "use": "Badges, dense table cells, sort arrows."
+    },
+    {
+      "name": "md",
+      "height": "icon-size.md (16px)",
+      "text": "body",
+      "icon": "icon-size.md",
+      "use": "Default beside body text, in buttons and menus."
+    },
+    {
+      "name": "lg",
+      "height": "icon-size.lg (26px)",
+      "text": "heading",
+      "icon": "icon-size.lg",
+      "use": "Next to headings, avatars, standalone status."
+    },
+    {
+      "name": "xl",
+      "height": "icon-size.xl (32px)",
+      "text": "display",
+      "icon": "icon-size.xl",
+      "use": "Empty states, feature tiles."
+    }
+  ],
+  "states": [
+    {
+      "name": "static",
+      "description": "Icons have no states of their own. They inherit color from the control they sit in (hover, disabled, selected) through currentColor."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Reinforcing a label: a plus next to New ticket.",
+      "Naming an action in a space-constrained control: icon-only buttons.",
+      "Showing status next to text: info, success, warning, danger.",
+      "Navigation and file or object types where the glyph is widely understood."
+    ],
+    "whenNot": [
+      "As the only label for an uncommon action: add text or a tooltip.",
+      "Decoration that adds noise.",
+      "Brand marks or illustrations: use real artwork.",
+      "Conveying meaning by color alone."
+    ],
+    "do": [
+      "Use regular by default, fill for selected, bold for small sizes.",
+      "Size with the icon-size tokens or leave the size unset to match adjacent text.",
+      "Give icon-only buttons an aria-label on the button, and keep the icon decorative.",
+      "Color icons with semantic foreground tokens (color.foreground.neutral.subtle, color.foreground.danger.default), never hex."
+    ],
+    "dont": [
+      "Mix weights in one toolbar or menu.",
+      "Scale an icon with width/height: change the size token.",
+      "Put label on an icon that already sits next to visible text with the same meaning.",
+      "Import the whole catalog in an app."
+    ]
+  },
+  "content": [
+    "Icon name in code is the Phosphor name in kebab-case: caret-down, not chevron-down.",
+    "aria-label on the control describes the action (Delete ticket), not the glyph (trash can).",
+    "label on a standalone icon describes the meaning (Solved), not the picture."
+  ],
+  "accessibility": {
+    "role": "Decorative icons: aria-hidden=\"true\". With label: role=\"img\" and aria-label.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable. Focus belongs to the button or link that holds the icon."
+      }
+    ],
+    "notes": [
+      "Icon-only buttons need an accessible name (hlmBtn warns in dev mode).",
+      "Icon color must reach 3:1 against its background when it conveys meaning (WCAG 1.4.11). Use the *-default foreground tokens, which are checked.",
+      "Status icons are always paired with text or a label: color and shape alone are not enough.",
+      "Icons follow forced-colors mode because they paint with currentColor."
+    ]
+  },
+  "examples": [
+    {
+      "id": "icon-weights",
+      "title": "Weights",
+      "description": "The six Phosphor weights, imported as constants.",
+      "file": "preview/examples/icon/weights.ts"
+    },
+    {
+      "id": "icon-sizes",
+      "title": "Sizes",
+      "description": "xs to xl from the icon-size tokens, and inheriting text size.",
+      "file": "preview/examples/icon/sizes.ts"
+    },
+    {
+      "id": "icon-accessibility",
+      "title": "Decorative and informative",
+      "description": "Icon-only button, button with text, and icons with a label.",
+      "file": "preview/examples/icon/accessibility.ts"
+    },
+    {
+      "id": "icon-by-name",
+      "title": "By name",
+      "description": "Register icons once, then use name and weight.",
+      "file": "preview/examples/icon/by-name.ts"
+    }
+  ],
+  "aiHints": [
+    "Prefer <hlm-icon [icon]=\"phHouse\" /> with the imported constant; use name=\"house\" only after registerIcons()/provideIcons().",
+    "Names are Phosphor names (caret-down, gear, dots-three, sign-out), not chevron-down or settings.",
+    "Add an icon: add its name to src/helm/icon/icon-set.json, run npm run build, import phName / phNameFill / phNameBold.",
+    "Icon-only buttons: <button hlmBtn iconOnly aria-label=\"…\"><hlm-icon [icon]=\"phTrash\" /></button>.",
+    "Never set icon colors with hex or palette tokens; use color.foreground.* semantic tokens or inherit.",
+    "Never import catalog.generated.ts in an app: it bundles every icon."
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-icon",
+  "tokens": [
+    "icon-size.lg",
+    "icon-size.md",
+    "icon-size.sm",
+    "icon-size.xl",
+    "icon-size.xs"
+  ]
+}

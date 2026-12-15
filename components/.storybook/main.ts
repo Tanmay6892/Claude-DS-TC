@@ -10,7 +10,7 @@ const config: StorybookConfig = {
   // Sidebar order (Storybook 11 reads story sorting from main.ts, not from preview parameters).
   storySorts: [
     {
-      order: ['Introduction', 'Foundations', ['Color', 'Typography', 'Space and size', 'Shape and elevation', 'Motion and layers'], 'Components', ['Actions', 'Forms', 'Feedback', 'Navigation', 'Data display']],
+      order: ['Introduction', 'Foundations', ['Color', 'Typography', 'Space and size', 'Shape and elevation', 'Motion and layers', 'Iconography'], 'Components', ['Actions', 'Forms', 'Feedback', 'Navigation', 'Data display']],
     },
   ],
   core: { disableTelemetry: true },

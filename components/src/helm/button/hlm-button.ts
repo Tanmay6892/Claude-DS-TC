@@ -3,6 +3,7 @@
 // on a native <button> or <a>, so you keep full control of the element and its attributes.
 import { ChangeDetectionStrategy, Component, HOST_TAG_NAME, ViewEncapsulation, booleanAttribute, computed, inject, input, isDevMode, afterNextRender, ElementRef } from '@angular/core';
 import { BrnButton } from '@ds/brain/button';
+import { HlmIcon, phCircleNotchBold } from '@ds/helm/icon';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -18,6 +19,7 @@ export function buttonVariants(o: { variant?: ButtonVariant; size?: ButtonSize; 
   exportAs: 'hlmBtn',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [HlmIcon],
   hostDirectives: [{ directive: BrnButton, inputs: ['disabled', 'loading'] }],
   host: {
     'data-slot': 'button',
@@ -26,13 +28,14 @@ export function buttonVariants(o: { variant?: ButtonVariant; size?: ButtonSize; 
   },
   template: `
     @if (_brn.loading()) {
-      <span class="ds-button__spinner" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" focusable="false"><circle cx="8" cy="8" r="6" stroke-opacity=".25" stroke-width="2"/><path d="M14 8a6 6 0 0 0-6-6" stroke-width="2"/></svg></span>
+      <span class="ds-button__spinner" aria-hidden="true"><hlm-icon [icon]="_spinner" /></span>
     }
     <ng-content />
     @if (_brn.loading()) { <span class="ds-visually-hidden">{{ loadingLabel() }}</span> }
   `,
 })
 export class HlmButton {
+  protected readonly _spinner = phCircleNotchBold;
   /** Visual emphasis. One primary per view. */
   readonly variant = input<ButtonVariant>('primary');
   /** Height and type scale: sm 32px, md 40px, lg 48px (size.control.*). */

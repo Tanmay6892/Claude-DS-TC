@@ -12,7 +12,7 @@ import { ChangeDetectionStrategy, Component, Directive, Injectable, TemplateRef,
 import { DialogRef } from '@angular/cdk/dialog';
 import { BrnDialog, BrnDialogClose, BrnDialogDescription, BrnDialogService, BrnDialogTitle, type BrnDialogOptions } from '@ds/brain/dialog';
 import { HlmButton } from '@ds/helm/button';
-import { HlmIcon } from '@ds/helm/icon';
+import { HlmIcon, phXBold } from '@ds/helm/icon';
 
 export type DialogSize = 'sm' | 'md' | 'lg';
 const PANE = 'ds-dialog-pane';
@@ -54,11 +54,12 @@ export class HlmDialog {
   template: `
     <ng-content />
     @if (_showClose()) {
-      <button hlmBtn variant="ghost" size="sm" iconOnly brnDialogClose class="ds-dialog__close" [attr.aria-label]="closeLabel()"><hlm-icon name="x" /></button>
+      <button hlmBtn variant="ghost" size="sm" iconOnly brnDialogClose class="ds-dialog__close" [attr.aria-label]="closeLabel()"><hlm-icon [icon]="_x" /></button>
     }
   `,
 })
 export class HlmDialogContent {
+  protected readonly _x = phXBold;
   /** Width: sm 400px, md 544px, lg 800px (size.dialog.*). Never wider than the viewport. */
   readonly size = input<DialogSize>('md');
   /** Show the close (X) button. Default: true for dialogs, false for alert dialogs. */

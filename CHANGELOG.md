@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.6: Iconography with Phosphor Icons (2026-12-15)
+
+- **Icon** (`hlm-icon`, helm only): renders [Phosphor](https://phosphoricons.com) icons (MIT) as inline SVG with `currentColor`. Inputs: `icon` (an imported constant, tree-shakable), `name` + `weight` (needs `registerIcons()` / `provideIcons()`), `size` (`xs|sm|md|lg|xl`, bound to `icon-size.*`; unset inherits the text size) and `label` (adds `role="img"` and an accessible name; icons are `aria-hidden` otherwise).
+- **Why `@phosphor-icons/core` and not an Angular wrapper:** it ships plain SVG assets under MIT, so we generate one small constant per icon and weight and own the component. Imports of unused icons are dropped by the bundler, and there is no runtime dependency (the package is dev-only). The community Angular wrappers add a runtime and either bundle a whole weight or need their own registry.
+- **Curated set:** 125 icons in `components/src/helm/icon/icon-set.json`, in six weights (thin, light, regular, bold, fill, duotone). `npm run build` regenerates `phosphor.generated.ts` and `catalog.generated.ts`; adding an icon is one line in the JSON.
+- **New tokens:** `icon-size.xs` (10px) and `icon-size.xl` (32px). Existing `sm`, `md` and `lg` are unchanged. 433 tokens, all 122 contrast pairs still pass.
+- **Components now use the Icon** in place of hand-drawn SVGs: Button spinner, Alert and Toast status icons (fill), Dialog, Popover, Alert and Toast close, Field error, Select chevron and option check, Dropdown Menu check, radio dot and submenu chevron, Accordion chevron, Pagination previous/next, Breadcrumb separator and overflow, Table sort. Control chrome uses the bold weight to match the previous 1.5px strokes. Checkbox and Radio keep their CSS-drawn marks because they are native inputs. Progress keeps its ring, which is a chart, not an icon.
+- **Breaking:** icon names are now Phosphor names (`caret-down`, `gear`, `dots-three`, `sign-out`, `download-simple`) in place of the old minimal set, and nothing is registered by default. `hlm-alert`'s `icon` input takes an icon constant or `false`.
+- **Storybook:** Foundations › Iconography with a searchable gallery, weights, sizes, accessibility and a Playground.
+- **Legal:** `THIRD_PARTY_NOTICES.md` carries the Phosphor MIT notice.
+
 ## v2.5: Tooltip, Popover, Avatar, Pagination, Accordion, Skeleton and Progress (2026-12-15)
 
 - **Tooltip** (brain: `BrnTooltipTrigger` on the CDK overlay): APG tooltip with WCAG 1.4.13 behaviour. Hover shows after 500ms, keyboard focus at once, moving between triggers skips the delay, Escape hides it without closing a surrounding dialog, and the pointer can move onto it. Text is wired with CDK's `AriaDescriber`, so the trigger is described even before the tooltip shows. Inputs are `tooltipSide`/`tooltipAlign`, so a button can carry both a tooltip and a dropdown menu.

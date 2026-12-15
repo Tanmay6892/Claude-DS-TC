@@ -8,7 +8,7 @@ import { HlmIcon } from '@ds/helm/icon';
   imports: [HlmButtonImports, HlmDropdownMenuImports, HlmIcon],
   template: `
     <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu">
-      My account <hlm-icon name="chevron-down" />
+      My account <hlm-icon name="caret-down" />
     </button>
 
     <ng-template #menu>
@@ -19,7 +19,7 @@ import { HlmIcon } from '@ds/helm/icon';
             <hlm-icon name="user" /> Profile <hlm-dropdown-menu-shortcut>⇧⌘P</hlm-dropdown-menu-shortcut>
           </button>
           <button hlmDropdownMenuItem aria-keyshortcuts="Meta+,">
-            <hlm-icon name="settings" /> Settings <hlm-dropdown-menu-shortcut>⌘,</hlm-dropdown-menu-shortcut>
+            <hlm-icon name="gear" /> Settings <hlm-dropdown-menu-shortcut>⌘,</hlm-dropdown-menu-shortcut>
           </button>
           <button hlmDropdownMenuItem disabled>
             <hlm-icon name="user" /> Billing (admins only)
@@ -27,7 +27,7 @@ import { HlmIcon } from '@ds/helm/icon';
         </hlm-dropdown-menu-group>
         <hlm-dropdown-menu-separator />
         <button hlmDropdownMenuItem variant="destructive"><hlm-icon name="trash" /> Delete account</button>
-        <button hlmDropdownMenuItem><hlm-icon name="log-out" /> Sign out</button>
+        <button hlmDropdownMenuItem><hlm-icon name="sign-out" /> Sign out</button>
       </hlm-dropdown-menu>
     </ng-template>
   `,

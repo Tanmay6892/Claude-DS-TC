@@ -12,7 +12,7 @@ import { HlmTooltipImports } from '@ds/helm/tooltip';
   template: `
     <div class="bar" role="toolbar" aria-label="Ticket actions">
       <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Copy ticket link" hlmTooltipTrigger="Copy ticket link"><hlm-icon name="copy" /></button>
-      <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Download as PDF" hlmTooltipTrigger="Download as PDF"><hlm-icon name="download" /></button>
+      <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Download as PDF" hlmTooltipTrigger="Download as PDF"><hlm-icon name="download-simple" /></button>
       <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Notification settings" hlmTooltipTrigger="Notification settings"><hlm-icon name="bell" /></button>
       <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Delete ticket" hlmTooltipTrigger="Delete ticket"><hlm-icon name="trash" /></button>
     </div>

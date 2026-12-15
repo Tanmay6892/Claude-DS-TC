@@ -8,6 +8,7 @@
 // Use the heading level that fits the page outline (h2–h6).
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, input } from '@angular/core';
 import { BrnAccordion, BrnAccordionContent, BrnAccordionItem, BrnAccordionTrigger } from '@ds/brain/accordion';
+import { HlmIcon, phCaretDownBold } from '@ds/helm/icon';
 
 @Directive({
   selector: 'hlm-accordion',
@@ -35,14 +36,15 @@ export class HlmAccordionHeading {}
   selector: 'button[hlmAccordionTrigger]',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [HlmIcon],
   hostDirectives: [BrnAccordionTrigger],
   host: { class: 'ds-accordion__trigger' },
   template: `
     <span class="ds-accordion__label"><ng-content /></span>
-    <svg class="ds-accordion__chevron" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6L8 10.5 12.5 6"/></svg>
+    <hlm-icon class="ds-accordion__chevron" [icon]="_chevron" />
   `,
 })
-export class HlmAccordionTrigger {}
+export class HlmAccordionTrigger { protected readonly _chevron = phCaretDownBold; }
 
 @Component({
   selector: 'hlm-accordion-content',

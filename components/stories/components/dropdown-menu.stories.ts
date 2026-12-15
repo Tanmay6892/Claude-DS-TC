@@ -32,7 +32,7 @@ const meta: Meta<Args> = {
   render: (args) => ({
     props: args,
     template: `
-      <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu" [side]="side" [align]="align" (hlmDropdownMenuOpened)="onOpened()" (hlmDropdownMenuClosed)="onClosed()">My account <hlm-icon name="chevron-down" /></button>
+      <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu" [side]="side" [align]="align" (hlmDropdownMenuOpened)="onOpened()" (hlmDropdownMenuClosed)="onClosed()">My account <hlm-icon name="caret-down" /></button>
       <ng-template #menu>
         <hlm-dropdown-menu>
           <hlm-dropdown-menu-label [inset]="inset">Signed in as Asha</hlm-dropdown-menu-label>

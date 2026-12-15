@@ -89,7 +89,7 @@ import { HlmAlertImports } from '@ds/helm/alert';   // imports: [HlmAlertImports
 
 **Parts, inputs and outputs**
 
-- `hlm-alert`: `variant` 'info' | 'success' | 'warning' | 'danger' | 'neutral' = 'info'; `role` 'auto' | 'status' | 'alert' | 'none' = 'auto'; `icon` IconName | false = variant icon; `dismissible` boolean = false; `dismissLabel` string = 'Dismiss'; `(dismissed)` output: void; `reset()` method
+- `hlm-alert`: `variant` 'info' | 'success' | 'warning' | 'danger' | 'neutral' = 'info'; `role` 'auto' | 'status' | 'alert' | 'none' = 'auto'; `icon` IconDef | false = variant icon; `dismissible` boolean = false; `dismissLabel` string = 'Dismiss'; `(dismissed)` output: void; `reset()` method
 - `[hlmAlertTitle]`
 - `[hlmAlertDescription]`
 - `[hlmAlertActions]`
@@ -430,7 +430,7 @@ import { HlmIcon } from '@ds/helm/icon';
         <h3 hlmCardTitle id="card-req-title">Asha Rao</h3>
         <p hlmCardDescription>Requester · Acme Retail</p>
         <hlm-card-action>
-          <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Requester actions" [hlmDropdownMenuTrigger]="menu"><hlm-icon name="more" /></button>
+          <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Requester actions" [hlmDropdownMenuTrigger]="menu"><hlm-icon name="dots-three" /></button>
           <ng-template #menu>
             <hlm-dropdown-menu>
               <button hlmDropdownMenuItem>View profile</button>
@@ -679,7 +679,7 @@ import { HlmIcon } from '@ds/helm/icon';
   imports: [HlmButtonImports, HlmDropdownMenuImports, HlmIcon],
   template: `
     <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu">
-      My account <hlm-icon name="chevron-down" />
+      My account <hlm-icon name="caret-down" />
     </button>
 
     <ng-template #menu>
@@ -690,7 +690,7 @@ import { HlmIcon } from '@ds/helm/icon';
             <hlm-icon name="user" /> Profile <hlm-dropdown-menu-shortcut>⇧⌘P</hlm-dropdown-menu-shortcut>
           </button>
           <button hlmDropdownMenuItem aria-keyshortcuts="Meta+,">
-            <hlm-icon name="settings" /> Settings <hlm-dropdown-menu-shortcut>⌘,</hlm-dropdown-menu-shortcut>
+            <hlm-icon name="gear" /> Settings <hlm-dropdown-menu-shortcut>⌘,</hlm-dropdown-menu-shortcut>
           </button>
           <button hlmDropdownMenuItem disabled>
             <hlm-icon name="user" /> Billing (admins only)
@@ -698,7 +698,7 @@ import { HlmIcon } from '@ds/helm/icon';
         </hlm-dropdown-menu-group>
         <hlm-dropdown-menu-separator />
         <button hlmDropdownMenuItem variant="destructive"><hlm-icon name="trash" /> Delete account</button>
-        <button hlmDropdownMenuItem><hlm-icon name="log-out" /> Sign out</button>
+        <button hlmDropdownMenuItem><hlm-icon name="sign-out" /> Sign out</button>
       </hlm-dropdown-menu>
     </ng-template>
   `,
@@ -774,6 +774,70 @@ export class FieldBasicExample {}
 ```
 
 **Tokens:** `color.foreground.danger.default`, `color.foreground.neutral.default`, `color.foreground.neutral.disabled`, `color.foreground.neutral.subtle`, `icon-size.sm`, `space.inline.sm`, `space.inline.xs`, `space.inset.xs`, `space.stack.xs`, `text.body.md`, `text.caption.md`, `text.label.md`
+
+## Icon
+
+Phosphor icons (MIT) as inline SVG. Six weights, five sizes bound to the icon-size tokens, painted with currentColor, decorative by default. Tree-shakable: only the icons you import are bundled.
+
+```ts
+import { HlmIconImports, phHouse } from '@ds/helm/icon';   // imports: [HlmIconImports]
+```
+
+**Selector:** `hlm-icon`
+
+**Parts, inputs and outputs**
+
+- `hlm-icon`: `icon` IconDef | null = null; `name` string | null = null; `weight` 'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone' = 'regular'; `size` 'xs' | 'sm' | 'md' | 'lg' | 'xl' | null = null; `label` string = ''
+
+**Variants:** `regular` (Default for navigation, actions and form chrome); `bold` (Small sizes and control chrome (chevrons, checks, close) that need to hold at 12–16px); `fill` (Selected or active state, and status icons in alerts and toasts); `thin / light` (Large decorative icons (xl and above) where regular looks heavy); `duotone` (Empty states and feature tiles. The back layer is 20% opacity of the same color)
+
+**Sizes:** `xs` icon-size.xs (10px), `sm` icon-size.sm (12px), `md` icon-size.md (16px), `lg` icon-size.lg (26px), `xl` icon-size.xl (32px)
+
+**Rules for agents**
+
+- Prefer <hlm-icon [icon]="phHouse" /> with the imported constant; use name="house" only after registerIcons()/provideIcons().
+- Names are Phosphor names (caret-down, gear, dots-three, sign-out), not chevron-down or settings.
+- Add an icon: add its name to src/helm/icon/icon-set.json, run npm run build, import phName / phNameFill / phNameBold.
+- Icon-only buttons: <button hlmBtn iconOnly aria-label="…"><hlm-icon [icon]="phTrash" /></button>.
+- Never set icon colors with hex or palette tokens; use color.foreground.* semantic tokens or inherit.
+- Never import catalog.generated.ts in an app: it bundles every icon.
+
+**Keyboard:** —: Not focusable. Focus belongs to the button or link that holds the icon.
+
+**Example**
+
+```ts
+import { Component } from '@angular/core';
+import { HlmIcon, phHouseThin, phHouseLight, phHouse, phHouseBold, phHouseFill, phHouseDuotone } from '@ds/helm/icon';
+
+// Import the constants you use: bundlers drop every icon you don't import, so the bundle stays small.
+// Regular is the default. Use fill for the selected or active state, bold for small sizes that need weight.
+@Component({
+  selector: 'icon-weights-example',
+  imports: [HlmIcon],
+  styles: `.row { display: flex; gap: var(--space-inline-xl); align-items: flex-end; flex-wrap: wrap; } figure { margin: 0; display: grid; justify-items: center; gap: var(--space-stack-xs); } figcaption { font: var(--text-caption-md); color: var(--color-foreground-neutral-subtle); }`,
+  template: `
+    <div class="row">
+      <figure><hlm-icon size="xl" [icon]="thin" /><figcaption>thin</figcaption></figure>
+      <figure><hlm-icon size="xl" [icon]="light" /><figcaption>light</figcaption></figure>
+      <figure><hlm-icon size="xl" [icon]="regular" /><figcaption>regular</figcaption></figure>
+      <figure><hlm-icon size="xl" [icon]="bold" /><figcaption>bold</figcaption></figure>
+      <figure><hlm-icon size="xl" [icon]="fill" /><figcaption>fill</figcaption></figure>
+      <figure><hlm-icon size="xl" [icon]="duotone" /><figcaption>duotone</figcaption></figure>
+    </div>
+  `,
+})
+export class IconWeightsExample {
+  protected readonly thin = phHouseThin;
+  protected readonly light = phHouseLight;
+  protected readonly regular = phHouse;
+  protected readonly bold = phHouseBold;
+  protected readonly fill = phHouseFill;
+  protected readonly duotone = phHouseDuotone;
+}
+```
+
+**Tokens:** `icon-size.lg`, `icon-size.md`, `icon-size.sm`, `icon-size.xl`, `icon-size.xs`
 
 ## Input
 
@@ -1575,7 +1639,7 @@ import { HlmTooltipImports } from '@ds/helm/tooltip';
   template: `
     <div class="bar" role="toolbar" aria-label="Ticket actions">
       <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Copy ticket link" hlmTooltipTrigger="Copy ticket link"><hlm-icon name="copy" /></button>
-      <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Download as PDF" hlmTooltipTrigger="Download as PDF"><hlm-icon name="download" /></button>
+      <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Download as PDF" hlmTooltipTrigger="Download as PDF"><hlm-icon name="download-simple" /></button>
       <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Notification settings" hlmTooltipTrigger="Notification settings"><hlm-icon name="bell" /></button>
       <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Delete ticket" hlmTooltipTrigger="Delete ticket"><hlm-icon name="trash" /></button>
     </div>

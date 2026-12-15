@@ -10,6 +10,7 @@ import { CdkConnectedOverlay, CdkOverlayOrigin, type ConnectedPosition } from '@
 import { BrnField, BrnFieldControl } from '@ds/brain/field';
 import { BrnSelect, BrnSelectOption } from '@ds/brain/select';
 import { wireFieldControl } from '@ds/helm/input';
+import { HlmIcon, phCaretDownBold, phCheckBold } from '@ds/helm/icon';
 
 const POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
@@ -21,7 +22,7 @@ const POSITIONS: ConnectedPosition[] = [
   exportAs: 'hlmSelect',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CdkConnectedOverlay, CdkOverlayOrigin],
+  imports: [CdkConnectedOverlay, CdkOverlayOrigin, HlmIcon],
   hostDirectives: [{ directive: BrnSelect, inputs: ['disabled'] }, BrnFieldControl],
   host: { class: 'ds-select', '[attr.data-open]': '_s.open() ? "" : null' },
   template: `
@@ -34,7 +35,7 @@ const POSITIONS: ConnectedPosition[] = [
       [attr.aria-label]="_field ? null : ariaLabel()" [disabled]="_s.disabled()"
       (click)="_s.toggle()" (keydown)="_s.onKeydown($event)" (blur)="_onBlur()">
       <span class="ds-select__value" [class.ds-select__placeholder]="!_s.selectedOption()">{{ _label() }}</span>
-      <svg class="ds-select__chevron" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 6L8 10.5 12.5 6"/></svg>
+      <hlm-icon class="ds-select__chevron" [icon]="_chevron" />
     </button>
     <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayOpen]="_s.open()"
       [cdkConnectedOverlayPositions]="positions" [cdkConnectedOverlayMinWidth]="origin.elementRef.nativeElement.offsetWidth"
@@ -46,6 +47,7 @@ const POSITIONS: ConnectedPosition[] = [
   `,
 })
 export class HlmSelect {
+  protected readonly _chevron = phCaretDownBold;
   /** Shown until a value is chosen. Write it as an instruction: "Choose a country". */
   readonly placeholder = input('Select an option');
   /** Height: sm 32px, md 40px, lg 48px. */
@@ -71,6 +73,7 @@ export class HlmSelect {
   exportAs: 'hlmOption',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [HlmIcon],
   hostDirectives: [{ directive: BrnSelectOption, inputs: ['value', 'disabled'] }],
   host: {
     class: 'ds-option', role: 'option', '[id]': '_o.id',
@@ -78,9 +81,10 @@ export class HlmSelect {
     '[attr.data-active]': '_o.active() ? "" : null',
     '(click)': '_select.select(_o)', '(mousemove)': '_hover()', '(mousedown)': '$event.preventDefault()',
   },
-  template: `<span class="ds-option__check" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg></span><ng-content />`,
+  template: `<span class="ds-option__check" aria-hidden="true"><hlm-icon [icon]="_check" /></span><ng-content />`,
 })
 export class HlmOption {
+  protected readonly _check = phCheckBold;
   protected readonly _o = inject(BrnSelectOption);
   protected readonly _select = inject(BrnSelect);
   protected _hover() { if (!this._o.disabled() && !this._o.active()) this._select.activeId.set(this._o.id); }
