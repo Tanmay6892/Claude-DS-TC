@@ -5,7 +5,7 @@ import { HlmCheckboxImports } from '@ds/helm/checkbox';
 import { CheckboxBasicExample } from '../../preview/examples/checkbox/basic';
 import { CheckboxSelectAllExample } from '../../preview/examples/checkbox/select-all';
 import spec from '../../metadata/checkbox.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { label: string; hint: string; checked: boolean; indeterminate: boolean; disabled: boolean; invalid: boolean; required: boolean };
@@ -47,3 +47,14 @@ export const WithHint: Story = { args: { label: 'Add to knowledge base', hint: '
 
 export const Basic = exampleStory(m, 'checkbox-basic', CheckboxBasicExample, 'checkbox-basic-example');
 export const SelectAll = exampleStory(m, 'checkbox-select-all', CheckboxSelectAllExample, 'checkbox-select-all-example');
+
+export const States = statesStory({
+  rows: [
+    { label: 'Unchecked', cell: (s) => `<input type="checkbox" hlmCheckbox aria-label="Unchecked (${s})"${s === 'disabled' ? ' disabled' : ''} />` },
+    { label: 'Checked', cell: (s) => `<input type="checkbox" hlmCheckbox checked aria-label="Checked (${s})"${s === 'disabled' ? ' disabled' : ''} />` },
+    { label: 'Indeterminate', cell: (s) => `<input type="checkbox" hlmCheckbox indeterminate aria-label="Indeterminate (${s})"${s === 'disabled' ? ' disabled' : ''} />` },
+    { label: 'Invalid', cell: (s) => `<hlm-field invalid><input type="checkbox" hlmCheckbox aria-label="Invalid (${s})"${s === 'disabled' ? ' disabled' : ''} /></hlm-field>` },
+  ],
+});
+export const Hover: Story = { parameters: forceState('hover', describe(m, 'states', 'hover')?.['docs']?.description?.story) };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible', describe(m, 'states', 'focus-visible')?.['docs']?.description?.story) };

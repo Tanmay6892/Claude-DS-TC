@@ -27,11 +27,12 @@
     "@angular/compiler": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@angular/platform-browser-dynamic": "^22.3.3",
-    "@storybook/addon-a11y": "^11.0.5",
-    "@storybook/addon-docs": "^11.0.5",
-    "@storybook/addon-themes": "^11.0.5",
-    "@storybook/angular": "^11.0.5",
-    "storybook": "^11.0.5",
+    "@storybook/addon-a11y": "^11.0.6",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/addon-themes": "^11.0.6",
+    "@storybook/angular": "^11.0.6",
+    "storybook": "^11.0.6",
+    "storybook-addon-pseudo-states": "^11.0.6",
     "typescript": "~6.0.3"
   },
   "engines": {

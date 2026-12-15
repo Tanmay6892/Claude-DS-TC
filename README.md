@@ -90,7 +90,7 @@ The first start takes about a minute while it compiles. Your browser does not op
 
 - **Introduction**: how this Storybook works.
 - **Foundations**: every token from `tokens.json`, with previews (Color, Typography, Space and size, Shape and elevation, Motion and layers).
-- **Components**: all 17 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. The **Playground** story has the most controls.
+- **Components**: all 17 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
 - **Toolbar**: the paintbrush switches Light and Dark (it sets `data-color-scheme`, exactly as your app would).
 - **Bottom panel**: **Controls** to change inputs live, **Accessibility** for axe results on the current story.
 

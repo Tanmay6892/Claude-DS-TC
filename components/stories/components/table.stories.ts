@@ -9,7 +9,7 @@ import { TableSortableExample } from '../../preview/examples/table/sortable';
 import { TableEmptyExample } from '../../preview/examples/table/empty';
 import { TableStickyExample } from '../../preview/examples/table/sticky';
 import spec from '../../metadata/table.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { size: string; hoverable: boolean; stickyHeader: boolean; selectedRow: number; rows: number };
@@ -62,3 +62,9 @@ export const Basic = exampleStory(m, 'table-basic', TableBasicExample, 'table-ba
 export const Sortable = exampleStory(m, 'table-sortable', TableSortableExample, 'table-sortable-example', { parameters: { layout: 'padded' } });
 export const EmptyExample = exampleStory(m, 'table-empty', TableEmptyExample, 'table-empty-example', { parameters: { layout: 'padded' } });
 export const StickyHeader = exampleStory(m, 'table-sticky', TableStickyExample, 'table-sticky-example', { parameters: { layout: 'padded' } });
+
+export const RowHover: Story = { name: 'Row hover', args: { rows: 3 }, parameters: forceState('hover', 'Every row is forced to hover here; in use only the row under the pointer changes.') };
+export const SortHeaderStates = exampleStory(m, 'table-sortable', TableSortableExample, 'table-sortable-example', {
+  name: 'Sort header hover and focus',
+  parameters: { layout: 'padded', pseudo: { hover: ['th:nth-child(2) button'], focusVisible: ['th:nth-child(3) button'] } },
+});

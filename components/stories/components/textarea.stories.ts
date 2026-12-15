@@ -5,7 +5,7 @@ import { HlmTextareaImports } from '@ds/helm/textarea';
 import { TextareaBasicExample } from '../../preview/examples/textarea/basic';
 import { TextareaStatesExample } from '../../preview/examples/textarea/states';
 import spec from '../../metadata/textarea.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { label: string; placeholder: string; rows: number; resizable: boolean; disabled: boolean; readonly: boolean; invalid: boolean; required: boolean };
@@ -43,3 +43,14 @@ export const Required: Story = { args: { required: true }, parameters: describe(
 
 export const Basic = exampleStory(m, 'textarea-basic', TextareaBasicExample, 'textarea-basic-example');
 export const AllStates = exampleStory(m, 'textarea-states', TextareaStatesExample, 'textarea-states-example', { parameters: { layout: 'padded' } });
+
+export const States = statesStory({
+  states: ['rest', 'hover', 'focus-visible', 'disabled'],
+  minColumn: '180px',
+  rows: [
+    { label: 'Default', cell: (s) => `<textarea hlmTextarea rows="2" aria-label="Note (${s})"${s === 'disabled' ? ' disabled' : ''}></textarea>` },
+    { label: 'Invalid', cell: (s) => `<hlm-field invalid><textarea hlmTextarea rows="2" aria-label="Reason (${s})"${s === 'disabled' ? ' disabled' : ''}></textarea></hlm-field>` },
+  ],
+});
+export const Hover: Story = { parameters: forceState('hover') };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible') };

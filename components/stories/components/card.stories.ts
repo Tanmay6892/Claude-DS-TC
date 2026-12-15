@@ -6,7 +6,7 @@ import { CardBasicExample } from '../../preview/examples/card/basic';
 import { CardVariantsExample } from '../../preview/examples/card/variants';
 import { CardLinkExample } from '../../preview/examples/card/link';
 import spec from '../../metadata/card.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { title: string; description: string; body: string; variant: string; flush: boolean; withFooter: boolean };
@@ -43,3 +43,13 @@ export const Flush: Story = { args: { flush: true } };
 export const Requester = exampleStory(m, 'card-basic', CardBasicExample, 'card-basic-example');
 export const AllVariants = exampleStory(m, 'card-variants', CardVariantsExample, 'card-variants-example', { parameters: { layout: 'padded' } });
 export const LinkCard = exampleStory(m, 'card-link', CardLinkExample, 'card-link-example');
+
+export const States = statesStory({
+  states: ['rest', 'hover', 'focus-visible'],
+  minColumn: '220px',
+  rows: ['outline', 'elevated', 'filled'].map((v) => ({
+    label: v,
+    cell: (s) => `<a hlmCard variant="${v}" href="#"><hlm-card-header><h3 hlmCardTitle>Billing</h3><p hlmCardDescription>12 open tickets</p></hlm-card-header></a>`,
+  })),
+  description: 'Link cards (a[hlmCard]) are the only interactive cards; static cards have no hover or focus state.',
+});
