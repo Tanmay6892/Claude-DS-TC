@@ -1,0 +1,35 @@
+/* Alert. Semantic tokens only. Each variant sets four private properties. */
+.ds-alert {
+  --_bg: var(--color-background-info-subtle);
+  --_border: var(--color-border-info-subtle);
+  --_icon: var(--color-foreground-info-default);
+  --_title: var(--color-foreground-info-emphasis);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-inline-sm);
+  padding: var(--space-inset-md);
+  border: var(--border-width-sm) solid var(--_border);
+  border-radius: var(--radius-md);
+  background-color: var(--_bg);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+}
+.ds-alert[hidden] { display: none; }
+.ds-alert--success { --_bg: var(--color-background-success-subtle); --_border: var(--color-border-success-subtle); --_icon: var(--color-foreground-success-default); --_title: var(--color-foreground-success-emphasis); }
+.ds-alert--warning { --_bg: var(--color-background-warning-subtle); --_border: var(--color-border-warning-subtle); --_icon: var(--color-foreground-warning-default); --_title: var(--color-foreground-warning-emphasis); }
+.ds-alert--danger { --_bg: var(--color-background-danger-subtle); --_border: var(--color-border-danger-subtle); --_icon: var(--color-foreground-danger-default); --_title: var(--color-foreground-danger-emphasis); }
+.ds-alert--neutral { --_bg: var(--color-background-surface-subtle); --_border: var(--color-border-neutral-subtle); --_icon: var(--color-foreground-neutral-subtle); --_title: var(--color-foreground-neutral-default); }
+
+.ds-alert__icon { flex: none; color: var(--_icon); font-size: var(--icon-size-md); padding-block: calc(var(--space-inset-xs) / 2); }
+.ds-alert__content { flex: 1; min-width: 0; display: grid; gap: var(--space-stack-xs); }
+.ds-alert__title { margin: 0; color: var(--_title); font: var(--text-label-md); letter-spacing: var(--text-label-md-letter-spacing); }
+.ds-alert__description { margin: 0; }
+.ds-alert__actions { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); margin-block-start: var(--space-stack-xs); }
+.ds-alert > .ds-alert__dismiss { flex: none; margin-block: calc(var(--space-inset-xs) * -1); margin-inline-end: calc(var(--space-inset-xs) * -1); }
+
+@media (forced-colors: active) {
+  .ds-alert { border-color: CanvasText; }
+  .ds-alert__icon { color: CanvasText; }
+}

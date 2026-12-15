@@ -1,0 +1,223 @@
+{
+  "name": "Field",
+  "slug": "field",
+  "category": "Forms",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Wraps any form control with a label, help text and an error message, and wires them up for assistive tech: label for/id (or aria-labelledby for groups), aria-describedby, aria-invalid and aria-required. Error visibility follows Angular forms state.",
+  "import": "import { HlmFieldImports } from '@ds/helm/field';   // imports: [HlmFieldImports]",
+  "layers": {
+    "brain": "src/brain/field/brn-field.ts",
+    "helm": "src/helm/field/",
+    "styles": "src/helm/field/field.css"
+  },
+  "anatomy": [
+    {
+      "part": "Field",
+      "description": "hlm-field. Stacks the parts with stack spacing; horizontal orientation puts a checkbox or switch before its label.",
+      "tokens": [
+        "space.stack.*"
+      ]
+    },
+    {
+      "part": "Label",
+      "description": "label[hlmLabel] (or legend/span for groups). Required fields get an asterisk in the danger color.",
+      "tokens": [
+        "text.label.md",
+        "color.foreground.neutral.default",
+        "color.foreground.danger.default"
+      ]
+    },
+    {
+      "part": "Control",
+      "description": "Any control that carries BrnFieldControl: hlmInput, hlmTextarea, hlm-select, hlmCheckbox, hlmSwitch, hlm-radio-group.",
+      "tokens": []
+    },
+    {
+      "part": "Hint",
+      "description": "hlm-hint. Help text that stays visible. Always in aria-describedby.",
+      "tokens": [
+        "text.caption.md",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Error",
+      "description": "hlm-error. Hidden until the control is invalid and touched or submitted, then joins aria-describedby. Has an icon so it never relies on color alone.",
+      "tokens": [
+        "text.caption.md",
+        "color.foreground.danger.default",
+        "icon-size.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-field",
+      "element": "div-like block (helm component, hosts BrnField)",
+      "description": "Context for one control: generates ids and collects hint and error ids for aria-describedby.",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "default": "'vertical'",
+          "description": "Horizontal for checkbox and switch: control first, then label and hint."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Force the error state without Angular forms (server errors, custom logic)."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": "Mark required without a Validators.required (e.g. template-only forms)."
+        }
+      ]
+    },
+    {
+      "name": "label[hlmLabel]",
+      "element": "label | legend | span",
+      "description": "Gets an id, and for= the control id when the control is a single native element. Groups (radio group, select trigger) are labelled with aria-labelledby instead.",
+      "props": []
+    },
+    {
+      "name": "hlm-hint",
+      "element": "hlm-hint",
+      "description": "Help text. Registered in aria-describedby whenever present.",
+      "props": []
+    },
+    {
+      "name": "hlm-error",
+      "element": "hlm-error",
+      "description": "Error message. Shown and described only in the error state. Put one message per rule with @if, most important first.",
+      "props": []
+    },
+    {
+      "name": "brnField / brnFieldControl",
+      "element": "brain directives",
+      "description": "Headless wiring. brnFieldControl reads NgControl (touched, invalid, disabled, required validator) and the parent form's submitted state, then exposes errorState, ariaDescribedBy, ariaInvalid and ariaRequired signals. Put it on a custom control to join a field.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "vertical",
+      "use": "Default for inputs, textarea, select and radio groups.",
+      "tokens": {
+        "gap": "space.stack.xs"
+      }
+    },
+    {
+      "name": "horizontal",
+      "use": "Checkbox and switch: control first, label beside it, hint and error under the label.",
+      "tokens": {
+        "gap": "space.inline.sm"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "description": "Label, control and optional hint."
+    },
+    {
+      "name": "required",
+      "description": "Label shows a danger-colored asterisk (aria-hidden); control gets aria-required=\"true\"."
+    },
+    {
+      "name": "invalid",
+      "description": "After touch or submit: hlm-error becomes visible and is added to the control's aria-describedby; the control gets aria-invalid=\"true\" and its danger styling."
+    },
+    {
+      "name": "disabled",
+      "description": "When the control is disabled the label and hint switch to color.foreground.neutral.disabled."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Every form control that is not labelled by its surroundings. That is nearly all of them.",
+      "You need help text, a format example or validation messages tied to a control."
+    ],
+    "whenNot": [
+      "Search boxes in a toolbar where an aria-label and a search icon are clear enough.",
+      "A checkbox inside a table row, labelled by the row with aria-label."
+    ],
+    "do": [
+      "Write a short noun label and keep it visible. Placeholders are not labels.",
+      "Put formatting rules in the hint before the person types (Use at least 8 characters), not only in the error afterwards.",
+      "Validate on blur and on submit, then move focus to the first invalid control on submit.",
+      "Mark the minority: if most fields are required, mark the optional ones instead and say so once at the top."
+    ],
+    "dont": [
+      "Hide the label and rely on placeholder text.",
+      "Show errors on the first keystroke or before the person has interacted.",
+      "Use only red to show an error. The message and icon carry it.",
+      "Stack several messages at once; show the most useful one."
+    ]
+  },
+  "content": [
+    "Labels: one to three words, sentence case, no colon: Work email, not Email Address:.",
+    "Hints: one sentence that helps before the mistake: We'll send the invite here.",
+    "Errors say what happened and how to fix it, in plain words: Enter an email like name@company.com, not Invalid input.",
+    "Don't blame: Enter a team size between 1 and 500, not You entered a wrong number.",
+    "Required: Enter your name, Choose a plan. Use the same verb as the control (enter for text, choose/select for options, accept for terms)."
+  ],
+  "accessibility": {
+    "role": "No role of its own. Wires the label, description and state to the control.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "The field adds no keyboard behaviour; each control keeps its own."
+      }
+    ],
+    "notes": [
+      "Label to control: <label for> for native inputs; aria-labelledby for hlm-select (a button) and hlm-radio-group (role radiogroup).",
+      "aria-describedby lists hint ids always and error ids only in the error state, so screen readers don't read stale errors.",
+      "aria-invalid and the visible error switch together, after touch or submit.",
+      "The required asterisk is aria-hidden; aria-required carries the meaning.",
+      "Errors have an icon and text, so color isn't the only signal (WCAG 1.4.1)."
+    ]
+  },
+  "examples": [
+    {
+      "id": "field-basic",
+      "title": "Label, hint and error",
+      "description": "The three parts around an input. Leave the field empty and tab away to see the error and its aria wiring.",
+      "file": "preview/examples/field/basic.ts"
+    },
+    {
+      "id": "field-validation",
+      "title": "Validation with every control",
+      "description": "One reactive form using every Forms component. Submit it empty: errors appear and focus moves to the first invalid control.",
+      "file": "preview/examples/field/validation.ts"
+    }
+  ],
+  "aiHints": [
+    "Wrap every control: <hlm-field><label hlmLabel>…</label><control/><hlm-hint>…</hlm-hint><hlm-error>…</hlm-error></hlm-field>.",
+    "Do not write for=, id, aria-describedby, aria-invalid or aria-required by hand; the field sets them.",
+    "Use orientation=\"horizontal\" for hlmCheckbox and hlmSwitch.",
+    "Use one hlm-error per validator with @if (form.controls.x.hasError('required')), most important first.",
+    "Use Validators.required (or the required attribute) so aria-required is set.",
+    "On submit, call form.markAllAsTouched() and focus the first [aria-invalid=\"true\"] element."
+  ],
+  "tokens": [
+    "color.foreground.danger.default",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "icon-size.sm",
+    "space.inline.sm",
+    "space.inline.xs",
+    "space.inset.xs",
+    "space.stack.xs",
+    "text.body.md",
+    "text.caption.md",
+    "text.label.md"
+  ],
+  "framework": "Angular 22 (standalone, signals) + @angular/forms",
+  "selector": "hlm-field, label[hlmLabel], hlm-hint, hlm-error"
+}

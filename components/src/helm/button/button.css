@@ -1,0 +1,150 @@
+/* Button. Semantic tokens only: no hex, no px, no palette steps.
+ * Each variant sets four private properties (--_bg, --_fg, --_border and their -hover / -active
+ * versions) and the shared rules below consume them. To add a variant, set the same properties. */
+
+.ds-button {
+  --_bg: transparent;
+  --_bg-hover: var(--_bg);
+  --_bg-active: var(--_bg-hover);
+  --_fg: var(--color-foreground-neutral-default);
+  --_fg-hover: var(--_fg);
+  --_fg-active: var(--_fg-hover);
+  --_border: transparent;
+  --_border-hover: var(--_border);
+  --_ring: var(--color-border-primary-emphasis);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline-sm);
+  box-sizing: border-box;
+  height: var(--size-control-md);
+  min-width: var(--size-control-md);
+  padding: 0 var(--space-inset-md);
+  margin: 0;
+  border: var(--border-width-sm) solid var(--_border);
+  border-radius: var(--radius-md);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  font: var(--text-label-md);
+  letter-spacing: var(--text-label-md-letter-spacing);
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition:
+    background-color var(--motion-duration-100) var(--motion-easing-standard),
+    border-color var(--motion-duration-100) var(--motion-easing-standard),
+    color var(--motion-duration-100) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-button:hover { background-color: var(--_bg-hover); color: var(--_fg-hover); border-color: var(--_border-hover); }
+.ds-button:active { background-color: var(--_bg-active); color: var(--_fg-active); }
+
+/* Focus: Garden recipe (1px spacer + 3px ring). Built from the ring tokens so danger can swap the color. */
+.ds-button:focus-visible {
+  outline: calc(var(--focus-ring-width) - var(--focus-ring-spacer-width)) solid transparent; /* shows in forced-colors mode */
+  outline-offset: var(--focus-ring-offset);
+  box-shadow:
+    0 0 0 var(--focus-ring-spacer-width) var(--focus-ring-spacer-color),
+    0 0 0 var(--focus-ring-width) var(--_ring);
+}
+
+/* ---------- variants ---------- */
+.ds-button--primary {
+  --_bg: var(--color-background-primary-emphasis);
+  --_bg-hover: var(--color-background-primary-emphasis-hover);
+  --_bg-active: var(--color-background-primary-emphasis-active);
+  --_fg: var(--color-foreground-neutral-on-emphasis);
+}
+.ds-button--secondary { /* neutral outline: Garden "neutral basic" */
+  --_border: var(--color-border-neutral-default);
+  --_border-hover: var(--color-border-neutral-default-hover);
+  --_bg-hover: var(--color-background-neutral-ghost-hover);
+  --_bg-active: var(--color-background-neutral-ghost-active);
+  --_fg: var(--color-foreground-neutral-default);
+}
+.ds-button--outline { /* primary outline: Garden "basic" */
+  --_border: var(--color-border-primary-emphasis);
+  --_bg-hover: var(--color-background-primary-ghost-hover);
+  --_bg-active: var(--color-background-primary-ghost-active);
+  --_fg: var(--color-foreground-primary-default);
+  --_fg-hover: var(--color-foreground-primary-default-hover);
+  --_fg-active: var(--color-foreground-primary-default-active);
+}
+.ds-button--ghost {
+  --_bg-hover: var(--color-background-neutral-ghost-hover);
+  --_bg-active: var(--color-background-neutral-ghost-active);
+  --_fg: var(--color-foreground-neutral-default);
+}
+.ds-button--danger {
+  --_bg: var(--color-background-danger-emphasis);
+  --_bg-hover: var(--color-background-danger-emphasis-hover);
+  --_bg-active: var(--color-background-danger-emphasis-active);
+  --_fg: var(--color-foreground-neutral-on-emphasis);
+  --_ring: var(--color-border-danger-emphasis);
+}
+.ds-button--link {
+  --_fg: var(--color-foreground-primary-default);
+  --_fg-hover: var(--color-foreground-primary-default-hover);
+  --_fg-active: var(--color-foreground-primary-default-active);
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border-width: var(--border-width-none);
+  border-radius: var(--radius-sm);
+}
+.ds-button--link:hover { text-decoration: underline; }
+
+/* ---------- sizes ---------- */
+.ds-button--sm { height: var(--size-control-sm); min-width: var(--size-control-sm); font: var(--text-label-sm); letter-spacing: var(--text-label-sm-letter-spacing); gap: var(--space-inline-xs); }
+.ds-button--lg { height: var(--size-control-lg); min-width: var(--size-control-lg); padding-inline: var(--space-inset-lg); }
+.ds-button--link.ds-button--sm, .ds-button--link.ds-button--lg { height: auto; min-width: 0; padding: 0; }
+
+.ds-button > .ds-icon, .ds-button > svg { display: inline-flex; flex: none; font-size: var(--icon-size-md); line-height: 0; }
+.ds-button--sm > .ds-icon, .ds-button--sm > svg { font-size: var(--icon-size-sm); }
+
+/* ---------- modifiers ---------- */
+.ds-button--icon-only { padding: 0; }
+.ds-button--icon-only.ds-button--sm { width: var(--size-control-sm); }
+.ds-button--icon-only.ds-button--md { width: var(--size-control-md); }
+.ds-button--icon-only.ds-button--lg { width: var(--size-control-lg); }
+.ds-button--full-width { display: flex; width: 100%; }
+
+/* ---------- loading: keep width, hide content, show spinner ---------- */
+.ds-button[data-loading], .ds-button[data-loading]:hover, .ds-button[data-loading]:active { cursor: progress; color: transparent; }
+.ds-button[data-loading] > :not(.ds-button__spinner) { visibility: hidden; }
+.ds-button__spinner { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--icon-size-md); line-height: 0; color: var(--_fg); }
+.ds-button__spinner svg { animation: ds-spin calc(var(--motion-duration-200) * 4) linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+/* ---------- disabled (native disabled, or aria-disabled on links) ---------- */
+.ds-button:disabled,
+.ds-button[aria-disabled="true"]:not([data-loading]) {
+  --_bg: var(--color-background-disabled-default);
+  --_fg: var(--color-foreground-neutral-disabled);
+  --_border: transparent;
+  --_bg-hover: var(--_bg); --_bg-active: var(--_bg);
+  --_fg-hover: var(--_fg); --_fg-active: var(--_fg);
+  --_border-hover: var(--_border);
+  cursor: not-allowed;
+}
+.ds-button--secondary:disabled, .ds-button--outline:disabled,
+.ds-button--secondary[aria-disabled="true"]:not([data-loading]), .ds-button--outline[aria-disabled="true"]:not([data-loading]) {
+  --_bg: transparent; --_border: var(--color-border-neutral-disabled);
+}
+.ds-button--ghost:disabled, .ds-button--link:disabled,
+.ds-button--ghost[aria-disabled="true"]:not([data-loading]), .ds-button--link[aria-disabled="true"]:not([data-loading]) { --_bg: transparent; }
+.ds-button--link[aria-disabled="true"]:hover, .ds-button--link:disabled:hover { text-decoration: none; }
+
+/* Windows high contrast: keep the edge and the focus ring visible. */
+@media (forced-colors: active) {
+  .ds-button { border-color: ButtonText; }
+  .ds-button:focus-visible { outline-color: Highlight; }
+  .ds-button:disabled, .ds-button[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+}
+

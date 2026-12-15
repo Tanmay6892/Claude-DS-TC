@@ -1,0 +1,36 @@
+/* Field: label, hint, error. Semantic tokens only. */
+.ds-field { display: grid; gap: var(--space-stack-xs); align-content: start; min-width: 0; }
+.ds-field > .ds-label + * { margin-block-start: var(--space-stack-xs); }
+.ds-field--horizontal { grid-template-columns: auto 1fr; column-gap: var(--space-inline-sm); align-items: center; }
+.ds-field--horizontal > .ds-label + * { margin-block-start: 0; }
+.ds-field--horizontal > .ds-hint, .ds-field--horizontal > .ds-error { grid-column: 2; }
+
+.ds-label {
+  display: block;
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-label-md);
+  letter-spacing: var(--text-label-md-letter-spacing);
+  cursor: default;
+}
+label.ds-label[for] { cursor: pointer; }
+.ds-field--horizontal > .ds-label { font: var(--text-body-md); letter-spacing: var(--text-body-md-letter-spacing); }
+/* Required marker: aria-required already tells assistive tech, so the star is decorative. */
+.ds-label[data-required]::after { content: " *" / ""; color: var(--color-foreground-danger-default); }
+.ds-label[data-disabled] { color: var(--color-foreground-neutral-disabled); cursor: not-allowed; }
+
+.ds-hint {
+  display: block;
+  color: var(--color-foreground-neutral-subtle);
+  font: var(--text-caption-md);
+  letter-spacing: var(--text-caption-md-letter-spacing);
+}
+.ds-error {
+  display: flex;
+  gap: var(--space-inline-xs);
+  align-items: flex-start;
+  color: var(--color-foreground-danger-default);
+  font: var(--text-caption-md);
+  letter-spacing: var(--text-caption-md-letter-spacing);
+}
+.ds-error[hidden] { display: none; }
+.ds-error__icon { flex: none; font-size: var(--icon-size-sm); margin-block-start: calc(var(--space-inset-xs) / 2); }

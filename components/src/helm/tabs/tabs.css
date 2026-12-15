@@ -1,0 +1,57 @@
+/* Tabs. Semantic tokens only. State comes from brain attributes: aria-selected, data-disabled, data-orientation. */
+.ds-tabs { display: flex; flex-direction: column; gap: var(--space-stack-md); min-width: 0; }
+.ds-tabs[data-orientation="vertical"] { flex-direction: row; align-items: flex-start; }
+
+.ds-tabs__list { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ds-tabs[data-orientation="vertical"] .ds-tabs__list { flex-direction: column; flex: none; overflow: visible; }
+
+.ds-tabs__trigger {
+  --_fg: var(--color-foreground-neutral-subtle);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline-xs);
+  flex: none;
+  box-sizing: border-box;
+  height: var(--size-control-md);
+  margin: 0;
+  padding: 0 var(--space-inset-md);
+  border: 0;
+  background: transparent;
+  color: var(--_fg);
+  font: var(--text-label-md);
+  letter-spacing: var(--text-label-md-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color var(--motion-duration-100) var(--motion-easing-standard), background-color var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-tabs__trigger:hover { --_fg: var(--color-foreground-neutral-default); }
+.ds-tabs__trigger[aria-selected="true"] { --_fg: var(--color-foreground-primary-default); }
+.ds-tabs__trigger[data-disabled] { --_fg: var(--color-foreground-neutral-disabled); cursor: not-allowed; }
+.ds-tabs__trigger:focus-visible { box-shadow: inset 0 0 0 var(--focus-ring-width) var(--color-border-primary-emphasis); border-radius: var(--radius-sm); }
+
+/* line: a hairline under the list and a thick indicator under the selected tab */
+.ds-tabs--line .ds-tabs__list { box-shadow: inset 0 calc(var(--border-width-sm) * -1) 0 var(--color-border-neutral-subtle); }
+.ds-tabs--line .ds-tabs__trigger::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; height: var(--border-width-md); border-radius: var(--radius-sm); background: transparent; }
+.ds-tabs--line .ds-tabs__trigger[aria-selected="true"]::after { background: var(--color-border-primary-emphasis); }
+.ds-tabs--line .ds-tabs__trigger:hover:not([aria-selected="true"]):not([data-disabled])::after { background: var(--color-border-neutral-default); }
+.ds-tabs--line[data-orientation="vertical"] .ds-tabs__list { box-shadow: inset calc(var(--border-width-sm) * -1) 0 0 var(--color-border-neutral-subtle); }
+.ds-tabs--line[data-orientation="vertical"] .ds-tabs__trigger { justify-content: flex-start; }
+.ds-tabs--line[data-orientation="vertical"] .ds-tabs__trigger::after { inset-block: 0; inset-inline: auto 0; width: var(--border-width-md); height: auto; }
+
+/* contained: segmented control look */
+.ds-tabs--contained .ds-tabs__list { align-self: flex-start; gap: var(--space-inline-xs); padding: var(--space-inset-xs); border-radius: var(--radius-md); background: var(--color-background-surface-subtle); box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-neutral-subtle); }
+.ds-tabs--contained .ds-tabs__trigger { height: calc(var(--size-control-md) - var(--space-inset-xs) * 2); border-radius: var(--radius-sm); }
+.ds-tabs--contained .ds-tabs__trigger:hover:not([data-disabled]) { background: var(--color-background-neutral-ghost-hover); }
+.ds-tabs--contained .ds-tabs__trigger[aria-selected="true"] { --_fg: var(--color-foreground-neutral-default); background: var(--color-background-surface-default); box-shadow: var(--shadow-elevation-sm); }
+
+.ds-tabs__content { min-width: 0; flex: 1; outline: none; border-radius: var(--radius-sm); }
+.ds-tabs__content[hidden] { display: none; }
+.ds-tabs__content:focus-visible { box-shadow: 0 0 0 var(--focus-ring-spacer-width) var(--focus-ring-spacer-color), 0 0 0 var(--focus-ring-width) var(--color-border-primary-emphasis); }
+
+@media (forced-colors: active) {
+  .ds-tabs__trigger[aria-selected="true"]::after { background: Highlight; }
+  .ds-tabs__trigger[aria-selected="true"] { outline: var(--border-width-sm) solid Highlight; }
+}

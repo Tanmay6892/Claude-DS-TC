@@ -1,0 +1,248 @@
+{
+  "name": "Radio group",
+  "slug": "radio-group",
+  "category": "Forms",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Pick exactly one option from a small, visible set. Native radios inside a role=radiogroup, so arrow keys move and select and the group is one tab stop. Works with Angular forms.",
+  "import": "import { HlmRadioGroupImports } from '@ds/helm/radio-group';   // imports: [HlmRadioGroupImports]",
+  "layers": {
+    "brain": "src/brain/radio-group/brn-radio-group.ts",
+    "helm": "src/helm/radio-group/",
+    "styles": "src/helm/radio-group/radio-group.css"
+  },
+  "anatomy": [
+    {
+      "part": "Group",
+      "description": "hlm-radio-group, role=\"radiogroup\", labelled by the field label. Vertical or horizontal.",
+      "tokens": [
+        "space.stack.sm",
+        "space.inline.xl"
+      ]
+    },
+    {
+      "part": "Radio",
+      "description": "Native radio with appearance none: ring at rest, primary ring and dot when checked.",
+      "tokens": [
+        "color.border.neutral.emphasis",
+        "color.background.primary.emphasis",
+        "radius.full",
+        "icon-size.md",
+        "focus.ring.*"
+      ]
+    },
+    {
+      "part": "Label",
+      "description": "Projected content of hlm-radio, linked with label for.",
+      "tokens": [
+        "text.body.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-radio-group",
+      "element": "hlm-radio-group[role=radiogroup] (hosts BrnRadioGroup + BrnFieldControl)",
+      "description": "Holds the value. Bind ngModel, formControl or formControlName here.",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "default": "'vertical'",
+          "description": "Horizontal only for 2–3 short options."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "generated",
+          "description": "Native radio name. Generated so groups never clash."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables every radio. Also set by FormControl.disable()."
+        },
+        {
+          "name": "[formControl] / formControlName / [(ngModel)]",
+          "type": "Angular forms",
+          "default": "—",
+          "description": "The selected option's value. Touched when focus leaves the group."
+        }
+      ]
+    },
+    {
+      "name": "hlm-radio",
+      "element": "hlm-radio > input[type=radio] + label",
+      "description": "One option. Content is the label.",
+      "props": [
+        {
+          "name": "value",
+          "type": "T (required)",
+          "default": "—",
+          "description": "Value written to the group when selected. Any type."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables this option only."
+        }
+      ]
+    },
+    {
+      "name": "brnRadioGroup / brnRadio",
+      "element": "brain directives",
+      "description": "Headless value, name and ControlValueAccessor.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "vertical",
+      "use": "Default. Easiest to scan.",
+      "tokens": {
+        "gap": "space.stack.sm"
+      }
+    },
+    {
+      "name": "horizontal",
+      "use": "2–3 short options, like Yes / No.",
+      "tokens": {
+        "gap": "space.inline.xl"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "unchecked",
+      "description": "color.border.neutral.emphasis ring."
+    },
+    {
+      "name": "hover",
+      "description": "Ring to color.border.primary.emphasis."
+    },
+    {
+      "name": "checked",
+      "description": "Primary ring with an inner dot."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Focus ring around the focused radio."
+    },
+    {
+      "name": "disabled",
+      "description": "Disabled colors, not focusable; whole group or single option."
+    },
+    {
+      "name": "invalid",
+      "description": "Danger rings and field error after the group is left untouched-but-required or on submit."
+    },
+    {
+      "name": "required",
+      "description": "aria-required on the radiogroup."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "One choice from 2 to 5 options that people should see side by side.",
+      "The difference between options needs a short description."
+    ],
+    "whenNot": [
+      "More than ~6 options: use Select.",
+      "Several choices: use checkboxes.",
+      "On/off: use Switch or a single checkbox."
+    ],
+    "do": [
+      "Pre-select the safest or most common option when one exists.",
+      "Keep options mutually exclusive and in a logical order.",
+      "Use the field label as the question."
+    ],
+    "dont": [
+      "Leave a required group with no clear default unless choosing is the point.",
+      "Use horizontal layout for long labels.",
+      "Change other parts of the page drastically on selection without warning."
+    ]
+  },
+  "content": [
+    "Field label is the question: Plan, or How should we contact you?",
+    "Options: short, parallel, sentence case.",
+    "Error: Choose a plan."
+  ],
+  "accessibility": {
+    "role": "radiogroup with native radio inputs.",
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "One tab stop: lands on the checked radio, or the first one when none is checked."
+      },
+      {
+        "keys": "Arrow Down / Arrow Right",
+        "action": "Moves to and selects the next radio, wrapping (native)."
+      },
+      {
+        "keys": "Arrow Up / Arrow Left",
+        "action": "Moves to and selects the previous radio, wrapping (native)."
+      },
+      {
+        "keys": "Space",
+        "action": "Selects the focused radio if none is selected."
+      }
+    ],
+    "notes": [
+      "Native radios give roving focus for free: one tab stop, arrows move and check.",
+      "The group is labelled by the field label (aria-labelledby) and described by its hint and error.",
+      "Disabled radios are skipped by the arrows.",
+      "Works with ngModel, formControl and formControlName through a ControlValueAccessor; error state is invalid && (touched || form submitted), so nothing turns red while someone types for the first time."
+    ]
+  },
+  "examples": [
+    {
+      "id": "radio-group-basic",
+      "title": "Basic with FormControl",
+      "description": "Vertical group bound to a FormControl, with a hint.",
+      "file": "preview/examples/radio-group/basic.ts"
+    },
+    {
+      "id": "radio-group-horizontal",
+      "title": "Horizontal and disabled",
+      "description": "Numeric values in a horizontal group, and a fully disabled group.",
+      "file": "preview/examples/radio-group/horizontal.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-field><label hlmLabel>Plan</label><hlm-radio-group formControlName=\"plan\"><hlm-radio value=\"team\">Team</hlm-radio>…</hlm-radio-group></hlm-field>.",
+    "Bind the form control on the group, not on radios.",
+    "Use Select when there are more than 5–6 options.",
+    "Do not add tabindex or key handlers; native radios handle it."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.disabled.default",
+    "color.background.primary.emphasis",
+    "color.background.primary.emphasis-hover",
+    "color.background.surface.default",
+    "color.border.danger.emphasis",
+    "color.border.neutral.disabled",
+    "color.border.neutral.emphasis",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.on-emphasis",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.md",
+    "motion.duration.100",
+    "motion.easing.standard",
+    "radius.full",
+    "space.inline.sm",
+    "space.inline.xl",
+    "space.stack.sm",
+    "space.stack.xs",
+    "text.body.md"
+  ],
+  "framework": "Angular 22 (standalone, signals) + @angular/forms",
+  "selector": "hlm-radio-group, hlm-radio"
+}

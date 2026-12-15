@@ -1,0 +1,8 @@
+/* Shared utilities for every component.
+ * The token lint skips this file on purpose: the visually-hidden pattern needs literal 1px / 0
+ * values to work in all screen readers, and they are not design decisions. */
+.ds-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* CDK overlay: CDK injects its structural styles itself; put its container on the dropdown layer. */
+.cdk-overlay-container { z-index: var(--z-index-dropdown); }
+.ds-icon { display: inline-flex; line-height: 0; }

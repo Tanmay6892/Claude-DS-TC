@@ -1,0 +1,392 @@
+{
+  "name": "Dialog",
+  "slug": "dialog",
+  "category": "Feedback",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A modal window that interrupts to ask for a decision or input. On @angular/cdk/dialog: focus trap, focus return, Escape and backdrop dismiss, scroll lock, aria-modal, and automatic labelling from its title and description. Includes an alert-dialog role for destructive confirmations and a service for opening from code.",
+  "import": "import { HlmDialogImports } from '@ds/helm/dialog';   // imports: [HlmDialogImports]; HlmDialogService to open from code",
+  "layers": {
+    "brain": "src/brain/dialog/brn-dialog.ts",
+    "helm": "src/helm/dialog/",
+    "styles": "src/helm/dialog/dialog.css"
+  },
+  "anatomy": [
+    {
+      "part": "Backdrop",
+      "description": "Dims the page and blocks it. Click closes a dialog (not an alert dialog).",
+      "tokens": [
+        "color.background.overlay.default",
+        "motion.duration.200"
+      ]
+    },
+    {
+      "part": "Container",
+      "description": "cdk-dialog-container with role, aria-modal, aria-labelledby and aria-describedby.",
+      "tokens": []
+    },
+    {
+      "part": "Card",
+      "description": "hlm-dialog-content: raised surface, sm/md/lg width, never taller than the viewport.",
+      "tokens": [
+        "color.background.surface.raised",
+        "shadow.elevation.lg",
+        "radius.lg",
+        "size.dialog.*"
+      ]
+    },
+    {
+      "part": "Header",
+      "description": "Title (a heading) and optional description.",
+      "tokens": [
+        "text.heading.lg",
+        "text.body.md",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Body",
+      "description": "Scrolls when content is long; header and footer stay.",
+      "tokens": [
+        "space.inset.lg"
+      ]
+    },
+    {
+      "part": "Footer",
+      "description": "Actions, trailing aligned: secondary then primary.",
+      "tokens": [
+        "space.inline.sm"
+      ]
+    },
+    {
+      "part": "Close button",
+      "description": "Ghost icon button, top end. Hidden for alert dialogs.",
+      "tokens": [
+        "size.control.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-dialog",
+      "element": "hlm-dialog (display: contents, hosts BrnDialog)",
+      "description": "Holds the state and options of one dialog. Contains the trigger and the content template.",
+      "props": [
+        {
+          "name": "open / (openChange)",
+          "type": "boolean, two-way [(open)]",
+          "default": "false",
+          "description": "Open state. Set it to open from code; it goes back to false when closed."
+        },
+        {
+          "name": "role",
+          "type": "'dialog' | 'alertdialog'",
+          "default": "'dialog'",
+          "description": "alertdialog for destructive confirmations: no X, backdrop doesn't close."
+        },
+        {
+          "name": "closeOnBackdrop",
+          "type": "boolean",
+          "default": "true (false for alertdialog)",
+          "description": "Close when the backdrop is clicked. Turn off when closing would lose input."
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "default": "true",
+          "description": "Close on Escape."
+        },
+        {
+          "name": "autoFocus",
+          "type": "'first-tabbable' | 'dialog' | 'first-heading' | CSS selector",
+          "default": "'first-tabbable'",
+          "description": "Where focus goes on open."
+        },
+        {
+          "name": "restoreFocus",
+          "type": "boolean",
+          "default": "true",
+          "description": "Return focus to the trigger on close."
+        },
+        {
+          "name": "data",
+          "type": "any",
+          "default": "undefined",
+          "description": "Context for the template: *brnDialogContent=\"let ctx\"."
+        },
+        {
+          "name": "(closed)",
+          "type": "output: result | undefined",
+          "default": "—",
+          "description": "Fires on close with the result from brnDialogClose [result] or close(result)."
+        },
+        {
+          "name": "(opened)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Fires after opening."
+        },
+        {
+          "name": "close(result?)",
+          "type": "method (exportAs hlmDialog)",
+          "default": "—",
+          "description": "Close from the template or code."
+        }
+      ]
+    },
+    {
+      "name": "button[brnDialogTrigger]",
+      "element": "button",
+      "description": "Opens the parent hlm-dialog, or the one passed: [brnDialogTrigger]=\"dlg\". Sets aria-haspopup=\"dialog\", aria-expanded and aria-controls.",
+      "props": []
+    },
+    {
+      "name": "hlm-dialog-content",
+      "element": "div-like card (put *brnDialogContent on it)",
+      "description": "The dialog card.",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "Width 400, 544 or 800px (size.dialog.*), capped by the viewport."
+        },
+        {
+          "name": "showClose",
+          "type": "boolean",
+          "default": "true (false for alertdialog)",
+          "description": "Show the X button."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "'Close'",
+          "description": "Accessible name of the X."
+        }
+      ]
+    },
+    {
+      "name": "hlm-dialog-header, hlm-dialog-body, hlm-dialog-footer",
+      "element": "blocks",
+      "description": "Layout slots. Body scrolls; give it tabindex=\"0\" and an aria-label when it holds only text, so keyboard users can scroll it.",
+      "props": []
+    },
+    {
+      "name": "[hlmDialogTitle], [hlmDialogDescription]",
+      "element": "h2, p",
+      "description": "Label and describe the dialog automatically (aria-labelledby / aria-describedby).",
+      "props": []
+    },
+    {
+      "name": "button[brnDialogClose]",
+      "element": "button",
+      "description": "Closes the dialog it is in.",
+      "props": [
+        {
+          "name": "result",
+          "type": "any",
+          "default": "undefined",
+          "description": "Value emitted by (closed)."
+        }
+      ]
+    },
+    {
+      "name": "HlmDialogService",
+      "element": "injectable (root)",
+      "description": "open(component | template, { role, data, closeOnBackdrop, closeOnEscape, autoFocus, … }) → DialogRef. The component reads DIALOG_DATA and closes with DialogRef.close(result).",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "dialog",
+      "use": "Forms, settings, details: anything the user can cancel without harm.",
+      "tokens": {
+        "surface": "color.background.surface.raised",
+        "backdrop": "color.background.overlay.default"
+      }
+    },
+    {
+      "name": "alertdialog",
+      "use": "Confirming something destructive or irreversible. Needs a clear choice; no X.",
+      "tokens": {
+        "surface": "color.background.surface.raised",
+        "destructive action": "hlmBtn variant=\"danger\""
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "size.dialog.sm (400px wide)",
+      "text": "text.body.md",
+      "icon": "—",
+      "use": "Confirmations and alert dialogs."
+    },
+    {
+      "name": "md",
+      "height": "size.dialog.md (544px wide)",
+      "text": "text.body.md",
+      "icon": "—",
+      "use": "Default: short forms, settings."
+    },
+    {
+      "name": "lg",
+      "height": "size.dialog.lg (800px wide)",
+      "text": "text.body.md",
+      "icon": "—",
+      "use": "Wide forms, previews, long text."
+    }
+  ],
+  "states": [
+    {
+      "name": "closed",
+      "description": "Nothing rendered. Trigger has aria-expanded=\"false\"."
+    },
+    {
+      "name": "open",
+      "description": "Backdrop and card fade in (motion.duration.200, 0 with reduced motion). Page behind is aria-hidden, inert to the pointer and doesn't scroll."
+    },
+    {
+      "name": "scrolling",
+      "description": "Body scrolls inside a card capped at the viewport height minus an inset."
+    },
+    {
+      "name": "nested",
+      "description": "A second dialog stacks above; Escape closes only the top one."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "The user must decide or provide something before continuing: confirm a destructive action, fill a short form.",
+      "A focused task that is short and self-contained, where leaving the page would lose context.",
+      "Alert: persistent, inline, about this page or section, stays until the situation changes. Toast: brief, global confirmation of something the user just did, goes away by itself, never the only place important information lives. Dialog: interrupts; use when the user must decide or enter something before continuing."
+    ],
+    "whenNot": [
+      "Messages the user doesn't have to act on: use an Alert or a Toast.",
+      "Long or multi-step flows: use a page.",
+      "Confirming every action: prefer Undo in a toast for reversible actions.",
+      "Showing content people want to compare with the page behind it."
+    ],
+    "do": [
+      "Title says the task or question: Edit profile, Delete view?",
+      "Footer: the primary action on the trailing side, Cancel before it. Label buttons with the action (Delete view), not Yes/OK.",
+      "Use alertdialog with a danger button for destructive confirmations, and say what will happen.",
+      "Keep the body short; if it scrolls a lot, consider a page.",
+      "Turn off closeOnBackdrop when a click outside could lose typed input."
+    ],
+    "dont": [
+      "Open a dialog on page load or without a user action.",
+      "Nest more than one level.",
+      "Put the only Cancel inside the scrolling body.",
+      "Remove the X and Escape from normal dialogs.",
+      "Use the X as the only way to cancel an alert dialog."
+    ]
+  },
+  "content": [
+    "Title: the task (Edit profile) or a question for confirmations (Delete \"Urgent – unassigned\"?).",
+    "Description: the consequence, specific: The view is removed for all 14 agents who use it. Tickets are not deleted.",
+    "Buttons repeat the verb: Delete view / Cancel. Never Yes / No.",
+    "Discard flows: Keep editing / Discard."
+  ],
+  "accessibility": {
+    "role": "role='dialog' (or 'alertdialog') with aria-modal='true', labelled by the title and described by the description.",
+    "keyboard": [
+      {
+        "keys": "Enter / Space on the trigger",
+        "action": "Opens. Focus moves to the first focusable element (alert dialog: Cancel, by putting it first)."
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Cycles within the dialog (focus trap)."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the top dialog and returns focus to its trigger. Blocked when closeOnEscape is false."
+      }
+    ],
+    "notes": [
+      "Everything outside the dialog gets aria-hidden while it is open (CDK), so screen readers stay inside.",
+      "Focus returns to the element that opened the dialog, including from a nested dialog to its trigger.",
+      "Escape inside an open Select or menu in the dialog closes that first, not the dialog.",
+      "Alert dialogs ignore backdrop clicks so a stray click can't confirm or cancel by accident.",
+      "Page scroll is blocked with CDK's block strategy (document scroll; app-shell scroll containers need their own lock).",
+      "Body that only holds text needs tabindex=\"0\" and a name so keyboard users can scroll it."
+    ]
+  },
+  "examples": [
+    {
+      "id": "dialog-form",
+      "title": "Form in a dialog",
+      "description": "Reactive form with validation; Save closes with a result and confirms with a toast.",
+      "file": "preview/examples/dialog/form.ts"
+    },
+    {
+      "id": "dialog-alert",
+      "title": "Alert dialog",
+      "description": "Destructive confirmation: role alertdialog, no X, focus on Cancel.",
+      "file": "preview/examples/dialog/alert-dialog.ts"
+    },
+    {
+      "id": "dialog-sizes",
+      "title": "Sizes",
+      "description": "sm, md and lg widths from size.dialog.*.",
+      "file": "preview/examples/dialog/sizes.ts"
+    },
+    {
+      "id": "dialog-scrolling",
+      "title": "Long content",
+      "description": "Body scrolls; header and footer stay.",
+      "file": "preview/examples/dialog/scrolling.ts"
+    },
+    {
+      "id": "dialog-nested",
+      "title": "Nested confirmation",
+      "description": "Cancel with unsaved text asks first. Escape closes one level at a time.",
+      "file": "preview/examples/dialog/nested.ts"
+    },
+    {
+      "id": "dialog-service",
+      "title": "Open from code",
+      "description": "HlmDialogService with a component, DIALOG_DATA and a result.",
+      "file": "preview/examples/dialog/service.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-dialog><button hlmBtn brnDialogTrigger>…</button><hlm-dialog-content *brnDialogContent>…</hlm-dialog-content></hlm-dialog>.",
+    "Always include <h2 hlmDialogTitle>; add <p hlmDialogDescription> for context. Never set aria-labelledby yourself.",
+    "Destructive confirmations: role=\"alertdialog\", size=\"sm\", Cancel first, then hlmBtn variant=\"danger\" brnDialogClose [result]=\"true\".",
+    "Forms: wrap header/body/footer in <form> and make Save type=\"submit\"; close via the exported dialog only when valid.",
+    "Use HlmDialogService.open(Component, { data }) when there is no trigger in the template.",
+    "Don't nest more than one level; don't open dialogs without a user action."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.overlay.default",
+    "color.background.surface.raised",
+    "color.border.neutral.subtle",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "focus.ring.width",
+    "motion.duration.200",
+    "motion.easing.enter",
+    "motion.easing.standard",
+    "opacity.100",
+    "radius.lg",
+    "shadow.elevation.lg",
+    "size.control.sm",
+    "size.dialog.lg",
+    "size.dialog.md",
+    "size.dialog.sm",
+    "space.inline.sm",
+    "space.inset.lg",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.stack.xs",
+    "text.body.md",
+    "text.heading.lg"
+  ],
+  "framework": "Angular 22 + @angular/cdk/dialog",
+  "selector": "hlm-dialog, button[brnDialogTrigger], *brnDialogContent, hlm-dialog-content"
+}

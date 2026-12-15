@@ -1,0 +1,425 @@
+{
+  "name": "Button",
+  "slug": "button",
+  "category": "Actions",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Triggers an action in the current view: submit a form, open a dialog, save, delete. Six variants express emphasis, three sizes match the control grid, and loading, disabled, icon and full-width options cover the common cases.",
+  "import": "import { HlmButtonImports } from '@ds/helm/button';   // in your component's imports: [HlmButtonImports]",
+  "layers": {
+    "brain": "src/brain/button/brn-button.ts",
+    "helm": "src/helm/button/",
+    "styles": "src/helm/button/button.css"
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "description": "The native <button> (or <a>) that carries hlmBtn. Holds fill, border, radius and the focus ring.",
+      "tokens": [
+        "color.background.*",
+        "color.border.*",
+        "radius.md",
+        "size.control.*",
+        "focus.ring.*"
+      ]
+    },
+    {
+      "part": "Start icon",
+      "description": "Optional <hlm-icon> (or any svg) placed before the label text. Decorative.",
+      "tokens": [
+        "icon-size.md",
+        "icon-size.sm"
+      ]
+    },
+    {
+      "part": "Label",
+      "description": "Short verb-first text. Uses the label text style.",
+      "tokens": [
+        "text.label.md",
+        "text.label.sm",
+        "color.foreground.*"
+      ]
+    },
+    {
+      "part": "End icon",
+      "description": "Optional icon after the label, usually chevron-down (opens something) or arrow-right (goes somewhere).",
+      "tokens": [
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Spinner",
+      "description": "Replaces the content while loading. Keeps the button's width so the layout doesn't jump.",
+      "tokens": [
+        "motion.duration.200",
+        "icon-size.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlmBtn",
+      "element": "button[hlmBtn], a[hlmBtn] (helm component)",
+      "description": "Styled button. Put it on a native <button> or <a>; every native attribute still works. Composes BrnButton from the brain layer.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'link'",
+          "default": "'primary'",
+          "description": "Visual emphasis. Use one primary per view."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "Height and type scale: 32, 40 or 48px (size.control.*)."
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "default": "false",
+          "description": "Square button showing only the projected icon. Needs aria-label."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows a spinner, sets aria-busy and blocks clicks. Stays focusable. (from BrnButton)"
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "default": "'Loading'",
+          "description": "Text announced to screen readers while loading."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Native disabled on <button>; aria-disabled + tabindex -1 + blocked clicks on <a>. (from BrnButton)"
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": "false",
+          "description": "Stretches to the container width."
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit' | 'reset'",
+          "default": "'button'",
+          "description": "Defaults to button so it never submits a form by accident. Set submit explicitly."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "default": "''",
+          "description": "Extra classes, merged after the button classes. For layout only (margins, grid placement)."
+        }
+      ]
+    },
+    {
+      "name": "brnButton",
+      "element": "button[brnButton], a[brnButton] (brain directive)",
+      "description": "Headless behaviour only: disabled and loading semantics, no styles. Use it to build a differently styled button on the same behaviour.",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "As above."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": "As above."
+        }
+      ]
+    },
+    {
+      "name": "buttonVariants()",
+      "element": "function",
+      "description": "Returns the class string for a button look, like Spartan's buttonVariants. Use it on an element that can't take hlmBtn, such as a file input label.",
+      "props": [
+        {
+          "name": "options",
+          "type": "{ variant?, size?, iconOnly?, fullWidth? }",
+          "default": "{}",
+          "description": "Same values as the inputs."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "primary",
+      "use": "The single most important action in a view: Save, Submit, Create.",
+      "tokens": {
+        "background": "color.background.primary.emphasis (-hover, -active)",
+        "foreground": "color.foreground.neutral.on-emphasis"
+      }
+    },
+    {
+      "name": "secondary",
+      "use": "Supporting actions next to a primary one: Cancel, Save draft, Export.",
+      "tokens": {
+        "background": "transparent → color.background.neutral.ghost-hover (-active)",
+        "border": "color.border.neutral.default (-hover)",
+        "foreground": "color.foreground.neutral.default"
+      }
+    },
+    {
+      "name": "outline",
+      "use": "A branded secondary action that still needs to stand out, such as Add filter in a toolbar.",
+      "tokens": {
+        "background": "transparent → color.background.primary.ghost-hover (-active)",
+        "border": "color.border.primary.emphasis",
+        "foreground": "color.foreground.primary.default (-hover, -active)"
+      }
+    },
+    {
+      "name": "ghost",
+      "use": "Low-emphasis or repeated actions: toolbar icons, table row actions, Skip.",
+      "tokens": {
+        "background": "transparent → color.background.neutral.ghost-hover (-active)",
+        "foreground": "color.foreground.neutral.default"
+      }
+    },
+    {
+      "name": "danger",
+      "use": "Destructive, hard-to-undo actions, usually as the confirm button in a dialog.",
+      "tokens": {
+        "background": "color.background.danger.emphasis (-hover, -active)",
+        "foreground": "color.foreground.neutral.on-emphasis",
+        "focus": "color.border.danger.emphasis ring"
+      }
+    },
+    {
+      "name": "link",
+      "use": "An action that reads as inline text, such as Learn more or Resend code. For navigation, put hlmBtn on an <a>.",
+      "tokens": {
+        "foreground": "color.foreground.primary.default (-hover, -active)"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "size.control.sm (32px)",
+      "text": "text.label.sm",
+      "icon": "icon-size.sm",
+      "use": "Dense UIs: tables, toolbars, cards."
+    },
+    {
+      "name": "md",
+      "height": "size.control.md (40px)",
+      "text": "text.label.md",
+      "icon": "icon-size.md",
+      "use": "Default for forms, dialogs and pages."
+    },
+    {
+      "name": "lg",
+      "height": "size.control.lg (48px)",
+      "text": "text.label.md",
+      "icon": "icon-size.md",
+      "use": "Hero calls to action, sign-in, touch-first layouts."
+    }
+  ],
+  "states": [
+    {
+      "name": "rest",
+      "description": "Base token of the variant."
+    },
+    {
+      "name": "hover",
+      "description": "The variant's -hover token (fill one step darker in light mode, one lighter in dark)."
+    },
+    {
+      "name": "active",
+      "description": "The variant's -active token while pressed."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Garden focus ring from focus.ring.* tokens: 1px surface spacer, then a 3px ring. Danger uses the danger border color. Shown for keyboard focus only."
+    },
+    {
+      "name": "disabled",
+      "description": "color.background.disabled.default with color.foreground.neutral.disabled. Outline-style variants keep a color.border.neutral.disabled edge. Cursor not-allowed, no hover change."
+    },
+    {
+      "name": "loading",
+      "description": "Content hidden (width kept), spinner centered, aria-busy=true, clicks blocked, still focusable."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "The user triggers an action in place: submit, save, open a dialog, start a process.",
+      "You need a clear call to action, with one primary per view.",
+      "An icon-only control needs to be a real button, like a close or settings button."
+    ],
+    "whenNot": [
+      "Moving to another page or URL: use a link, or put hlmBtn on an <a> (or routerLink) if it must look like a button.",
+      "Choosing between options: use a radio group, segmented control or select.",
+      "Turning a setting on or off: use a switch or checkbox.",
+      "Offering more than three related actions: group them in a Dropdown Menu."
+    ],
+    "do": [
+      "Use one primary button per view or dialog, and put it on the trailing side of a button group.",
+      "Start labels with a verb that says what happens: Save changes, Delete project.",
+      "Keep the label the same while loading, or switch to the present participle (Saving).",
+      "Give every icon-only button an aria-label and, for unfamiliar icons, a tooltip.",
+      "Use danger only for destructive actions, and confirm anything that can't be undone."
+    ],
+    "dont": [
+      "Don't put two primary buttons side by side; demote one to secondary.",
+      "Don't disable a submit button to signal invalid input; let people submit and show the errors.",
+      "Don't use vague labels like OK, Yes or Click here.",
+      "Don't override colors with hex or palette values; add a variant that uses semantic tokens.",
+      "Don't use link-variant buttons for page navigation; links go somewhere, buttons do something."
+    ]
+  },
+  "content": [
+    "Verb first, sentence case, no ending punctuation: Create ticket, not Ticket Creation or CREATE.",
+    "Two to three words is ideal. If you need more, the action probably needs a description nearby.",
+    "Be specific in confirmations: Delete 3 tickets, not Confirm.",
+    "Use the same verb in the button and in the title of what it opens: Export → Export tickets dialog.",
+    "Icon-only buttons: the aria-label is the label. Write it as you would visible text (More actions, Close)."
+  ],
+  "accessibility": {
+    "role": "button (native <button>). On <a hlmBtn> it stays a link.",
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Moves focus to and from the button. Disabled buttons are skipped; loading buttons stay in the order."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Activates the button. A link (a[hlmBtn]) activates on Enter only, as browsers expect."
+      }
+    ],
+    "notes": [
+      "type defaults to \"button\", so a hlmBtn inside a form never submits it unless you set type=\"submit\".",
+      "Loading sets aria-busy=\"true\" and aria-disabled=\"true\" and announces loadingLabel via visually hidden text. Focus is not lost when an async action starts.",
+      "Disabled uses the native attribute, which removes the button from the tab order. If people need to discover why it is disabled, use aria-disabled with an explanation instead.",
+      "The focus ring is 3px with a 1px spacer and is checked at 3:1 against the surface (focus.ring.color).",
+      "Icon-only buttons log a console warning in dev mode when they have no accessible name.",
+      "Text and fill pairs come from the token contrast checks: on-emphasis text on primary and danger fills passes WCAG AA in light and dark.",
+      "Small buttons are 32px tall. That meets WCAG 2.2 target size (24px minimum), but prefer md or lg on touch screens."
+    ]
+  },
+  "examples": [
+    {
+      "id": "button-variants",
+      "title": "Variants",
+      "description": "Six levels of emphasis. Most views need primary plus secondary or ghost.",
+      "file": "preview/examples/button/variants.ts"
+    },
+    {
+      "id": "button-sizes",
+      "title": "Sizes",
+      "description": "Heights come from size.control.sm, md and lg, the same grid inputs will use.",
+      "file": "preview/examples/button/sizes.ts"
+    },
+    {
+      "id": "button-with-icon",
+      "title": "With icon",
+      "description": "startIcon for what the action is, endIcon for where it leads.",
+      "file": "preview/examples/button/with-icon.ts"
+    },
+    {
+      "id": "button-icon-only",
+      "title": "Icon only",
+      "description": "Square buttons for toolbars and rows. Always pass aria-label.",
+      "file": "preview/examples/button/icon-only.ts"
+    },
+    {
+      "id": "button-loading",
+      "title": "Loading",
+      "description": "Click the first button. Width is kept, clicks are blocked and focus stays put.",
+      "file": "preview/examples/button/loading.ts"
+    },
+    {
+      "id": "button-disabled",
+      "title": "Disabled",
+      "description": "Every variant's disabled look. Tab past them: they're out of the focus order.",
+      "file": "preview/examples/button/disabled.ts"
+    },
+    {
+      "id": "button-full-width",
+      "title": "Full width",
+      "description": "For narrow containers such as sign-in forms and mobile sheets.",
+      "file": "preview/examples/button/full-width.ts"
+    },
+    {
+      "id": "button-as-link",
+      "title": "On a link (a[hlmBtn])",
+      "description": "Button looks, link semantics. Use for navigation that must look like a button, including routerLink.",
+      "file": "preview/examples/button/as-link.ts"
+    },
+    {
+      "id": "button-hierarchy",
+      "title": "Button group hierarchy",
+      "description": "A dialog footer: ghost, secondary, then one primary on the trailing edge.",
+      "file": "preview/examples/button/hierarchy.ts"
+    }
+  ],
+  "aiHints": [
+    "Use the native element: <button hlmBtn> for actions, <a hlmBtn href> or routerLink for navigation. Never a <div>.",
+    "Pick variant by intent: primary (main action), secondary (supporting), outline (branded secondary), ghost (low emphasis), danger (destructive), link (inline text action).",
+    "Never more than one variant=\"primary\" in the same view or dialog.",
+    "iconOnly requires aria-label. Project the icon as content: <hlm-icon name=\"settings\" />.",
+    "Icons go inside the button as content, before the label (what it is) or after it (where it leads).",
+    "Do not add classes with colors, padding or heights. If a look is missing, add a variant in button.css using semantic tokens.",
+    "Use type=\"submit\" explicitly for form submit buttons.",
+    "Spartan mapping: default → primary, destructive → danger, size icon → iconOnly."
+  ],
+  "tokens": [
+    "border-width.none",
+    "border-width.sm",
+    "color.background.danger.emphasis",
+    "color.background.danger.emphasis-active",
+    "color.background.danger.emphasis-hover",
+    "color.background.disabled.default",
+    "color.background.neutral.ghost-active",
+    "color.background.neutral.ghost-hover",
+    "color.background.primary.emphasis",
+    "color.background.primary.emphasis-active",
+    "color.background.primary.emphasis-hover",
+    "color.background.primary.ghost-active",
+    "color.background.primary.ghost-hover",
+    "color.border.danger.emphasis",
+    "color.border.neutral.default",
+    "color.border.neutral.default-hover",
+    "color.border.neutral.disabled",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.on-emphasis",
+    "color.foreground.primary.default",
+    "color.foreground.primary.default-active",
+    "color.foreground.primary.default-hover",
+    "focus.ring.offset",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.md",
+    "icon-size.sm",
+    "motion.duration.100",
+    "motion.duration.200",
+    "motion.easing.standard",
+    "radius.md",
+    "radius.sm",
+    "size.control.lg",
+    "size.control.md",
+    "size.control.sm",
+    "space.inline.sm",
+    "space.inline.xs",
+    "space.inset.lg",
+    "space.inset.md",
+    "text.label.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone, signals, zoneless-ready)",
+  "selector": "button[hlmBtn], a[hlmBtn]"
+}

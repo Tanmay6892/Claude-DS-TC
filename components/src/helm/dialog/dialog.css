@@ -1,0 +1,77 @@
+/* Dialog. Semantic tokens only.
+ * Layers: CDK overlay pane (.ds-dialog-pane) > cdk-dialog-container (role, aria-*) > .ds-dialog (the card). */
+
+.ds-dialog-backdrop {
+  background-color: var(--color-background-overlay-default);
+  transition: opacity var(--motion-duration-200) var(--motion-easing-standard);
+}
+.ds-dialog-pane .cdk-dialog-container { outline: none; }
+
+.ds-dialog {
+  --_edge: var(--space-inset-lg);
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--size-dialog-md), 100dvw - var(--_edge) * 2);
+  max-height: calc(100dvh - var(--_edge) * 2);
+  border: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background-surface-raised);
+  box-shadow: var(--shadow-elevation-lg);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+  animation: ds-dialog-in var(--motion-duration-200) var(--motion-easing-enter);
+}
+.ds-dialog--sm { width: min(var(--size-dialog-sm), 100dvw - var(--_edge) * 2); }
+.ds-dialog--lg { width: min(var(--size-dialog-lg), 100dvw - var(--_edge) * 2); }
+@keyframes ds-dialog-in {
+  from { opacity: var(--opacity-100); transform: translateY(var(--space-inset-sm)); }
+}
+
+.ds-dialog__header {
+  display: grid;
+  gap: var(--space-stack-xs);
+  padding: var(--space-inset-lg) var(--space-inset-lg) var(--space-inset-sm);
+  /* room for the close button */
+  padding-inline-end: calc(var(--space-inset-lg) + var(--size-control-sm));
+}
+.ds-dialog:not(:has(> .ds-dialog__close)) .ds-dialog__header { padding-inline-end: var(--space-inset-lg); }
+.ds-dialog__title {
+  margin: 0;
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-heading-lg);
+  letter-spacing: var(--text-heading-lg-letter-spacing);
+}
+.ds-dialog__description {
+  margin: 0;
+  color: var(--color-foreground-neutral-subtle);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+}
+.ds-dialog__body {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-inset-sm) var(--space-inset-lg);
+}
+.ds-dialog__body:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-primary-emphasis); outline-offset: calc(var(--focus-ring-width) * -1); }
+.ds-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-inline-sm);
+  padding: var(--space-inset-md) var(--space-inset-lg) var(--space-inset-lg);
+}
+.ds-dialog > .ds-dialog__close {
+  position: absolute;
+  inset-block-start: var(--space-inset-md);
+  inset-inline-end: var(--space-inset-md);
+}
+
+@media (forced-colors: active) {
+  .ds-dialog { border-color: CanvasText; }
+}

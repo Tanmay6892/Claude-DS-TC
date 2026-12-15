@@ -1,0 +1,364 @@
+{
+  "name": "Table",
+  "slug": "table",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Rows and columns of data on real table markup. Sortable headers with aria-sort, row selection with checkboxes, an empty state, three densities, sticky header and a keyboard-scrollable container for overflow.",
+  "import": "import { HlmTableImports, sortRows } from '@ds/helm/table';   // imports: [HlmTableImports]",
+  "layers": {
+    "brain": "src/brain/table/brn-table.ts",
+    "helm": "src/helm/table/",
+    "styles": "src/helm/table/table.css"
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "description": "Bordered, scrolls on overflow, focusable named region.",
+      "tokens": [
+        "color.border.neutral.subtle",
+        "radius.md",
+        "focus.ring.*"
+      ]
+    },
+    {
+      "part": "Header row",
+      "description": "th cells on a subtle tint, label text; sticky option.",
+      "tokens": [
+        "color.background.surface.subtle",
+        "text.label.sm",
+        "color.foreground.neutral.subtle",
+        "z-index.raised"
+      ]
+    },
+    {
+      "part": "Sort button",
+      "description": "Inside sortable headers; arrow shows the direction.",
+      "tokens": [
+        "icon-size.sm",
+        "color.foreground.primary.default"
+      ]
+    },
+    {
+      "part": "Row",
+      "description": "Height from size.table.row.*, hairline divider, hover and selected fills.",
+      "tokens": [
+        "size.table.row.*",
+        "color.background.neutral.ghost-hover",
+        "color.background.primary.subtle"
+      ]
+    },
+    {
+      "part": "Empty cell",
+      "description": "Spans all columns with a message and an action.",
+      "tokens": [
+        "color.foreground.neutral.subtle"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "[hlmTableContainer]",
+      "element": "div[role=region][tabindex=0]",
+      "description": "Wrap every table. Scrolls in both directions.",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "null",
+          "description": "Name of the region. Needed whenever the table can scroll."
+        }
+      ]
+    },
+    {
+      "name": "table[hlmTable]",
+      "element": "table (hosts BrnTableSort)",
+      "description": "The table.",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "Row height 32, 40 or 64px (Garden)."
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "default": "false",
+          "description": "Header stays visible while the container scrolls."
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "default": "true",
+          "description": "Row hover fill."
+        },
+        {
+          "name": "sort / (sortChange)",
+          "type": "TableSort | null, two-way [(sort)]",
+          "default": "null",
+          "description": "{ key, direction } of the sorted column. You sort the rows (sortRows) or ask the server."
+        }
+      ]
+    },
+    {
+      "name": "th[hlmTh]",
+      "element": "th",
+      "description": "Header cell.",
+      "props": [
+        {
+          "name": "sortKey",
+          "type": "string",
+          "default": "null",
+          "description": "Makes it sortable: a button inside, aria-sort when sorted. Cycles ascending, descending, off."
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "default": "'start'",
+          "description": "end for numbers and dates."
+        },
+        {
+          "name": "shrink",
+          "type": "boolean",
+          "default": "false",
+          "description": "Width to content (checkbox and action columns)."
+        },
+        {
+          "name": "scope",
+          "type": "'col' | 'row' | …",
+          "default": "'col'",
+          "description": "Use row on row headers."
+        }
+      ]
+    },
+    {
+      "name": "td[hlmTd]",
+      "element": "td",
+      "description": "Data cell.",
+      "props": [
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "default": "'start'",
+          "description": "Match the header."
+        },
+        {
+          "name": "shrink",
+          "type": "boolean",
+          "default": "false",
+          "description": "Width to content."
+        }
+      ]
+    },
+    {
+      "name": "tr[hlmTr]",
+      "element": "tr",
+      "description": "Row.",
+      "props": [
+        {
+          "name": "selected",
+          "type": "boolean",
+          "default": "false",
+          "description": "Selected fill. The row checkbox carries the state for assistive tech."
+        }
+      ]
+    },
+    {
+      "name": "caption[hlmCaption], thead[hlmThead], tbody[hlmTbody], tfoot[hlmTfoot], td[hlmTableEmpty]",
+      "element": "native elements",
+      "description": "Caption names the table (can be visually hidden). hlmTableEmpty is a colspan cell for empty states.",
+      "props": []
+    },
+    {
+      "name": "sortRows(rows, sort, accessor?)",
+      "element": "function",
+      "description": "Returns a sorted copy. Strings use a numeric-aware collator; numbers and dates compare by value; empty values go last.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "use": "One look; density changes, not style.",
+      "tokens": {
+        "header": "color.background.surface.subtle",
+        "divider": "color.border.neutral.subtle",
+        "selected": "color.background.primary.subtle"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "size.table.row.sm (32px)",
+      "text": "text.body.sm",
+      "icon": "icon-size.sm",
+      "use": "Dense, scan-heavy data."
+    },
+    {
+      "name": "md",
+      "height": "size.table.row.md (40px)",
+      "text": "text.body.md",
+      "icon": "icon-size.sm",
+      "use": "Default."
+    },
+    {
+      "name": "lg",
+      "height": "size.table.row.lg (64px)",
+      "text": "text.body.md",
+      "icon": "icon-size.sm",
+      "use": "Rows with avatars or two lines."
+    }
+  ],
+  "states": [
+    {
+      "name": "row hover",
+      "description": "Neutral ghost fill (turn off with hoverable=false for read-only tables)."
+    },
+    {
+      "name": "row selected",
+      "description": "Primary subtle fill; neutral text passes AA on it."
+    },
+    {
+      "name": "sorted column",
+      "description": "aria-sort ascending/descending on the th, primary arrow."
+    },
+    {
+      "name": "sort hover / focus",
+      "description": "Ghost fill on the sort button; focus ring."
+    },
+    {
+      "name": "empty",
+      "description": "One spanning cell with the reason and an action."
+    },
+    {
+      "name": "sticky / overflow",
+      "description": "Header pinned while the container scrolls; container focusable to scroll by keyboard."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Comparing many items across the same attributes.",
+      "Scanning, sorting and acting on records in bulk."
+    ],
+    "whenNot": [
+      "A few items with different shapes: use cards or a list.",
+      "Layout: never use tables to position things.",
+      "Spreadsheet-style editing with cell navigation: that is a grid (role=grid), not this component."
+    ],
+    "do": [
+      "Give every table a caption (visually hidden if a heading already names it).",
+      "Align numbers and dates to the end, text to the start, and match the header.",
+      "Sort meaningful values (priority by severity, dates as dates), and set a sensible default sort.",
+      "Show an empty state that says why and offers a way out.",
+      "Put bulk actions above the table and announce the selection count."
+    ],
+    "dont": [
+      "Make whole rows clickable without a real link or button in the row.",
+      "Truncate the only identifying column.",
+      "Use zebra stripes and dividers together.",
+      "Hide columns on small screens without a way to see them; let the container scroll."
+    ]
+  },
+  "content": [
+    "Headers: short nouns, sentence case, units in the header (Size, MB).",
+    "Empty states: No tickets from \"Asha\". Clear filter.",
+    "Dates: relative for recent (2 h ago) or one consistent absolute format."
+  ],
+  "accessibility": {
+    "role": "Native table semantics (table, caption, th scope, td). Not an ARIA grid: Tab moves between interactive elements in cells.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the scroll container (when it is focusable), then sort buttons, checkboxes and links in order."
+      },
+      {
+        "keys": "Arrow keys (container focused)",
+        "action": "Scroll the table."
+      },
+      {
+        "keys": "Enter / Space on a sort button",
+        "action": "Cycles the column: ascending, descending, unsorted."
+      },
+      {
+        "keys": "Space on a checkbox",
+        "action": "Selects the row; the header checkbox selects all (indeterminate when partial)."
+      }
+    ],
+    "notes": [
+      "aria-sort is set only on the sorted column, as in the APG sortable table example.",
+      "Row checkboxes are named with the row (\"Select ticket 4521, Export button…\").",
+      "The selection count is announced from a role=status element.",
+      "The scroll container is a named region with tabindex=0 (WCAG 2.1.1 for scrollable content).",
+      "Sticky headers keep column names visible; captions keep the table named for screen readers."
+    ]
+  },
+  "examples": [
+    {
+      "id": "table-basic",
+      "title": "Basic",
+      "description": "Caption, aligned numbers and status badges.",
+      "file": "preview/examples/table/basic.ts"
+    },
+    {
+      "id": "table-sortable",
+      "title": "Sorting and selection",
+      "description": "Sortable columns with aria-sort, row selection with select-all and bulk actions.",
+      "file": "preview/examples/table/sortable.ts"
+    },
+    {
+      "id": "table-empty",
+      "title": "Empty state",
+      "description": "A filter with no results.",
+      "file": "preview/examples/table/empty.ts"
+    },
+    {
+      "id": "table-sticky",
+      "title": "Sticky header and overflow",
+      "description": "Compact rows in a fixed-height, scrollable container.",
+      "file": "preview/examples/table/sticky.ts"
+    }
+  ],
+  "aiHints": [
+    "Wrap in <div hlmTableContainer aria-label=\"…\">, then <table hlmTable> with <caption hlmCaption>.",
+    "Sortable column: <th hlmTh sortKey=\"updated\">; bind [(sort)] on the table and render sortRows(data, sort()).",
+    "Numbers and dates: align=\"end\" on th and td.",
+    "Selection: a hlmCheckbox per row with a descriptive aria-label, [selected] on the tr, indeterminate header checkbox.",
+    "Empty: @empty { <tr hlmTr><td hlmTableEmpty [attr.colspan]=\"n\">…</td></tr> }.",
+    "Never make the tr clickable; put a link in the first cell."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.neutral.ghost-hover",
+    "color.background.primary.subtle",
+    "color.background.surface.default",
+    "color.background.surface.subtle",
+    "color.border.neutral.subtle",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.default",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.sm",
+    "radius.md",
+    "radius.sm",
+    "size.table.row.lg",
+    "size.table.row.md",
+    "size.table.row.sm",
+    "space.inline.xs",
+    "space.inset.lg",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.inset.xs",
+    "text.body.md",
+    "text.body.sm",
+    "text.label.md",
+    "text.label.sm",
+    "z-index.raised"
+  ],
+  "framework": "Angular 22 (standalone, signals)",
+  "selector": "table[hlmTable] and parts, [hlmTableContainer]"
+}

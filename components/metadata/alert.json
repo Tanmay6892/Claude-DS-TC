@@ -1,0 +1,317 @@
+{
+  "name": "Alert",
+  "slug": "alert",
+  "category": "Feedback",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "An inline message about the page or a section: a status, a risk or a result that stays visible until the situation changes. Five intents, an optional title, actions and dismiss, and a live-region role that matches how urgent the message is.",
+  "import": "import { HlmAlertImports } from '@ds/helm/alert';   // imports: [HlmAlertImports]",
+  "layers": {
+    "brain": "none (helm only, like Spartan: no behaviour beyond dismiss)",
+    "helm": "src/helm/alert/",
+    "styles": "src/helm/alert/alert.css"
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "description": "Tinted surface with a matching border. Never color alone: the icon and the words carry the intent.",
+      "tokens": [
+        "color.background.*.subtle",
+        "color.border.*.subtle",
+        "radius.md",
+        "space.inset.md"
+      ]
+    },
+    {
+      "part": "Icon",
+      "description": "One per intent (info, success, warning, danger, bell for neutral). Decorative: aria-hidden.",
+      "tokens": [
+        "color.foreground.*.default",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Title",
+      "description": "Optional. One line that says what happened. Your choice of heading level.",
+      "tokens": [
+        "text.label.md",
+        "color.foreground.*.emphasis"
+      ]
+    },
+    {
+      "part": "Description",
+      "description": "What it means and what to do.",
+      "tokens": [
+        "text.body.md",
+        "color.foreground.neutral.default"
+      ]
+    },
+    {
+      "part": "Actions",
+      "description": "Optional, at most two small buttons or a link.",
+      "tokens": [
+        "space.inline.sm"
+      ]
+    },
+    {
+      "part": "Dismiss",
+      "description": "Optional ghost icon button with an aria-label.",
+      "tokens": [
+        "size.control.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-alert",
+      "element": "hlm-alert (block, role from the role input)",
+      "description": "The alert. Content is projected: title, description, actions.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'info' | 'success' | 'warning' | 'danger' | 'neutral'",
+          "default": "'info'",
+          "description": "Intent: colors and default icon."
+        },
+        {
+          "name": "role",
+          "type": "'auto' | 'status' | 'alert' | 'none'",
+          "default": "'auto'",
+          "description": "auto: danger gets role=alert (assertive), others role=status (polite). Use 'none' for alerts that are part of the page on load."
+        },
+        {
+          "name": "icon",
+          "type": "IconName | false",
+          "default": "variant icon",
+          "description": "Another icon from the set, or false for none."
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows an X button. The alert hides itself on press."
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "default": "'Dismiss'",
+          "description": "Accessible name of the X. Make it specific when several alerts can be dismissed: Dismiss trial reminder."
+        },
+        {
+          "name": "(dismissed)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Fires after the X is pressed. Move focus somewhere sensible and remember the choice if it should stay dismissed."
+        },
+        {
+          "name": "reset()",
+          "type": "method",
+          "default": "—",
+          "description": "Shows a dismissed alert again (exportAs hlmAlert)."
+        }
+      ]
+    },
+    {
+      "name": "[hlmAlertTitle]",
+      "element": "h2–h6 or p",
+      "description": "Title text in the intent's emphasis color.",
+      "props": []
+    },
+    {
+      "name": "[hlmAlertDescription]",
+      "element": "p or div",
+      "description": "Body text.",
+      "props": []
+    },
+    {
+      "name": "[hlmAlertActions]",
+      "element": "div",
+      "description": "Row for one or two related actions (hlmBtn size sm).",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "info",
+      "use": "Neutral facts the user should know: maintenance, a changed setting, a tip that matters.",
+      "tokens": {
+        "background": "color.background.info.subtle",
+        "border": "color.border.info.subtle",
+        "icon": "color.foreground.info.default",
+        "title": "color.foreground.info.emphasis"
+      }
+    },
+    {
+      "name": "success",
+      "use": "Something is set up or working, and that is worth keeping visible.",
+      "tokens": {
+        "background": "color.background.success.subtle",
+        "border": "color.border.success.subtle",
+        "icon": "color.foreground.success.default",
+        "title": "color.foreground.success.emphasis"
+      }
+    },
+    {
+      "name": "warning",
+      "use": "Something will go wrong unless the user acts: trial ending, quota nearly used.",
+      "tokens": {
+        "background": "color.background.warning.subtle",
+        "border": "color.border.warning.subtle",
+        "icon": "color.foreground.warning.default",
+        "title": "color.foreground.warning.emphasis"
+      }
+    },
+    {
+      "name": "danger",
+      "use": "Something failed or is broken now: a disconnected channel, a failed save.",
+      "tokens": {
+        "background": "color.background.danger.subtle",
+        "border": "color.border.danger.subtle",
+        "icon": "color.foreground.danger.default",
+        "title": "color.foreground.danger.emphasis"
+      }
+    },
+    {
+      "name": "neutral",
+      "use": "Context without judgement: read-only mode, an archived item.",
+      "tokens": {
+        "background": "color.background.surface.subtle",
+        "border": "color.border.neutral.subtle",
+        "icon": "color.foreground.neutral.subtle",
+        "title": "color.foreground.neutral.default"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "description": "Visible, static."
+    },
+    {
+      "name": "with actions",
+      "description": "Actions row under the text, small buttons."
+    },
+    {
+      "name": "dismissible",
+      "description": "X button at the end; the alert hides itself and emits (dismissed)."
+    },
+    {
+      "name": "dismissed",
+      "description": "hidden attribute set; reset() shows it again."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "A condition that affects the page or section and lasts: a trial ending, a broken integration, read-only mode.",
+      "A form-level error after submit that isn't tied to one field (Couldn't save. Try again.).",
+      "Alert: persistent, inline, about this page or section, stays until the situation changes. Toast: brief, global confirmation of something the user just did, goes away by itself, never the only place important information lives. Dialog: interrupts; use when the user must decide or enter something before continuing."
+    ],
+    "whenNot": [
+      "Confirming an action the user just took: use a Toast.",
+      "An error on one field: use the Field error.",
+      "A decision the user must make before continuing: use a Dialog.",
+      "Marketing or promotions."
+    ],
+    "do": [
+      "Put the alert next to what it is about: top of the page for page-wide, top of the section for a section.",
+      "Say what happened and what to do, with an action when there is one.",
+      "Use role=\"none\" for alerts that are in the page when it loads; keep live roles for alerts that appear after an action.",
+      "Pick the lowest intent that is honest: warning only when something will go wrong."
+    ],
+    "dont": [
+      "Stack several alerts; combine them or show the most important.",
+      "Auto-hide an alert; if it should disappear, it is probably a toast.",
+      "Make every alert dismissible; dismiss is for information the user has understood, not for errors that still apply.",
+      "Use danger styling for things that aren't broken."
+    ]
+  },
+  "content": [
+    "Title: what happened, in plain words, sentence case, no ending period: Email channel disconnected.",
+    "Body: why it matters and what to do: We can't fetch new emails. Reconnect the account to start again.",
+    "Action labels are verbs that finish the job: Reconnect, Add payment method. Not OK or Learn more alone.",
+    "Danger: no blame and no codes up front. Put an error code after the fix if support needs it.",
+    "Don't write \"Warning:\" or \"Error:\"; the icon and color already say it, and screen readers hear the role."
+  ],
+  "accessibility": {
+    "role": "role='status' (polite) or 'alert' (assertive) when it appears after an action; none when it is part of the page. auto picks alert for danger, status for the rest.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the actions and the dismiss button. The alert itself is not focusable."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Activates the focused action or dismiss."
+      }
+    ],
+    "notes": [
+      "role=\"alert\" interrupts the screen reader. Use it only for problems that need attention now; everything else is role=\"status\" or none.",
+      "Insertion of a role=\"alert\" element is announced. For polite messages, the region should exist before its text changes, which is why confirmations belong in toasts.",
+      "Icon is aria-hidden; the title or text must say the intent.",
+      "Text and icons pass AA on every tint in light and dark (tokens.json contrast pairs).",
+      "After dismiss, focus would fall to <body>: move it to a nearby heading or the next control (see the example)."
+    ]
+  },
+  "examples": [
+    {
+      "id": "alert-variants",
+      "title": "Variants",
+      "description": "Five intents with title and description, as page content (role none).",
+      "file": "preview/examples/alert/variants.ts"
+    },
+    {
+      "id": "alert-actions",
+      "title": "Actions and dismiss",
+      "description": "Related actions under the text and a dismiss that moves focus to the section heading.",
+      "file": "preview/examples/alert/actions.ts"
+    },
+    {
+      "id": "alert-live",
+      "title": "Appears after an action",
+      "description": "role auto: a failed save is announced assertively as role=alert.",
+      "file": "preview/examples/alert/live.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-alert variant=\"warning\" role=\"none\"><h3 hlmAlertTitle>…</h3><p hlmAlertDescription>…</p></hlm-alert> for static page alerts.",
+    "Leave role=\"auto\" only for alerts inserted after a user action; danger becomes role=alert.",
+    "Use HlmToastService, not an alert, for \"Saved\" style confirmations.",
+    "At most two actions, hlmBtn size=\"sm\" variant secondary or link, inside <div hlmAlertActions>.",
+    "Give dismissible alerts a specific dismissLabel and handle (dismissed) to move focus.",
+    "Never style alerts with custom colors; pick the variant."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.danger.subtle",
+    "color.background.info.subtle",
+    "color.background.success.subtle",
+    "color.background.surface.subtle",
+    "color.background.warning.subtle",
+    "color.border.danger.subtle",
+    "color.border.info.subtle",
+    "color.border.neutral.subtle",
+    "color.border.success.subtle",
+    "color.border.warning.subtle",
+    "color.foreground.danger.default",
+    "color.foreground.danger.emphasis",
+    "color.foreground.info.default",
+    "color.foreground.info.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "color.foreground.success.default",
+    "color.foreground.success.emphasis",
+    "color.foreground.warning.default",
+    "color.foreground.warning.emphasis",
+    "icon-size.md",
+    "radius.md",
+    "space.inline.sm",
+    "space.inset.md",
+    "space.inset.xs",
+    "space.stack.xs",
+    "text.body.md",
+    "text.label.md"
+  ],
+  "framework": "Angular 22 (standalone, signals)",
+  "selector": "hlm-alert, [hlmAlertTitle], [hlmAlertDescription], [hlmAlertActions]"
+}

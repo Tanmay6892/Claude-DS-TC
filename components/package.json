@@ -1,0 +1,28 @@
+{
+  "name": "@claude-ds-tc/components",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Angular components (Actions and Forms) for Claude Design System TC, Spartan-style: a headless brain layer on Angular CDK and a styled helm layer bound to the semantic tokens in ../tokens.json.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:preview": "ng build preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint:tokens": "node scripts/lint-tokens.mjs"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.8.0",
+    "@angular/forms": "^22.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "typescript": "~6.0.3"
+  }
+}
