@@ -1,0 +1,10 @@
+/* Icon: scales with font-size (inherited unless `size` is set), paints with currentColor. Zero-specificity default so a parent
+   component (button, alert, menu…) can set the size and color for its icons. */
+:where(.ds-icon) { display: inline-flex; flex: none; font-size: inherit; line-height: 0; vertical-align: middle; }
+.ds-icon > svg { display: block; }
+.ds-icon.ds-icon--xs { font-size: var(--icon-size-xs); }
+.ds-icon.ds-icon--sm { font-size: var(--icon-size-sm); }
+.ds-icon.ds-icon--md { font-size: var(--icon-size-md); }
+.ds-icon.ds-icon--lg { font-size: var(--icon-size-lg); }
+.ds-icon.ds-icon--xl { font-size: var(--icon-size-xl); }
+@media (forced-colors: active) { .ds-icon > svg { forced-color-adjust: auto; } }

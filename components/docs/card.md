@@ -136,7 +136,7 @@ import { HlmIcon } from '@ds/helm/icon';
         <h3 hlmCardTitle id="card-req-title">Asha Rao</h3>
         <p hlmCardDescription>Requester · Acme Retail</p>
         <hlm-card-action>
-          <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Requester actions" [hlmDropdownMenuTrigger]="menu"><hlm-icon name="more" /></button>
+          <button hlmBtn variant="ghost" size="sm" iconOnly aria-label="Requester actions" [hlmDropdownMenuTrigger]="menu"><hlm-icon name="dots-three" /></button>
           <ng-template #menu>
             <hlm-dropdown-menu>
               <button hlmDropdownMenuItem>View profile</button>

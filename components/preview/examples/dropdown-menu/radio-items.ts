@@ -7,7 +7,7 @@ import { HlmIcon } from '@ds/helm/icon';
   selector: 'dropdown-menu-radio-example',
   imports: [HlmButtonImports, HlmDropdownMenuImports, HlmIcon],
   template: `
-    <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu">Sort: {{ label() }} <hlm-icon name="chevron-down" /></button>
+    <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu">Sort: {{ label() }} <hlm-icon name="caret-down" /></button>
 
     <ng-template #menu>
       <hlm-dropdown-menu>

@@ -62,7 +62,7 @@ export const WithSummaryAndPageSize = exampleStory(m, 'pagination-basic', Pagina
 export const CompactAndSmall = exampleStory(m, 'pagination-compact', PaginationCompactExample, 'pagination-compact-example', { parameters: { layout: 'padded' } });
 
 const page = (label: string, extra = '') => `<div class="ds-pagination ds-pagination--md"><button type="button" class="ds-pagination__button ds-pagination__page"${extra}>${label}</button></div>`;
-const step = (disabled: boolean) => `<div class="ds-pagination ds-pagination--md"><button type="button" class="ds-pagination__button ds-pagination__step"${disabled ? ' aria-disabled="true"' : ''}><span>Next</span><hlm-icon class="ds-pagination__chevron" name="chevron-right" /></button></div>`;
+const step = (disabled: boolean) => `<div class="ds-pagination ds-pagination--md"><button type="button" class="ds-pagination__button ds-pagination__step"${disabled ? ' aria-disabled="true"' : ''}><span>Next</span><hlm-icon class="ds-pagination__chevron" name="caret-right" /></button></div>`;
 export const States = statesStory({
   rows: [
     { label: 'page', cell: (s) => (s === 'disabled' ? '<span class="text-caption-md">n/a</span>' : page('4', ' aria-label="Page 4"')) },

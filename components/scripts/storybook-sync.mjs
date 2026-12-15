@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const NOT_COMPONENTS = new Set(['icon']); // shared helpers in src/helm/ that are not components
+const NOT_COMPONENTS = new Set([]); // shared helpers in src/helm/ that are not components
 const rel = (...p) => path.join(PKG, ...p);
 const read = (p) => readFileSync(rel(p), 'utf8');
 const errors = [];

@@ -40,6 +40,10 @@ import { DropdownMenuEventsExample } from './examples/dropdown-menu/events';
 import { DropdownMenuPlacementExample } from './examples/dropdown-menu/placement';
 import { FieldBasicExample } from './examples/field/basic';
 import { FieldValidationExample } from './examples/field/validation';
+import { IconWeightsExample } from './examples/icon/weights';
+import { IconSizesExample } from './examples/icon/sizes';
+import { IconAccessibilityExample } from './examples/icon/accessibility';
+import { IconByNameExample } from './examples/icon/by-name';
 import { InputTypesExample } from './examples/input/types';
 import { InputSizesExample } from './examples/input/sizes';
 import { InputStatesExample } from './examples/input/states';
@@ -117,6 +121,10 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'menu-placement': DropdownMenuPlacementExample,
   'field-basic': FieldBasicExample,
   'field-validation': FieldValidationExample,
+  'icon-weights': IconWeightsExample,
+  'icon-sizes': IconSizesExample,
+  'icon-accessibility': IconAccessibilityExample,
+  'icon-by-name': IconByNameExample,
   'input-types': InputTypesExample,
   'input-sizes': InputSizesExample,
   'input-states': InputStatesExample,

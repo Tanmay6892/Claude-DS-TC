@@ -7,7 +7,7 @@ import { HlmIcon } from '@ds/helm/icon';
   imports: [HlmButtonImports, HlmIcon],
   template: `
     <button hlmBtn><hlm-icon name="plus" /> New ticket</button>
-    <button hlmBtn variant="secondary"><hlm-icon name="download" /> Export CSV</button>
+    <button hlmBtn variant="secondary"><hlm-icon name="download-simple" /> Export CSV</button>
     <button hlmBtn variant="outline">Continue <hlm-icon name="arrow-right" /></button>
     <button hlmBtn variant="ghost" size="sm"><hlm-icon name="plus" /> Add row</button>
   `,

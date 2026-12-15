@@ -40,7 +40,7 @@ The alert. Content is projected: title, description, actions. Renders `hlm-alert
 |---|---|---|---|
 | `variant` | `'info' \| 'success' \| 'warning' \| 'danger' \| 'neutral'` | 'info' | Intent: colors and default icon. |
 | `role` | `'auto' \| 'status' \| 'alert' \| 'none'` | 'auto' | auto: danger gets role=alert (assertive), others role=status (polite). Use 'none' for alerts that are part of the page on load. |
-| `icon` | `IconName \| false` | variant icon | Another icon from the set, or false for none. |
+| `icon` | `IconDef \| false` | variant icon | Another icon constant (e.g. phLightning), or false for none. |
 | `dismissible` | `boolean` | false | Shows an X button. The alert hides itself on press. |
 | `dismissLabel` | `string` | 'Dismiss' | Accessible name of the X. Make it specific when several alerts can be dismissed: Dismiss trial reminder. |
 | `(dismissed)` | `output: void` | — | Fires after the X is pressed. Move focus somewhere sensible and remember the choice if it should stay dismissed. |

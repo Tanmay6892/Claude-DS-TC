@@ -10,7 +10,7 @@ import { HlmIcon } from '@ds/helm/icon';
   template: `
     <button hlmBtn variant="outline" align="end" [hlmDropdownMenuTrigger]="menu"
       (hlmDropdownMenuOpened)="open.set(true)" (hlmDropdownMenuClosed)="open.set(false)">
-      Export <hlm-icon name="chevron-down" />
+      Export <hlm-icon name="caret-down" />
     </button>
     <span class="text-caption-md">Open: {{ open() }} · Last selected: {{ last() }}</span>
 

@@ -528,6 +528,9 @@
   /* border-width.md */
   --border-width-md: 3px;
 
+  /* icon-size.xs */
+  --icon-size-xs: 10px;
+
   /* icon-size.sm */
   --icon-size-sm: 12px;
 
@@ -536,6 +539,9 @@
 
   /* icon-size.lg */
   --icon-size-lg: 26px;
+
+  /* icon-size.xl */
+  --icon-size-xl: 32px;
 
   /* breakpoint.xs */
   --breakpoint-xs: 0px;

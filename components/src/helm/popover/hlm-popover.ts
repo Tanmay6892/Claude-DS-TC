@@ -11,7 +11,7 @@
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
 import { BrnPopover, BrnPopoverClose, BrnPopoverDescription, BrnPopoverPanel, BrnPopoverTitle } from '@ds/brain/popover';
 import { HlmButton } from '@ds/helm/button';
-import { HlmIcon } from '@ds/helm/icon';
+import { HlmIcon, phXBold } from '@ds/helm/icon';
 
 /** Root. Holds state and the trigger; renders nothing itself. */
 @Component({
@@ -48,11 +48,12 @@ export class HlmPopover {
   template: `
     <ng-content />
     @if (showClose()) {
-      <button hlmBtn variant="ghost" size="sm" iconOnly brnPopoverClose class="ds-popover__close" [attr.aria-label]="closeLabel()"><hlm-icon name="x" /></button>
+      <button hlmBtn variant="ghost" size="sm" iconOnly brnPopoverClose class="ds-popover__close" [attr.aria-label]="closeLabel()"><hlm-icon [icon]="_x" /></button>
     }
   `,
 })
 export class HlmPopoverContent {
+  protected readonly _x = phXBold;
   /** auto: content width up to size.popover.width. fixed: always size.popover.width (forms). */
   readonly width = input<'auto' | 'fixed'>('auto');
   /** Shows an icon close button in the corner. Default false: Escape and outside click close it. */

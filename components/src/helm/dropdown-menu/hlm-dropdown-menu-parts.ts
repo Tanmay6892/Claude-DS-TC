@@ -1,6 +1,7 @@
 // Static parts: group, label, separator, shortcut and the indicators.
 import { ChangeDetectionStrategy, Component, Directive, ViewEncapsulation, booleanAttribute, contentChild, input } from '@angular/core';
 import { CdkMenuGroup } from '@angular/cdk/menu';
+import { HlmIcon, phCaretRightBold, phCheckBold, phCircleFill } from '@ds/helm/icon';
 
 let nextId = 0;
 
@@ -42,22 +43,25 @@ export class HlmDropdownMenuShortcut {}
   selector: 'hlm-dropdown-menu-checkbox-indicator',
   encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ds-menu__indicator', 'aria-hidden': 'true' },
-  template: `<svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg>`,
+  imports: [HlmIcon],
+  template: `<hlm-icon [icon]="_check" />`,
 })
-export class HlmDropdownMenuCheckboxIndicator {}
+export class HlmDropdownMenuCheckboxIndicator { protected readonly _check = phCheckBold; }
 
 @Component({
   selector: 'hlm-dropdown-menu-radio-indicator',
   encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ds-menu__indicator', 'aria-hidden': 'true' },
-  template: `<svg width="1em" height="1em" viewBox="0 0 16 16" focusable="false"><circle cx="8" cy="8" r="3" fill="currentColor"/></svg>`,
+  imports: [HlmIcon],
+  template: `<hlm-icon [icon]="_dot" />`,
 })
-export class HlmDropdownMenuRadioIndicator {}
+export class HlmDropdownMenuRadioIndicator { protected readonly _dot = phCircleFill; }
 
 @Component({
   selector: 'hlm-dropdown-menu-item-sub-indicator',
   encapsulation: ViewEncapsulation.None, changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'ds-menu__chevron', 'aria-hidden': 'true' },
-  template: `<svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3.5L10.5 8 6 12.5"/></svg>`,
+  imports: [HlmIcon],
+  template: `<hlm-icon [icon]="_chevron" />`,
 })
-export class HlmDropdownMenuItemSubIndicator {}
+export class HlmDropdownMenuItemSubIndicator { protected readonly _chevron = phCaretRightBold; }

@@ -10,7 +10,7 @@ type Column = 'status' | 'assignee' | 'priority' | 'sla';
   selector: 'dropdown-menu-checkbox-example',
   imports: [HlmButtonImports, HlmDropdownMenuImports, HlmIcon],
   template: `
-    <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu">Columns <hlm-icon name="chevron-down" /></button>
+    <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu">Columns <hlm-icon name="caret-down" /></button>
 
     <ng-template #menu>
       <hlm-dropdown-menu>

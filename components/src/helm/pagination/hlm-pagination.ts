@@ -7,7 +7,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, booleanAttribute, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BrnPagination } from '@ds/brain/pagination';
-import { HlmIcon } from '@ds/helm/icon';
+import { HlmIcon, phCaretLeftBold, phCaretRightBold } from '@ds/helm/icon';
 import { HlmSelectImports } from '@ds/helm/select';
 
 
@@ -29,7 +29,7 @@ import { HlmSelectImports } from '@ds/helm/select';
         <li>
           <button type="button" class="ds-pagination__button ds-pagination__step" [attr.aria-disabled]="_p.hasPrevious() ? null : 'true'"
             [attr.aria-label]="showLabels() ? null : previousLabel()" (click)="_p.previous()">
-            <hlm-icon class="ds-pagination__chevron" name="chevron-left" />
+            <hlm-icon class="ds-pagination__chevron" [icon]="_prev" />
             @if (showLabels()) { <span>{{ previousLabel() }}</span> }
           </button>
         </li>
@@ -52,7 +52,7 @@ import { HlmSelectImports } from '@ds/helm/select';
           <button type="button" class="ds-pagination__button ds-pagination__step" [attr.aria-disabled]="_p.hasNext() ? null : 'true'"
             [attr.aria-label]="showLabels() ? null : nextLabel()" (click)="_p.next()">
             @if (showLabels()) { <span>{{ nextLabel() }}</span> }
-            <hlm-icon class="ds-pagination__chevron" name="chevron-right" />
+            <hlm-icon class="ds-pagination__chevron" [icon]="_next" />
           </button>
         </li>
       </ul>
@@ -71,6 +71,8 @@ import { HlmSelectImports } from '@ds/helm/select';
   `,
 })
 export class HlmPagination {
+  protected readonly _prev = phCaretLeftBold;
+  protected readonly _next = phCaretRightBold;
   /** pages: numbers with ellipses (default). compact: "Page 3 of 12" between previous and next, for narrow spaces. */
   readonly variant = input<'pages' | 'compact'>('pages');
   /** Button height: sm 32px (tables, cards), md 40px. */

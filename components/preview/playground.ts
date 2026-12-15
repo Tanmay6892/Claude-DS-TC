@@ -11,7 +11,7 @@ import { HlmIcon } from '@ds/helm/icon';
       <div class="pg-stage demo-canvas">
         <button hlmBtn [variant]="variant()" [size]="size()" [iconOnly]="iconOnly()" [loading]="loading()" [disabled]="disabled()"
           [fullWidth]="fullWidth()" [attr.aria-label]="iconOnly() ? label() : null" (click)="clicked()">
-          @if (iconOnly()) { <hlm-icon name="settings" /> } @else {
+          @if (iconOnly()) { <hlm-icon name="gear" /> } @else {
             @if (startIcon()) { <hlm-icon name="plus" /> }
             {{ label() }}
             @if (endIcon()) { <hlm-icon name="arrow-right" /> }
@@ -66,7 +66,7 @@ export class ButtonPlayground {
       this.disabled() && 'disabled',
       this.fullWidth() && 'fullWidth',
     ].filter(Boolean).join(' ');
-    const inner = this.iconOnly() ? '<hlm-icon name="settings" />'
+    const inner = this.iconOnly() ? '<hlm-icon name="gear" />'
       : [this.startIcon() && '<hlm-icon name="plus" />', this.label(), this.endIcon() && '<hlm-icon name="arrow-right" />'].filter(Boolean).join(' ');
     return `<button ${a}>${inner}</button>`;
   });

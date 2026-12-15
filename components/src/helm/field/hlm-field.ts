@@ -9,6 +9,7 @@
 // aria-required, and the error only shows (and is only announced) once the field is in an error state.
 import { ChangeDetectionStrategy, Component, DestroyRef, Directive, ViewEncapsulation, inject, input } from '@angular/core';
 import { BrnField, uniqueId } from '@ds/brain/field';
+import { HlmIcon, phWarningCircleBold } from '@ds/helm/icon';
 
 @Component({
   selector: 'hlm-field',
@@ -66,10 +67,12 @@ export class HlmHint {
   selector: 'hlm-error',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [HlmIcon],
   host: { class: 'ds-error', '[id]': 'id', '[hidden]': '!(_field?.errorState() ?? true)' },
-  template: `<svg class="ds-error__icon" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75v3.75M8 11h.01"/></svg><span><ng-content /></span>`,
+  template: `<hlm-icon class="ds-error__icon" [icon]="_icon" /><span><ng-content /></span>`,
 })
 export class HlmError {
+  protected readonly _icon = phWarningCircleBold;
   readonly id = uniqueId('hlm-error');
   protected readonly _field = inject(BrnField, { optional: true });
   constructor() {

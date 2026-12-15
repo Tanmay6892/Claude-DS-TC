@@ -1,4 +1,5 @@
 // Builds the component package. Run from this folder: npm install && npm run build
+//  0. Icon modules generated from icon-set.json (scripts/build-icons.mjs)
 //  1. Token lint (semantic tokens only) and token usage written into metadata/*.json
 //  2. dist/components.css    all component styles (load ../dist/tokens.css first)
 //  3. preview/examples.generated.ts, then `ng build preview` -> dist/preview.js (one ES module with
@@ -11,9 +12,14 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, cpSync, rmSync, ex
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { lintComponents, PKG } from './lint-tokens.mjs';
+import { buildIcons } from './build-icons.mjs';
 
 const read = (p) => readFileSync(path.join(PKG, p), 'utf8');
 const write = (p, s) => { mkdirSync(path.dirname(path.join(PKG, p)), { recursive: true }); writeFileSync(path.join(PKG, p), s); };
+
+// ---------- 0. Phosphor icon modules from src/helm/icon/icon-set.json ----------
+const icons = await buildIcons();
+console.log(`Icons: ${icons.count} Phosphor icons × ${icons.weights} weights (core ${icons.coreVersion}).`);
 
 // ---------- 1. lint + token usage ----------
 const { errors, usage } = lintComponents();

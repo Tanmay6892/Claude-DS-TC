@@ -1,0 +1,16 @@
+{
+  "$comment": "The curated Phosphor icons this system ships. To add one, find its name on phosphoricons.com, add it to a group below and run `npm run build` (or `npm run icons`). Names must match @phosphor-icons/core exactly.",
+  "source": "@phosphor-icons/core",
+  "groups": {
+    "Navigation": ["caret-down", "caret-up", "caret-left", "caret-right", "caret-up-down", "caret-double-left", "caret-double-right", "arrow-left", "arrow-right", "arrow-up", "arrow-down", "arrow-up-right", "arrow-square-out", "arrow-clockwise", "arrow-counter-clockwise", "house", "list", "sidebar-simple", "dots-three", "dots-three-vertical", "magnifying-glass", "funnel", "sort-ascending", "sort-descending"],
+    "Actions": ["plus", "minus", "x", "check", "pencil-simple", "trash", "copy", "clipboard-text", "download-simple", "upload-simple", "share-network", "link", "floppy-disk", "printer", "eye", "eye-slash", "lock", "lock-open", "push-pin", "star", "heart", "bookmark-simple", "plus-circle", "sign-in", "sign-out", "arrows-out-simple", "arrows-in-simple"],
+    "Status": ["info", "check-circle", "warning", "warning-circle", "x-circle", "question", "prohibit", "circle-notch", "clock", "hourglass", "seal-check", "shield-check", "lightning", "circle"],
+    "Files": ["file", "file-text", "file-pdf", "file-image", "file-csv", "folder", "folder-open", "paperclip", "image", "archive"],
+    "People": ["user", "users", "users-three", "user-plus", "user-circle", "user-gear", "address-book", "identification-card"],
+    "Communication": ["bell", "bell-slash", "envelope-simple", "chat-circle", "chat-text", "phone", "paper-plane-tilt", "megaphone", "at"],
+    "Settings and system": ["gear", "gear-six", "sliders-horizontal", "toggle-left", "globe", "translate", "moon", "sun", "desktop", "device-mobile", "wifi-high", "power", "key"],
+    "Data and time": ["calendar-blank", "chart-bar", "chart-line-up", "table", "tag", "hash", "database", "kanban"],
+    "Commerce": ["shopping-cart", "credit-card", "receipt", "storefront", "currency-inr", "wallet"],
+    "Editor and media": ["text-b", "text-italic", "list-bullets", "code", "play", "pause"]
+  }
+}
