@@ -1,0 +1,218 @@
+{
+  "name": "Checkbox",
+  "slug": "checkbox",
+  "category": "Forms",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Turns one option on or off, or picks several from a list. Native <input type=checkbox> with a token-drawn box, a check, and an indeterminate dash for partial selections.",
+  "import": "import { HlmCheckboxImports } from '@ds/helm/checkbox';   // imports: [HlmCheckboxImports]",
+  "layers": {
+    "brain": "src/brain/field/brn-field.ts (BrnFieldControl)",
+    "helm": "src/helm/checkbox/",
+    "styles": "src/helm/checkbox/checkbox.css"
+  },
+  "anatomy": [
+    {
+      "part": "Box",
+      "description": "Native input with appearance none. Border at rest, primary fill when checked or indeterminate.",
+      "tokens": [
+        "color.border.neutral.emphasis",
+        "color.background.primary.emphasis",
+        "radius.sm",
+        "icon-size.md",
+        "focus.ring.*"
+      ]
+    },
+    {
+      "part": "Mark",
+      "description": "Check or dash, drawn with a CSS mask in the on-emphasis color.",
+      "tokens": [
+        "color.foreground.neutral.on-emphasis"
+      ]
+    },
+    {
+      "part": "Label",
+      "description": "From hlm-field (horizontal) or a wrapping label.",
+      "tokens": [
+        "text.body.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "input[type=checkbox][hlmCheckbox]",
+      "element": "input type=checkbox (helm directive, hosts BrnFieldControl)",
+      "description": "Styled native checkbox. checked, disabled and required work natively; value is boolean in Angular forms.",
+      "props": [
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows the dash and sets the native indeterminate property (announced as mixed). Use for a parent of partially selected children."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "generated",
+          "description": "Native id. Inside hlm-field the label's for= points at it automatically."
+        },
+        {
+          "name": "required",
+          "type": "boolean attribute",
+          "default": "false",
+          "description": "Sets aria-required. Also read from Validators.required on the bound control."
+        },
+        {
+          "name": "[formControl] / formControlName / [(ngModel)]",
+          "type": "Angular forms",
+          "default": "—",
+          "description": "Native value accessor. Touched, invalid and disabled state flow into aria-invalid and the field error."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "use": "One look.",
+      "tokens": {
+        "box (off)": "color.border.neutral.emphasis",
+        "box (on)": "color.background.primary.emphasis",
+        "mark": "color.foreground.neutral.on-emphasis"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "unchecked",
+      "description": "color.border.neutral.emphasis border on the surface fill."
+    },
+    {
+      "name": "hover",
+      "description": "Border to color.border.primary.emphasis."
+    },
+    {
+      "name": "checked",
+      "description": "Primary emphasis fill, check mark. Hover uses the -hover fill."
+    },
+    {
+      "name": "indeterminate",
+      "description": "Primary fill with a dash."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Focus ring around the box (keyboard only)."
+    },
+    {
+      "name": "disabled",
+      "description": "Disabled fill and border; label dims. Not focusable."
+    },
+    {
+      "name": "invalid",
+      "description": "Danger border and ring after touch or submit, e.g. terms not accepted (Validators.requiredTrue)."
+    },
+    {
+      "name": "required",
+      "description": "aria-required when a required validator is present."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Several independent choices from a list.",
+      "A single opt-in that takes effect when the form is submitted (I agree to the terms).",
+      "A parent that selects or clears a set of children (indeterminate)."
+    ],
+    "whenNot": [
+      "A setting that applies immediately: use Switch.",
+      "Only one choice allowed: use Radio group."
+    ],
+    "do": [
+      "Write labels as positive statements: Email me product updates.",
+      "Stack options vertically, one per line.",
+      "Make the label clickable (hlm-field horizontal does this)."
+    ],
+    "dont": [
+      "Use negative labels (Don't send emails).",
+      "Trigger actions or navigation on change.",
+      "Use a checkbox to apply a setting instantly."
+    ]
+  },
+  "content": [
+    "Positive, sentence case, no ending punctuation for options.",
+    "Consent: say exactly what happens: I agree to the Terms of service.",
+    "Error for required consent: Accept the terms to continue."
+  ],
+  "accessibility": {
+    "role": "checkbox (native). Indeterminate is announced as mixed.",
+    "keyboard": [
+      {
+        "keys": "Space",
+        "action": "Toggles (native)."
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Each checkbox is its own tab stop."
+      }
+    ],
+    "notes": [
+      "Label with hlm-field (orientation horizontal), which links label for to the input.",
+      "For a list of checkboxes, wrap them in fieldset + legend[hlmLabel] so the question is announced.",
+      "Box is 16px (icon-size.md, as in Garden). The label is part of the click target, which keeps it above the 24×24px minimum.",
+      "Works with ngModel, formControl and formControlName through a ControlValueAccessor; error state is invalid && (touched || form submitted), so nothing turns red while someone types for the first time."
+    ]
+  },
+  "examples": [
+    {
+      "id": "checkbox-basic",
+      "title": "Basic",
+      "description": "Single checkboxes with labels and hints, disabled and checked states.",
+      "file": "preview/examples/checkbox/basic.ts"
+    },
+    {
+      "id": "checkbox-select-all",
+      "title": "Select all (indeterminate)",
+      "description": "A parent checkbox that shows mixed state for a partial selection.",
+      "file": "preview/examples/checkbox/select-all.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-field orientation=\"horizontal\"><input type=\"checkbox\" hlmCheckbox formControlName=\"terms\" /><label hlmLabel>…</label></hlm-field>.",
+    "Use Validators.requiredTrue for must-accept checkboxes.",
+    "Use [indeterminate] for parent rows; compute it from children.",
+    "Use Switch for instant settings, not checkbox."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.disabled.default",
+    "color.background.neutral.emphasis",
+    "color.background.neutral.emphasis-active",
+    "color.background.neutral.emphasis-hover",
+    "color.background.primary.emphasis",
+    "color.background.primary.emphasis-active",
+    "color.background.primary.emphasis-hover",
+    "color.background.surface.default",
+    "color.border.danger.emphasis",
+    "color.border.neutral.disabled",
+    "color.border.neutral.emphasis",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.on-emphasis",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.md",
+    "icon-size.sm",
+    "motion.duration.100",
+    "motion.duration.150",
+    "motion.easing.standard",
+    "radius.full",
+    "radius.sm",
+    "shadow.elevation.sm",
+    "size.switch.track-height",
+    "size.switch.track-width",
+    "space.inset.xs"
+  ],
+  "framework": "Angular 22 (standalone, signals) + @angular/forms",
+  "selector": "input[type=checkbox][hlmCheckbox]"
+}

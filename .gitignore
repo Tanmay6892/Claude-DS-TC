@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Angular / build caches (the committed outputs live in dist/ and components/dist/)
+.angular/
+components/dist/preview-app/
+.cache/
+*.tsbuildinfo
+
+# Logs and OS / editor noise
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key

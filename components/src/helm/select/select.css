@@ -1,0 +1,60 @@
+/* Select: trigger reuses .ds-input; this file styles the value, chevron, listbox and options. */
+.ds-select { display: block; min-width: 0; }
+.ds-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-sm);
+  text-align: start;
+  cursor: pointer;
+}
+.ds-select__value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-select__placeholder { color: var(--color-foreground-neutral-subtle); }
+.ds-select__trigger:disabled .ds-select__placeholder { color: var(--color-foreground-neutral-disabled); }
+.ds-select__chevron { flex: none; font-size: var(--icon-size-md); color: var(--color-foreground-neutral-subtle); transition: transform var(--motion-duration-150) var(--motion-easing-standard); }
+.ds-select[data-open] .ds-select__chevron { transform: rotate(180deg); }
+
+.ds-listbox {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(var(--size-listbox-max-height), calc(100dvh - var(--space-inset-md) * 2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-inset-xs);
+  border: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-surface-raised);
+  box-shadow: var(--shadow-elevation-md);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+  outline: none;
+  animation: ds-menu-in var(--motion-duration-150) var(--motion-easing-enter);
+}
+.ds-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-sm);
+  padding: var(--space-inset-sm);
+  padding-inline-start: calc(var(--space-inset-sm) + var(--icon-size-md) + var(--space-inline-sm));
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.ds-option__check {
+  position: absolute;
+  inset-inline-start: var(--space-inset-sm);
+  display: inline-flex;
+  font-size: var(--icon-size-md);
+  color: var(--color-foreground-primary-default);
+  visibility: hidden;
+}
+.ds-option[aria-selected="true"] .ds-option__check { visibility: visible; }
+.ds-option[data-active] { background-color: var(--color-background-primary-ghost-hover); }
+.ds-option[data-active]:active { background-color: var(--color-background-primary-ghost-active); }
+.ds-option[aria-disabled="true"] { color: var(--color-foreground-neutral-disabled); cursor: not-allowed; }
+
+@media (forced-colors: active) {
+  .ds-listbox { border-color: CanvasText; }
+  .ds-option[data-active] { outline: var(--border-width-sm) solid Highlight; }
+}

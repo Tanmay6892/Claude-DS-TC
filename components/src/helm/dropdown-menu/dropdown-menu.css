@@ -1,0 +1,117 @@
+/* Dropdown menu. Semantic tokens only.
+ * Hooks into CDK and helm state: :focus (highlight), aria-expanded (open submenu), aria-checked, data-disabled, data-side. */
+
+.ds-menu {
+  display: block;
+  box-sizing: border-box;
+  min-width: var(--size-menu-min-width);
+  max-height: calc(100dvh - var(--space-inset-md) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-inset-xs);
+  border: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-surface-raised);
+  box-shadow: var(--shadow-elevation-md);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+  animation: ds-menu-in var(--motion-duration-150) var(--motion-easing-enter);
+}
+
+/* Enter from the side it opened on (data-side is read from the CDK overlay after collision handling). */
+.ds-menu[data-side="bottom"] { --_from-y: calc(var(--space-inset-xs) * -1); }
+.ds-menu[data-side="top"] { --_from-y: var(--space-inset-xs); }
+.ds-menu[data-side="right"] { --_from-x: calc(var(--space-inset-xs) * -1); }
+.ds-menu[data-side="left"] { --_from-x: var(--space-inset-xs); }
+@keyframes ds-menu-in {
+  from { opacity: var(--opacity-100); transform: translate(var(--_from-x, 0), var(--_from-y, 0)); }
+}
+
+/* ---------- items ---------- */
+.ds-menu__item {
+  /* items are usually <button>s: reset the native look */
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  --_indent: calc(var(--space-inset-sm) + var(--icon-size-md) + var(--space-inline-sm));
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-sm);
+  padding: var(--space-inset-sm);
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground-neutral-default);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-menu__item > svg, .ds-menu__item > .ds-icon { flex: none; display: inline-flex; font-size: var(--icon-size-md); color: var(--color-foreground-neutral-subtle); }
+.ds-menu__item:focus, .ds-menu__item[aria-expanded="true"] { background-color: var(--color-background-primary-ghost-hover); }
+.ds-menu__item:focus:active { background-color: var(--color-background-primary-ghost-active); }
+.ds-menu__item--inset { padding-inline-start: var(--_indent); }
+
+.ds-menu__item--destructive, .ds-menu__item--destructive > svg, .ds-menu__item--destructive > .ds-icon { color: var(--color-foreground-danger-default); }
+.ds-menu__item--destructive:focus { background-color: var(--color-background-danger-ghost-hover); color: var(--color-foreground-danger-default-hover); }
+.ds-menu__item--destructive:focus:active { background-color: var(--color-background-danger-ghost-active); color: var(--color-foreground-danger-default-active); }
+
+.ds-menu__item[data-disabled], .ds-menu__item[data-disabled] > svg, .ds-menu__item[data-disabled] > .ds-icon { color: var(--color-foreground-neutral-disabled); cursor: not-allowed; }
+.ds-menu__item[data-disabled]:focus { background-color: var(--color-background-neutral-ghost-hover); }
+
+/* Check / radio indicator sits in the inset gutter. */
+.ds-menu__indicator {
+  position: absolute;
+  inset-inline-start: var(--space-inset-sm);
+  display: inline-flex;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  align-items: center;
+  justify-content: center;
+  color: var(--color-foreground-primary-default);
+}
+.ds-menu__indicator { font-size: var(--icon-size-md); visibility: hidden; }
+.ds-menu__item[aria-checked="true"] .ds-menu__indicator { visibility: visible; }
+.ds-menu__item[data-disabled] .ds-menu__indicator { color: var(--color-foreground-neutral-disabled); }
+
+/* Sub-trigger: chevron at the end; stays highlighted while its submenu is open. */
+.ds-menu__chevron { display: inline-flex; margin-inline-start: auto; font-size: var(--icon-size-sm); color: var(--color-foreground-neutral-subtle); }
+[dir="rtl"] .ds-menu__chevron { transform: scaleX(-1); }
+
+/* ---------- label, separator, shortcut ---------- */
+.ds-menu__group { display: block; }
+.ds-menu__label {
+  display: block;
+  padding: var(--space-inset-sm);
+  padding-block-end: var(--space-inset-xs);
+  color: var(--color-foreground-neutral-subtle);
+  font: var(--text-label-sm);
+  letter-spacing: var(--text-label-sm-letter-spacing);
+}
+.ds-menu__label.ds-menu__item--inset { padding-inline-start: calc(var(--space-inset-sm) + var(--icon-size-md) + var(--space-inline-sm)); }
+.ds-menu__separator {
+  display: block;
+  height: var(--border-width-sm);
+  margin-block: var(--space-stack-xs);
+  margin-inline: calc(var(--space-inset-xs) * -1);
+  background-color: var(--color-border-neutral-subtle);
+}
+.ds-menu__shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: var(--space-inline-lg);
+  color: var(--color-foreground-neutral-subtle);
+  font: var(--text-caption-md);
+  letter-spacing: var(--text-caption-md-letter-spacing);
+}
+.ds-menu__item[data-disabled] .ds-menu__shortcut { color: var(--color-foreground-neutral-disabled); }
+
+@media (forced-colors: active) {
+  .ds-menu { border-color: CanvasText; }
+  .ds-menu__item:focus, .ds-menu__item[aria-expanded="true"] { outline: var(--border-width-sm) solid Highlight; }
+  .ds-menu__item[data-disabled] { color: GrayText; }
+}

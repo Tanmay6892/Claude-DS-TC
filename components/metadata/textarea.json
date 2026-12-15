@@ -1,0 +1,202 @@
+{
+  "name": "Textarea",
+  "slug": "textarea",
+  "category": "Forms",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Multi-line text entry on a native <textarea>. Shares the input look, states and field wiring; vertical resize can be turned off.",
+  "import": "import { HlmTextareaImports } from '@ds/helm/textarea';   // imports: [HlmTextareaImports]",
+  "layers": {
+    "brain": "src/brain/field/brn-field.ts (BrnFieldControl)",
+    "helm": "src/helm/input/hlm-input.ts (HlmTextarea)",
+    "styles": "src/helm/input/input.css"
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "description": "Native textarea with the input border, fill and focus ring. Minimum height is two control heights.",
+      "tokens": [
+        "color.background.surface.default",
+        "color.border.neutral.*",
+        "radius.md",
+        "size.control.md",
+        "focus.ring.*"
+      ]
+    },
+    {
+      "part": "Value",
+      "description": "Body text, wraps.",
+      "tokens": [
+        "text.body.md"
+      ]
+    },
+    {
+      "part": "Resize handle",
+      "description": "Vertical only. Hidden when resizable is false.",
+      "tokens": []
+    }
+  ],
+  "parts": [
+    {
+      "name": "textarea[hlmTextarea]",
+      "element": "textarea (helm directive, hosts BrnFieldControl)",
+      "description": "Styled native textarea. rows, maxlength, readonly and disabled work natively.",
+      "props": [
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "default": "true",
+          "description": "Allow vertical resize by the user."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "generated",
+          "description": "Native id. Inside hlm-field the label's for= points at it automatically."
+        },
+        {
+          "name": "required",
+          "type": "boolean attribute",
+          "default": "false",
+          "description": "Sets aria-required. Also read from Validators.required on the bound control."
+        },
+        {
+          "name": "[formControl] / formControlName / [(ngModel)]",
+          "type": "Angular forms",
+          "default": "—",
+          "description": "Native value accessor. Touched, invalid and disabled state flow into aria-invalid and the field error."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "use": "Same look as Input.",
+      "tokens": {
+        "background": "color.background.surface.default",
+        "border": "color.border.neutral.default"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "description": "color.background.surface.default fill, color.border.neutral.default edge."
+    },
+    {
+      "name": "hover",
+      "description": "Border steps to color.border.neutral.default-hover."
+    },
+    {
+      "name": "focus-visible",
+      "description": "color.border.primary.emphasis border plus the Garden focus ring (focus.ring.*)."
+    },
+    {
+      "name": "disabled",
+      "description": "color.background.disabled.default, color.foreground.neutral.disabled, no hover, cursor not-allowed. Native disabled, so it leaves the tab order and is not submitted."
+    },
+    {
+      "name": "readonly",
+      "description": "Recessed fill, no hover, focusable and selectable."
+    },
+    {
+      "name": "invalid",
+      "description": "aria-invalid=\"true\" once the control is touched or the form submitted: color.border.danger.emphasis, danger focus ring, and hlm-error appears and joins aria-describedby."
+    },
+    {
+      "name": "required",
+      "description": "aria-required=\"true\"; the field label adds a visual asterisk (hidden from assistive tech, which already hears required)."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Answers that can run over one line: descriptions, comments, notes, feedback."
+    ],
+    "whenNot": [
+      "A single value (name, email): use Input.",
+      "Rich text with formatting: use an editor component."
+    ],
+    "do": [
+      "Set rows to the expected length so people know how much to write.",
+      "If there is a limit, say it in the hint and show remaining characters."
+    ],
+    "dont": [
+      "Turn off resize when people might write a lot.",
+      "Use a tiny textarea for long answers."
+    ]
+  },
+  "content": [
+    "Label says what to write: Notes for the reviewer.",
+    "Hint gives a prompt or limit: Optional. Up to 500 characters.",
+    "Error says the fix: Shorten this to 500 characters or fewer."
+  ],
+  "accessibility": {
+    "role": "textbox with aria-multiline (native textarea).",
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Moves focus in and out. Tab never inserts a tab character."
+      },
+      {
+        "keys": "Enter",
+        "action": "New line. It does not submit the form."
+      }
+    ],
+    "notes": [
+      "Labelled and described by hlm-field like Input.",
+      "Works with ngModel, formControl and formControlName through a ControlValueAccessor; error state is invalid && (touched || form submitted), so nothing turns red while someone types for the first time."
+    ]
+  },
+  "examples": [
+    {
+      "id": "textarea-basic",
+      "title": "Basic",
+      "description": "A textarea in a field with a hint and a character count.",
+      "file": "preview/examples/textarea/basic.ts"
+    },
+    {
+      "id": "textarea-states",
+      "title": "States",
+      "description": "Readonly, disabled, invalid and not resizable.",
+      "file": "preview/examples/textarea/states.ts"
+    }
+  ],
+  "aiHints": [
+    "<textarea hlmTextarea rows=\"4\" formControlName=\"notes\"></textarea> inside hlm-field.",
+    "Set rows to the expected length; add [resizable]=\"false\" only for fixed layouts.",
+    "Show a character count in hlm-hint when there is a maxlength."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.disabled.default",
+    "color.background.surface.default",
+    "color.background.surface.recessed",
+    "color.border.danger.emphasis",
+    "color.border.neutral.default",
+    "color.border.neutral.default-hover",
+    "color.border.neutral.disabled",
+    "color.border.neutral.subtle",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "motion.duration.100",
+    "motion.easing.standard",
+    "radius.md",
+    "size.control.lg",
+    "size.control.md",
+    "size.control.sm",
+    "space.inset.md",
+    "space.inset.sm",
+    "text.body.lg",
+    "text.body.md",
+    "text.body.sm"
+  ],
+  "framework": "Angular 22 (standalone, signals) + @angular/forms",
+  "selector": "textarea[hlmTextarea]"
+}

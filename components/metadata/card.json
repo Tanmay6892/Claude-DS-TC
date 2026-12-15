@@ -1,0 +1,217 @@
+{
+  "name": "Card",
+  "slug": "card",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A surface that groups information and actions about one thing: a record, a metric, a setting. Header with title, description and an action slot; content; footer. Outline, elevated or filled, and a whole-card link form.",
+  "import": "import { HlmCardImports } from '@ds/helm/card';   // imports: [HlmCardImports]",
+  "layers": {
+    "brain": "none (helm only, like Spartan)",
+    "helm": "src/helm/card/",
+    "styles": "src/helm/card/card.css"
+  },
+  "anatomy": [
+    {
+      "part": "Surface",
+      "description": "Rounded container with a border, a shadow or a tint.",
+      "tokens": [
+        "color.background.surface.default",
+        "color.border.neutral.subtle",
+        "radius.lg",
+        "shadow.elevation.sm",
+        "space.inset.lg"
+      ]
+    },
+    {
+      "part": "Header",
+      "description": "Title, description and a top-end action.",
+      "tokens": [
+        "text.heading.md",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Content",
+      "description": "Anything: text, a list, a chart, a table (use flush for full-bleed).",
+      "tokens": [
+        "space.stack.md"
+      ]
+    },
+    {
+      "part": "Footer",
+      "description": "Actions related to the card.",
+      "tokens": [
+        "space.inline.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "[hlmCard] / hlm-card",
+      "element": "section, article, div, or a/button for a link card",
+      "description": "The surface.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'outline' | 'elevated' | 'filled'",
+          "default": "'outline'",
+          "description": "How it separates from the background."
+        },
+        {
+          "name": "flush",
+          "type": "boolean",
+          "default": "false",
+          "description": "No block padding on the card, for media or a full-bleed table. Parts keep their inline padding."
+        }
+      ]
+    },
+    {
+      "name": "hlm-card-header, [hlmCardTitle], [hlmCardDescription], hlm-card-action",
+      "element": "blocks; title on a heading",
+      "description": "Header area. The action slot sits top-end.",
+      "props": []
+    },
+    {
+      "name": "hlm-card-content, hlm-card-footer",
+      "element": "blocks",
+      "description": "Body and actions.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "outline",
+      "use": "Default on page backgrounds: dashboards, lists of records.",
+      "tokens": {
+        "surface": "color.background.surface.default",
+        "border": "color.border.neutral.subtle"
+      }
+    },
+    {
+      "name": "elevated",
+      "use": "Over busy or tinted backgrounds, or to lift one card above others.",
+      "tokens": {
+        "surface": "color.background.surface.default",
+        "shadow": "shadow.elevation.sm (md on hover for links)"
+      }
+    },
+    {
+      "name": "filled",
+      "use": "Inside another surface (dialog, sidebar) where a border would add noise.",
+      "tokens": {
+        "surface": "color.background.surface.subtle"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "static",
+      "description": "No hover or focus; inner controls have their own states."
+    },
+    {
+      "name": "link hover",
+      "description": "a/button cards: border to neutral.default-hover (elevated: shadow md)."
+    },
+    {
+      "name": "link focus-visible",
+      "description": "Focus ring around the whole card."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Grouping facts and actions about one object so it can be scanned on its own.",
+      "Dashboards: one metric or widget per card.",
+      "Collections people browse, where each item has a few fields."
+    ],
+    "whenNot": [
+      "Long lists of uniform rows: use a Table or a list.",
+      "Wrapping a single control or a whole page.",
+      "Nesting cards in cards."
+    ],
+    "do": [
+      "One clear title per card; keep the header to two lines.",
+      "Put at most one action in the header slot (usually a menu); the rest go in the footer.",
+      "Use the link form (a[hlmCard]) when the whole card opens one thing, and put no other controls inside it."
+    ],
+    "dont": [
+      "Make a card clickable and also put buttons in it.",
+      "Mix variants in one group.",
+      "Use cards just for decoration; whitespace often groups well enough."
+    ]
+  },
+  "content": [
+    "Title is a noun: Open tickets, Asha Rao.",
+    "Description adds context in a few words: Assigned to you.",
+    "Footer actions are verbs: View tickets."
+  ],
+  "accessibility": {
+    "role": "Whatever element you put it on. section/article with aria-labelledby pointing at the title makes it a named region; a[hlmCard] is one link.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Reaches the controls inside, or the card itself when it is a link."
+      }
+    ],
+    "notes": [
+      "Use a real heading for the title at the right level so the page outline stays intact.",
+      "A link card reads its whole text as the link name; keep it short.",
+      "Don't add role=button to a div card; use <a> or <button>."
+    ]
+  },
+  "examples": [
+    {
+      "id": "card-basic",
+      "title": "All parts",
+      "description": "A requester card with a header menu, details and footer actions.",
+      "file": "preview/examples/card/basic.ts"
+    },
+    {
+      "id": "card-variants",
+      "title": "Variants",
+      "description": "outline, elevated and filled.",
+      "file": "preview/examples/card/variants.ts"
+    },
+    {
+      "id": "card-link",
+      "title": "Link cards",
+      "description": "Metric cards that are one link each.",
+      "file": "preview/examples/card/link.ts"
+    }
+  ],
+  "aiHints": [
+    "<section hlmCard aria-labelledby=\"t\"><hlm-card-header><h3 hlmCardTitle id=\"t\">…</h3></hlm-card-header><hlm-card-content>…</hlm-card-content></section>.",
+    "For a clickable card use <a hlmCard href> with no buttons inside.",
+    "One header action at most, inside hlm-card-action.",
+    "Use flush with a full-bleed table or image.",
+    "Never nest cards."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.surface.default",
+    "color.background.surface.subtle",
+    "color.border.neutral.default-hover",
+    "color.border.neutral.subtle",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "motion.duration.100",
+    "motion.easing.standard",
+    "radius.lg",
+    "shadow.elevation.md",
+    "shadow.elevation.sm",
+    "space.inline.sm",
+    "space.inset.lg",
+    "space.inset.xs",
+    "space.stack.md",
+    "space.stack.xs",
+    "text.body.md",
+    "text.heading.md"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "[hlmCard] and parts"
+}

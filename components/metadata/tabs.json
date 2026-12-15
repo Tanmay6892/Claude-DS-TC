@@ -1,0 +1,285 @@
+{
+  "name": "Tabs",
+  "slug": "tabs",
+  "category": "Navigation",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Switch between related panels of content in the same place, without leaving the page. WAI-ARIA tabs with one tab stop, arrow keys, Home/End, automatic or manual activation, horizontal or vertical, in a line or contained style.",
+  "import": "import { HlmTabsImports } from '@ds/helm/tabs';   // imports: [HlmTabsImports]",
+  "layers": {
+    "brain": "src/brain/tabs/brn-tabs.ts",
+    "helm": "src/helm/tabs/",
+    "styles": "src/helm/tabs/tabs.css"
+  },
+  "anatomy": [
+    {
+      "part": "Tab list",
+      "description": "role=tablist. line: hairline underneath; contained: tinted track.",
+      "tokens": [
+        "color.border.neutral.subtle",
+        "color.background.surface.subtle"
+      ]
+    },
+    {
+      "part": "Tab",
+      "description": "role=tab on a <button>. Label, optional badge or icon.",
+      "tokens": [
+        "text.label.md",
+        "size.control.md",
+        "color.foreground.neutral.subtle",
+        "color.foreground.primary.default"
+      ]
+    },
+    {
+      "part": "Indicator",
+      "description": "line: 3px bar under the selected tab. contained: raised segment.",
+      "tokens": [
+        "color.border.primary.emphasis",
+        "border-width.md",
+        "shadow.elevation.sm"
+      ]
+    },
+    {
+      "part": "Panel",
+      "description": "role=tabpanel, labelled by its tab; hidden when not selected.",
+      "tokens": [
+        "focus.ring.*"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-tabs",
+      "element": "hlm-tabs (hosts BrnTabs)",
+      "description": "State and options.",
+      "props": [
+        {
+          "name": "value / (valueChange)",
+          "type": "string, two-way [(value)]",
+          "default": "first enabled tab",
+          "description": "Selected tab."
+        },
+        {
+          "name": "variant",
+          "type": "'line' | 'contained'",
+          "default": "'line'",
+          "description": "line for page and card sections; contained for switching views of the same data."
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "Vertical uses Up/Down and puts the list beside the panels."
+        },
+        {
+          "name": "activation",
+          "type": "'automatic' | 'manual'",
+          "default": "'automatic'",
+          "description": "automatic selects as focus moves; manual waits for Enter/Space (use for slow panels)."
+        }
+      ]
+    },
+    {
+      "name": "hlm-tabs-list",
+      "element": "hlm-tabs-list[role=tablist]",
+      "description": "Holds the tabs. Give it aria-label (or aria-labelledby) when no heading names the set.",
+      "props": []
+    },
+    {
+      "name": "button[hlmTabsTrigger]",
+      "element": "button[role=tab]",
+      "description": "One tab. The attribute value is the tab value.",
+      "props": [
+        {
+          "name": "hlmTabsTrigger",
+          "type": "string",
+          "default": "required",
+          "description": "Value this tab selects."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "aria-disabled: visible, skipped by arrows, not selectable."
+        }
+      ]
+    },
+    {
+      "name": "[hlmTabsContent]",
+      "element": "div[role=tabpanel]",
+      "description": "Panel for the tab with the same value.",
+      "props": [
+        {
+          "name": "hlmTabsContent",
+          "type": "string",
+          "default": "required",
+          "description": "Value of its tab."
+        },
+        {
+          "name": "focusable",
+          "type": "boolean",
+          "default": "true",
+          "description": "tabindex=0 so Tab reaches the panel (APG). Set false when the panel starts with a focusable control."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "line",
+      "use": "Sections of a page, a record or a card: Conversation, Details, Activity.",
+      "tokens": {
+        "list": "color.border.neutral.subtle hairline",
+        "selected": "color.foreground.primary.default + color.border.primary.emphasis bar"
+      }
+    },
+    {
+      "name": "contained",
+      "use": "Two to four views or periods of the same data: Today / This week / This month.",
+      "tokens": {
+        "track": "color.background.surface.subtle",
+        "selected": "color.background.surface.default + shadow.elevation.sm"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "default",
+      "description": "color.foreground.neutral.subtle label."
+    },
+    {
+      "name": "hover",
+      "description": "Label to neutral.default; line shows a neutral bar, contained a ghost fill."
+    },
+    {
+      "name": "selected",
+      "description": "aria-selected=\"true\", primary label and indicator (line) or raised segment (contained). Only the selected tab is in the tab order."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Inset focus ring on the tab; panels get the standard ring."
+    },
+    {
+      "name": "disabled",
+      "description": "neutral.disabled label, not selectable, skipped by arrows."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Two to seven peer sections of the same object that people switch between.",
+      "Content that would make the page too long if stacked, and that people don't need to compare side by side."
+    ],
+    "whenNot": [
+      "Moving between pages or routes: use navigation links (a nav with aria-current), even if they look like tabs.",
+      "Steps in a sequence: use a stepper or a wizard.",
+      "Content people need to compare: show it together.",
+      "One or two short sections: just show them."
+    ],
+    "do": [
+      "Keep labels short (one or two words) and parallel.",
+      "Order by frequency of use; select the most useful tab by default.",
+      "Keep the tab list in one row; let it scroll sideways on small screens rather than wrap.",
+      "Use manual activation if switching triggers loading."
+    ],
+    "dont": [
+      "Nest tabs inside tabs.",
+      "Hide critical information in a non-default tab.",
+      "Use contained tabs for page sections or line tabs for view toggles.",
+      "Disable tabs without saying why (label or tooltip)."
+    ]
+  },
+  "content": [
+    "Nouns, sentence case: Conversation, Details, Related tickets.",
+    "Counts go in a small badge after the label, with hidden text for what they count.",
+    "No icons-only tabs unless the icons are universal, and then give them a label."
+  ],
+  "accessibility": {
+    "role": "tablist / tab / tabpanel (WAI-ARIA APG Tabs). Tabs have aria-selected and aria-controls; panels aria-labelledby.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves into the tab list onto the selected tab, then out to the panel. One tab stop for the whole list."
+      },
+      {
+        "keys": "Arrow Right / Arrow Left",
+        "action": "Next / previous tab, wrapping (horizontal; reversed in RTL). Selects it in automatic mode."
+      },
+      {
+        "keys": "Arrow Down / Arrow Up",
+        "action": "Same, for vertical tabs."
+      },
+      {
+        "keys": "Home / End",
+        "action": "First / last enabled tab."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Selects the focused tab (manual mode)."
+      }
+    ],
+    "notes": [
+      "Disabled tabs use aria-disabled so they are announced but skipped by the arrows.",
+      "The tab list needs a name (aria-label or aria-labelledby) when several sets are on a page.",
+      "Panels are focusable (tabindex 0) so screen reader and keyboard users can reach text-only content.",
+      "Hidden panels use the hidden attribute, so their content is not in the accessibility tree."
+    ]
+  },
+  "examples": [
+    {
+      "id": "tabs-basic",
+      "title": "Line tabs",
+      "description": "Automatic activation with a count badge.",
+      "file": "preview/examples/tabs/basic.ts"
+    },
+    {
+      "id": "tabs-contained",
+      "title": "Contained, manual activation",
+      "description": "Switching periods of a report; arrows move, Enter selects.",
+      "file": "preview/examples/tabs/contained.ts"
+    },
+    {
+      "id": "tabs-vertical",
+      "title": "Vertical with a disabled tab",
+      "description": "Settings sections; Up and Down move.",
+      "file": "preview/examples/tabs/vertical.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-tabs [(value)]=\"tab\"><hlm-tabs-list aria-label=\"…\"><button hlmTabsTrigger=\"a\">A</button>…</hlm-tabs-list><div hlmTabsContent=\"a\">…</div></hlm-tabs>.",
+    "Every trigger value needs a matching hlmTabsContent.",
+    "Use navigation links, not tabs, to change routes.",
+    "variant=\"contained\" only for view/period toggles.",
+    "Do not add tabindex or key handlers; the brain handles them."
+  ],
+  "tokens": [
+    "border-width.md",
+    "border-width.sm",
+    "color.background.neutral.ghost-hover",
+    "color.background.surface.default",
+    "color.background.surface.subtle",
+    "color.border.neutral.default",
+    "color.border.neutral.subtle",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.default",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "motion.duration.100",
+    "motion.easing.standard",
+    "radius.md",
+    "radius.sm",
+    "shadow.elevation.sm",
+    "size.control.md",
+    "space.inline.xs",
+    "space.inset.md",
+    "space.inset.xs",
+    "space.stack.md",
+    "text.label.md"
+  ],
+  "framework": "Angular 22 (standalone, signals)",
+  "selector": "hlm-tabs, hlm-tabs-list, button[hlmTabsTrigger], [hlmTabsContent]"
+}

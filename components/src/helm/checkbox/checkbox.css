@@ -1,0 +1,90 @@
+/* Checkbox and Switch: native inputs with appearance: none. Semantic tokens only.
+ * The check and dash are CSS masks filled with the on-emphasis color, so they follow the theme. */
+.ds-checkbox, .ds-switch {
+  --_ring: var(--color-border-primary-emphasis);
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  margin: 0;
+  outline: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-100) var(--motion-easing-standard), border-color var(--motion-duration-100) var(--motion-easing-standard), box-shadow var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-checkbox:focus-visible, .ds-switch:focus-visible {
+  outline: calc(var(--focus-ring-width) - var(--focus-ring-spacer-width)) solid transparent;
+  box-shadow: 0 0 0 var(--focus-ring-spacer-width) var(--focus-ring-spacer-color), 0 0 0 var(--focus-ring-width) var(--_ring);
+}
+.ds-checkbox[aria-invalid="true"], .ds-switch[aria-invalid="true"] { --_ring: var(--color-border-danger-emphasis); }
+
+/* ---------- checkbox ---------- */
+.ds-checkbox {
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  border: var(--border-width-sm) solid var(--color-border-neutral-emphasis);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background-surface-default);
+}
+.ds-checkbox:hover { border-color: var(--color-border-primary-emphasis); }
+.ds-checkbox:checked, .ds-checkbox:indeterminate {
+  border-color: var(--color-background-primary-emphasis);
+  background-color: var(--color-background-primary-emphasis);
+}
+.ds-checkbox:checked:hover, .ds-checkbox:indeterminate:hover { border-color: var(--color-background-primary-emphasis-hover); background-color: var(--color-background-primary-emphasis-hover); }
+.ds-checkbox:checked:active, .ds-checkbox:indeterminate:active { background-color: var(--color-background-primary-emphasis-active); }
+.ds-checkbox::before {
+  content: "";
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  background-color: var(--color-foreground-neutral-on-emphasis);
+  mask: var(--_mark) center / contain no-repeat;
+  -webkit-mask: var(--_mark) center / contain no-repeat;
+  transform: scale(0);
+  transition: transform var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-checkbox:checked::before { --_mark: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'); transform: scale(1); }
+.ds-checkbox:indeterminate::before { --_mark: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path d="M3 6h6" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/></svg>'); transform: scale(1); }
+.ds-checkbox[aria-invalid="true"]:not(:checked) { border-color: var(--color-border-danger-emphasis); }
+.ds-checkbox:disabled { border-color: var(--color-border-neutral-disabled); background-color: var(--color-background-disabled-default); cursor: not-allowed; }
+.ds-checkbox:disabled::before { background-color: var(--color-foreground-neutral-disabled); }
+
+/* ---------- switch ---------- */
+.ds-switch {
+  position: relative;
+  width: var(--size-switch-track-width);
+  height: var(--size-switch-track-height);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-neutral-emphasis);
+}
+.ds-switch:hover { background-color: var(--color-background-neutral-emphasis-hover); }
+.ds-switch:active { background-color: var(--color-background-neutral-emphasis-active); }
+.ds-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--space-inset-xs);
+  inset-inline-start: var(--space-inset-xs);
+  width: calc(var(--size-switch-track-height) - var(--space-inset-xs) * 2);
+  height: calc(var(--size-switch-track-height) - var(--space-inset-xs) * 2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-foreground-neutral-on-emphasis);
+  box-shadow: var(--shadow-elevation-sm);
+  transition: transform var(--motion-duration-150) var(--motion-easing-standard);
+}
+.ds-switch:checked { background-color: var(--color-background-primary-emphasis); }
+.ds-switch:checked:hover { background-color: var(--color-background-primary-emphasis-hover); }
+.ds-switch:checked:active { background-color: var(--color-background-primary-emphasis-active); }
+.ds-switch:checked::before { transform: translateX(calc(var(--size-switch-track-width) - var(--size-switch-track-height))); }
+[dir="rtl"] .ds-switch:checked::before { transform: translateX(calc((var(--size-switch-track-width) - var(--size-switch-track-height)) * -1)); }
+.ds-switch:disabled { background-color: var(--color-background-disabled-default); cursor: not-allowed; }
+.ds-switch:disabled::before { background-color: var(--color-foreground-neutral-disabled); box-shadow: none; }
+
+.ds-field--horizontal:has(.ds-checkbox:disabled, .ds-switch:disabled) > .ds-label { color: var(--color-foreground-neutral-disabled); cursor: not-allowed; }
+
+@media (forced-colors: active) {
+  .ds-checkbox, .ds-switch { border: var(--border-width-sm) solid CanvasText; }
+  .ds-checkbox:checked::before, .ds-checkbox:indeterminate::before, .ds-switch::before { background-color: CanvasText; }
+  .ds-switch:checked { background-color: Highlight; }
+}

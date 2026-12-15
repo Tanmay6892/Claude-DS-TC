@@ -1,0 +1,532 @@
+{
+  "name": "Dropdown Menu",
+  "slug": "dropdown-menu",
+  "category": "Actions",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A list of actions or options that opens from a trigger button. Built on Angular CDK Menu like Spartan: groups with labels, separators, checkbox and radio items, submenus, shortcuts, disabled and destructive items, full keyboard support and collision-aware placement.",
+  "import": "import { HlmDropdownMenuImports } from '@ds/helm/dropdown-menu';   // imports: [HlmButtonImports, HlmDropdownMenuImports]",
+  "layers": {
+    "brain": "src/brain/menu/ (on @angular/cdk/menu)",
+    "helm": "src/helm/dropdown-menu/",
+    "styles": "src/helm/dropdown-menu/dropdown-menu.css"
+  },
+  "anatomy": [
+    {
+      "part": "Trigger",
+      "description": "The element with [hlmDropdownMenuTrigger]=\"menu\", usually a <button hlmBtn> with a chevron or a More icon.",
+      "tokens": [
+        "see Button"
+      ]
+    },
+    {
+      "part": "Content",
+      "description": "hlm-dropdown-menu inside an <ng-template>. CDK renders it in an overlay on document.body. Raised surface, subtle border, menu elevation.",
+      "tokens": [
+        "color.background.surface.raised",
+        "color.border.neutral.subtle",
+        "shadow.elevation.md",
+        "radius.md",
+        "size.menu.min-width",
+        "z-index.dropdown"
+      ]
+    },
+    {
+      "part": "Label",
+      "description": "Non-interactive heading for a group.",
+      "tokens": [
+        "text.label.sm",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Item",
+      "description": "One action. Optional leading icon and trailing shortcut.",
+      "tokens": [
+        "text.body.md",
+        "color.background.primary.ghost-hover",
+        "radius.sm"
+      ]
+    },
+    {
+      "part": "Indicator",
+      "description": "Check or dot in the inset gutter of checkbox and radio items.",
+      "tokens": [
+        "color.foreground.primary.default",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Shortcut",
+      "description": "Trailing keyboard hint. Visual only.",
+      "tokens": [
+        "text.caption.md",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Separator",
+      "description": "1px divider between groups.",
+      "tokens": [
+        "color.border.neutral.subtle",
+        "border-width.sm"
+      ]
+    },
+    {
+      "part": "Sub-trigger and sub-content",
+      "description": "An item with [hlmDropdownMenuSubTrigger] and a chevron, opening another template with hlm-dropdown-menu-sub.",
+      "tokens": [
+        "icon-size.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "[hlmDropdownMenuTrigger]",
+      "element": "directive on a button (CdkMenuTrigger)",
+      "description": "Opens the menu template. Sets aria-haspopup, aria-expanded and aria-controls, and gets focus back on close.",
+      "props": [
+        {
+          "name": "hlmDropdownMenuTrigger",
+          "type": "TemplateRef",
+          "default": "required",
+          "description": "The <ng-template> that holds hlm-dropdown-menu."
+        },
+        {
+          "name": "side",
+          "type": "'bottom' | 'top' | 'right' | 'left'",
+          "default": "'bottom'",
+          "description": "Preferred side. Flips to the opposite side when there isn't room."
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "default": "'start'",
+          "description": "Alignment against the trigger. Falls back to the other alignments when there isn't room."
+        },
+        {
+          "name": "hlmDropdownMenuTriggerData",
+          "type": "unknown",
+          "default": "—",
+          "description": "Context passed to the template (let-row from a table, for example)."
+        },
+        {
+          "name": "(hlmDropdownMenuOpened)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Emits when the menu opens."
+        },
+        {
+          "name": "(hlmDropdownMenuClosed)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Emits when the menu closes."
+        }
+      ]
+    },
+    {
+      "name": "hlm-dropdown-menu",
+      "element": "[role=menu] (CdkMenu)",
+      "description": "The panel. Arrow keys with wrap, Home/End, typeahead, Escape and Tab come from CDK. Labelled by its trigger.",
+      "props": []
+    },
+    {
+      "name": "[hlmDropdownMenuItem]",
+      "element": "button[role=menuitem] (CdkMenuItem)",
+      "description": "An action. Put it on a <button>.",
+      "props": [
+        {
+          "name": "(triggered)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Fires on click, Enter or Space. The menu then closes."
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'destructive'",
+          "default": "'default'",
+          "description": "Destructive uses the danger role colors."
+        },
+        {
+          "name": "inset",
+          "type": "boolean",
+          "default": "false",
+          "description": "Indent to line up with checkbox, radio or icon items."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "aria-disabled: still focusable with arrows (APG), can't be triggered."
+        },
+        {
+          "name": "typeaheadLabel",
+          "type": "string",
+          "default": "text content",
+          "description": "Text used by typeahead when the content isn't plain text."
+        }
+      ]
+    },
+    {
+      "name": "[hlmDropdownMenuCheckbox]",
+      "element": "button[role=menuitemcheckbox]",
+      "description": "A toggle. Add <hlm-dropdown-menu-checkbox-indicator /> inside.",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "Checked state (you own it)."
+        },
+        {
+          "name": "(triggered)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Toggle your state here."
+        },
+        {
+          "name": "keepOpen",
+          "type": "boolean",
+          "default": "true",
+          "description": "Stay open after a toggle so people can change several options."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "As on items."
+        }
+      ]
+    },
+    {
+      "name": "[hlmDropdownMenuRadio]",
+      "element": "button[role=menuitemradio]",
+      "description": "One option of a set. Wrap the set in hlm-dropdown-menu-group. Add <hlm-dropdown-menu-radio-indicator /> inside.",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "True for the selected option."
+        },
+        {
+          "name": "(triggered)",
+          "type": "output: void",
+          "default": "—",
+          "description": "Set your value here."
+        },
+        {
+          "name": "keepOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Closes after choosing by default."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "As on items."
+        }
+      ]
+    },
+    {
+      "name": "hlm-dropdown-menu-group",
+      "element": "[role=group] (CdkMenuGroup)",
+      "description": "Groups related items. A label inside it names the group (aria-labelledby). Radios in one group are exclusive.",
+      "props": []
+    },
+    {
+      "name": "hlm-dropdown-menu-label",
+      "element": "div",
+      "description": "Group heading. Not focusable.",
+      "props": [
+        {
+          "name": "inset",
+          "type": "boolean",
+          "default": "false",
+          "description": "Indent to line up with inset items."
+        }
+      ]
+    },
+    {
+      "name": "hlm-dropdown-menu-separator",
+      "element": "[role=separator]",
+      "description": "Divider between groups.",
+      "props": []
+    },
+    {
+      "name": "hlm-dropdown-menu-shortcut",
+      "element": "span[aria-hidden]",
+      "description": "Visual shortcut hint. Put aria-keyshortcuts on the item for screen readers.",
+      "props": []
+    },
+    {
+      "name": "[hlmDropdownMenuSubTrigger]",
+      "element": "directive on an item (CdkMenuTrigger)",
+      "description": "Turns an item into a submenu trigger. Add <hlm-dropdown-menu-item-sub-indicator /> for the chevron.",
+      "props": [
+        {
+          "name": "hlmDropdownMenuSubTrigger",
+          "type": "TemplateRef",
+          "default": "required",
+          "description": "Template holding hlm-dropdown-menu-sub."
+        },
+        {
+          "name": "side / align",
+          "type": "MenuSide / MenuAlign",
+          "default": "'right' / 'start'",
+          "description": "Preferred placement; flips when there isn't room."
+        }
+      ]
+    },
+    {
+      "name": "hlm-dropdown-menu-sub",
+      "element": "[role=menu] (CdkMenu)",
+      "description": "Submenu panel.",
+      "props": []
+    },
+    {
+      "name": "indicators",
+      "element": "hlm-dropdown-menu-checkbox-indicator, -radio-indicator, -item-sub-indicator",
+      "description": "Check, dot and chevron icons, shown by CSS from aria-checked.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "item: default",
+      "use": "Regular actions.",
+      "tokens": {
+        "foreground": "color.foreground.neutral.default",
+        "highlight": "color.background.primary.ghost-hover (-active)"
+      }
+    },
+    {
+      "name": "item: destructive",
+      "use": "Delete, remove, revoke. Put it last, after a separator.",
+      "tokens": {
+        "foreground": "color.foreground.danger.default (-hover, -active)",
+        "highlight": "color.background.danger.ghost-hover (-active)"
+      }
+    },
+    {
+      "name": "item: checkbox",
+      "use": "Independent on/off options such as visible columns.",
+      "tokens": {
+        "indicator": "color.foreground.primary.default"
+      }
+    },
+    {
+      "name": "item: radio",
+      "use": "One choice from a set, such as sort order.",
+      "tokens": {
+        "indicator": "color.foreground.primary.default"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "closed / open",
+      "description": "aria-expanded on the trigger; CDK adds and removes the overlay."
+    },
+    {
+      "name": "highlighted",
+      "description": "The focused item (keyboard or pointer, focus follows the mouse): color.background.primary.ghost-hover. The highlight is the focus indicator inside the menu, as in the APG pattern."
+    },
+    {
+      "name": "pressed",
+      "description": "color.background.primary.ghost-active while the pointer is down."
+    },
+    {
+      "name": "checked",
+      "description": "Checkbox and radio items show the indicator and aria-checked=true."
+    },
+    {
+      "name": "disabled",
+      "description": "color.foreground.neutral.disabled with aria-disabled. Still reachable with arrow keys (APG) but cannot be triggered."
+    },
+    {
+      "name": "sub-open",
+      "description": "The sub-trigger stays highlighted while its submenu is open."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Three or more related actions that don't all need to be visible, such as row actions in a table.",
+      "Account, workspace or overflow (More) menus.",
+      "View options with a small number of toggles or one-of-many choices: columns, sort order, density."
+    ],
+    "whenNot": [
+      "Picking a value for a form field: use Select or Combobox, which have form semantics.",
+      "Navigation between pages: use a navigation menu or links.",
+      "One or two actions: show them as buttons; hiding them costs a click.",
+      "Long or searchable lists (more than about 15 items): use a Combobox or Command palette.",
+      "Rich content like forms or previews: use a Popover."
+    ],
+    "do": [
+      "Order items by frequency, and group related ones with a Label and a Separator.",
+      "Put destructive items last, separated, and confirm them in a dialog if they can't be undone.",
+      "Show disabled items when people need to learn the option exists, and say why in the label; otherwise hide them.",
+      "Keep submenus to one level where you can. Two levels is the practical maximum.",
+      "Give icon-only triggers an aria-label that names the menu (Ticket actions)."
+    ],
+    "dont": [
+      "Don't put the only way to do a primary task inside a menu.",
+      "Don't mix checkbox, radio and action items without groups and labels.",
+      "Don't use a menu item to show status or plain text; menus are for actions.",
+      "Don't rely on shortcuts in the menu as the only place they're documented.",
+      "Don't nest interactive controls (inputs, buttons) inside items."
+    ]
+  },
+  "content": [
+    "Items start with a verb in sentence case: Duplicate, Move to, Delete ticket.",
+    "Add the object when it isn't obvious from the trigger: Delete ticket, not Delete.",
+    "A sub-trigger names the category, not an action (Move to, Assign to). Don't add an ellipsis.",
+    "Add an ellipsis only when the item opens a dialog that needs more input: Rename…",
+    "Group labels are short nouns: Account, Sort by, Show columns.",
+    "Explain why an item is disabled in the label when it isn't obvious: Archive (closed tickets only)."
+  ],
+  "accessibility": {
+    "role": "Trigger: button with aria-haspopup=menu, aria-expanded and aria-controls (CDK). Content: role=menu, aria-orientation=vertical, labelled by the trigger. Items: menuitem, menuitemcheckbox, menuitemradio with aria-checked. Groups: role=group labelled by their label. Separator: role=separator.",
+    "keyboard": [
+      {
+        "keys": "Enter / Space / ArrowDown (on trigger)",
+        "action": "Opens the menu and focuses the first item."
+      },
+      {
+        "keys": "ArrowUp (on trigger)",
+        "action": "Opens the menu and focuses the last item."
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "Moves to the next or previous item, wrapping at the ends. Disabled items are reachable but can't be triggered."
+      },
+      {
+        "keys": "Home / End",
+        "action": "First or last item."
+      },
+      {
+        "keys": "A–Z (typeahead)",
+        "action": "Jumps to the next item starting with the typed characters (CDK typeahead)."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Triggers the item. Checkbox items toggle and stay open (keepOpen); radio items select and close; actions close the menu and focus returns to the trigger."
+      },
+      {
+        "keys": "ArrowRight (Enter, Space) on a sub-trigger",
+        "action": "Opens the submenu and focuses its first item."
+      },
+      {
+        "keys": "ArrowLeft in a submenu",
+        "action": "Closes the submenu and returns focus to its sub-trigger. ArrowRight in RTL."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the current level. In a submenu, focus returns to its sub-trigger; at the top level, to the trigger."
+      },
+      {
+        "keys": "Tab",
+        "action": "Closes the whole menu and moves focus to the next element after the trigger."
+      }
+    ],
+    "notes": [
+      "Built on @angular/cdk/menu, which implements the WAI-ARIA menu pattern: roving focus, typeahead, submenu keys and focus return.",
+      "Focus really moves to the highlighted item, so screen readers announce each item as you arrow. Focus also follows the mouse (brnMenuFocusOnHover), so there is only ever one highlight.",
+      "Disabled items use aria-disabled, not the native attribute, so they stay discoverable by keyboard and screen reader (APG recommendation).",
+      "Shortcut text is aria-hidden. Put aria-keyshortcuts on the item so assistive tech gets the real shortcut.",
+      "The menu is labelled by its trigger (aria-labelledby), and each group by its label.",
+      "The menu is non-modal: the page stays scrollable and clicking outside closes it.",
+      "Forced-colors mode keeps a visible highlight outline and panel border.",
+      "Animations use motion tokens, which become 0ms when the OS asks for reduced motion."
+    ]
+  },
+  "examples": [
+    {
+      "id": "menu-basic",
+      "title": "Account menu",
+      "description": "Label, items with icons and shortcuts, a disabled item, a separator and a destructive item.",
+      "file": "preview/examples/dropdown-menu/basic.ts"
+    },
+    {
+      "id": "menu-checkbox",
+      "title": "Checkbox items",
+      "description": "Toggle visible columns. Checkbox items stay open after a toggle (keepOpen), so people can tick several.",
+      "file": "preview/examples/dropdown-menu/checkbox-items.ts"
+    },
+    {
+      "id": "menu-radio",
+      "title": "Radio items",
+      "description": "One choice from a set. The trigger shows the current value.",
+      "file": "preview/examples/dropdown-menu/radio-items.ts"
+    },
+    {
+      "id": "menu-submenu",
+      "title": "Submenus and icon trigger",
+      "description": "Row-actions pattern with two levels of submenus. Try ArrowRight and ArrowLeft.",
+      "file": "preview/examples/dropdown-menu/submenu.ts"
+    },
+    {
+      "id": "menu-events",
+      "title": "Events",
+      "description": "React to (triggered) on items and to the trigger opening and closing.",
+      "file": "preview/examples/dropdown-menu/events.ts"
+    },
+    {
+      "id": "menu-placement",
+      "title": "Placement and collisions",
+      "description": "side and align are preferences: the menu flips and shifts to stay in the viewport.",
+      "file": "preview/examples/dropdown-menu/placement.ts"
+    }
+  ],
+  "aiHints": [
+    "Compose: <button hlmBtn [hlmDropdownMenuTrigger]=\"menu\"> + <ng-template #menu><hlm-dropdown-menu> … </hlm-dropdown-menu></ng-template>.",
+    "Items are native buttons: <button hlmDropdownMenuItem (triggered)=\"…\">. Never <div> or <a> without the directive.",
+    "Use hlm-dropdown-menu-group with hlm-dropdown-menu-label for headings so groups get accessible names.",
+    "Destructive items: variant=\"destructive\", placed last after hlm-dropdown-menu-separator.",
+    "Checkbox and radio items are controlled: bind [checked] and update your signal in (triggered). Add the matching indicator component inside.",
+    "Submenus: an item with [hlmDropdownMenuSubTrigger]=\"tpl\" and <hlm-dropdown-menu-item-sub-indicator />, and a separate <ng-template #tpl><hlm-dropdown-menu-sub>.",
+    "Use inset on plain items and labels when some items in the same menu have icons or indicators.",
+    "For form values use a Select, not a dropdown menu. For navigation use links."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.danger.ghost-active",
+    "color.background.danger.ghost-hover",
+    "color.background.neutral.ghost-hover",
+    "color.background.primary.ghost-active",
+    "color.background.primary.ghost-hover",
+    "color.background.surface.raised",
+    "color.border.neutral.subtle",
+    "color.foreground.danger.default",
+    "color.foreground.danger.default-active",
+    "color.foreground.danger.default-hover",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.default",
+    "icon-size.md",
+    "icon-size.sm",
+    "motion.duration.100",
+    "motion.duration.150",
+    "motion.easing.enter",
+    "motion.easing.standard",
+    "opacity.100",
+    "radius.md",
+    "radius.sm",
+    "shadow.elevation.md",
+    "size.menu.min-width",
+    "space.inline.lg",
+    "space.inline.sm",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.inset.xs",
+    "space.stack.xs",
+    "text.body.md",
+    "text.caption.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 + @angular/cdk/menu",
+  "selector": "[hlmDropdownMenuTrigger] + <ng-template> + hlm-dropdown-menu"
+}

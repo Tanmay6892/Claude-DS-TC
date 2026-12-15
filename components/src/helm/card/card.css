@@ -1,0 +1,43 @@
+/* Card. Semantic tokens only. */
+.ds-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  min-width: 0;
+  padding-block: var(--space-inset-lg);
+  border: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-background-surface-default);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+}
+.ds-card--elevated { border-color: transparent; box-shadow: var(--shadow-elevation-sm); }
+.ds-card--filled { border-color: transparent; background-color: var(--color-background-surface-subtle); }
+.ds-card--flush { padding-block: 0; overflow: hidden; }
+
+.ds-card__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  column-gap: var(--space-inline-sm);
+  row-gap: var(--space-stack-xs);
+  padding-inline: var(--space-inset-lg);
+}
+.ds-card__header > :not(.ds-card__action) { grid-column: 1; }
+.ds-card__action { grid-column: 2; grid-row: 1 / span 2; margin-block: calc(var(--space-inset-xs) * -1); }
+.ds-card__title { margin: 0; font: var(--text-heading-md); letter-spacing: var(--text-heading-md-letter-spacing); color: var(--color-foreground-neutral-default); }
+.ds-card__description { margin: 0; color: var(--color-foreground-neutral-subtle); }
+.ds-card__content { display: block; padding-inline: var(--space-inset-lg); min-width: 0; }
+.ds-card__footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline-sm); padding-inline: var(--space-inset-lg); }
+.ds-card--flush > .ds-card__header:first-child { padding-block-start: var(--space-inset-lg); }
+.ds-card--flush > .ds-card__footer:last-child { padding-block-end: var(--space-inset-lg); }
+
+/* A card that is one link or button: whole surface is the target. */
+a.ds-card, button.ds-card { text-align: start; text-decoration: none; cursor: pointer; outline: none; transition: border-color var(--motion-duration-100) var(--motion-easing-standard), box-shadow var(--motion-duration-100) var(--motion-easing-standard); }
+a.ds-card:hover, button.ds-card:hover { border-color: var(--color-border-neutral-default-hover); }
+a.ds-card--elevated:hover, button.ds-card--elevated:hover { box-shadow: var(--shadow-elevation-md); }
+a.ds-card:focus-visible, button.ds-card:focus-visible { box-shadow: 0 0 0 var(--focus-ring-spacer-width) var(--focus-ring-spacer-color), 0 0 0 var(--focus-ring-width) var(--color-border-primary-emphasis); }
+
+@media (forced-colors: active) { .ds-card { border-color: CanvasText; } }

@@ -1,0 +1,228 @@
+{
+  "name": "Badge",
+  "slug": "badge",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A short, non-interactive label for a status, a category or a count. Five intents, three appearances, two sizes and an optional status dot.",
+  "import": "import { HlmBadgeImports } from '@ds/helm/badge';   // imports: [HlmBadgeImports]",
+  "layers": {
+    "brain": "none (helm only, like Spartan)",
+    "helm": "src/helm/badge/",
+    "styles": "src/helm/badge/badge.css"
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "description": "Pill, 20 or 24px high.",
+      "tokens": [
+        "size.badge.*",
+        "radius.full",
+        "space.inset.sm"
+      ]
+    },
+    {
+      "part": "Label",
+      "description": "One or two words, or a number.",
+      "tokens": [
+        "text.label.sm",
+        "text.caption.md"
+      ]
+    },
+    {
+      "part": "Dot",
+      "description": "Optional status dot before the label.",
+      "tokens": [
+        "color.foreground.*.default"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "[hlmBadge]",
+      "element": "span",
+      "description": "Put it on a <span>. badgeVariants() returns the class string for other elements.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+          "default": "'neutral'",
+          "description": "Intent."
+        },
+        {
+          "name": "appearance",
+          "type": "'subtle' | 'solid' | 'outline'",
+          "default": "'subtle'",
+          "description": "Emphasis: subtle tint, solid fill, or outline only."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "default": "'md'",
+          "description": "20px (in tables, tabs, buttons) or 24px."
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "default": "false",
+          "description": "Leading status dot."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "default": "''",
+          "description": "Layout classes only."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "subtle",
+      "use": "Default. Statuses in lists and tables.",
+      "tokens": {
+        "background": "color.background.*.subtle",
+        "text": "color.foreground.*.emphasis"
+      }
+    },
+    {
+      "name": "solid",
+      "use": "The one thing that must stand out: unread counts, New.",
+      "tokens": {
+        "background": "color.background.*.emphasis",
+        "text": "color.foreground.neutral.on-emphasis"
+      }
+    },
+    {
+      "name": "outline",
+      "use": "Low emphasis categories and tags in dense UIs.",
+      "tokens": {
+        "border": "color.border.*.emphasis",
+        "text": "color.foreground.neutral.default"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "size.badge.sm (20px)",
+      "text": "text.caption.md",
+      "icon": "icon-size.sm",
+      "use": "Inside table cells, tabs and buttons."
+    },
+    {
+      "name": "md",
+      "height": "size.badge.md (24px)",
+      "text": "text.label.sm",
+      "icon": "icon-size.sm",
+      "use": "Next to headings, in cards and lists."
+    }
+  ],
+  "states": [
+    {
+      "name": "static",
+      "description": "Badges have no interactive states. If it needs to be clicked or removed, it is a button or a tag."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Showing the status of an item: Open, Pending, Solved.",
+      "Counting things that need attention: 5 unread.",
+      "Labelling a category or plan: Enterprise."
+    ],
+    "whenNot": [
+      "Anything clickable or removable: use a button or a tag/chip.",
+      "Long text: use plain text or an alert.",
+      "Decoration."
+    ],
+    "do": [
+      "Map each status to one intent and use it everywhere.",
+      "Keep it to one or two words.",
+      "Use solid sparingly, once or twice per view."
+    ],
+    "dont": [
+      "Rely on color alone: the word is the meaning.",
+      "Make badges look clickable or put them in links on their own.",
+      "Use danger for anything that isn't a problem."
+    ]
+  },
+  "content": [
+    "Sentence case, one or two words: In progress, not IN PROGRESS.",
+    "Counts above 99 show 99+.",
+    "A count alone needs hidden text: 5<span class=\"ds-visually-hidden\"> unread</span>."
+  ],
+  "accessibility": {
+    "role": "None: plain inline text.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable."
+      }
+    ],
+    "notes": [
+      "The badge text is read as part of the surrounding content; make sure it makes sense there.",
+      "aria-label on a <span> is ignored by most screen readers; use visually hidden text for extra context.",
+      "Every text/background pairing passes AA in light and dark; the dot passes 3:1."
+    ]
+  },
+  "examples": [
+    {
+      "id": "badge-variants",
+      "title": "Intents and appearances",
+      "description": "Five intents in subtle, solid and outline.",
+      "file": "preview/examples/badge/variants.ts"
+    },
+    {
+      "id": "badge-usage",
+      "title": "Dots, counts and sizes",
+      "description": "Status dots, a count in a button, sm and md.",
+      "file": "preview/examples/badge/usage.ts"
+    }
+  ],
+  "aiHints": [
+    "<span hlmBadge variant=\"success\">Solved</span>; size=\"sm\" inside tables, tabs and buttons.",
+    "Map statuses consistently: New info, Open danger or warning, Pending warning, Solved success, Closed neutral.",
+    "appearance=\"solid\" only for counts or New.",
+    "Never make a badge clickable."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.danger.emphasis",
+    "color.background.danger.subtle",
+    "color.background.info.emphasis",
+    "color.background.info.subtle",
+    "color.background.neutral.emphasis",
+    "color.background.success.emphasis",
+    "color.background.success.subtle",
+    "color.background.surface.subtle",
+    "color.background.warning.emphasis",
+    "color.background.warning.subtle",
+    "color.border.danger.emphasis",
+    "color.border.info.emphasis",
+    "color.border.neutral.default",
+    "color.border.success.emphasis",
+    "color.border.warning.emphasis",
+    "color.foreground.danger.default",
+    "color.foreground.danger.emphasis",
+    "color.foreground.info.default",
+    "color.foreground.info.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.on-emphasis",
+    "color.foreground.neutral.subtle",
+    "color.foreground.success.default",
+    "color.foreground.success.emphasis",
+    "color.foreground.warning.default",
+    "color.foreground.warning.emphasis",
+    "icon-size.sm",
+    "radius.full",
+    "size.badge.md",
+    "size.badge.sm",
+    "space.inline.xs",
+    "space.inset.sm",
+    "space.inset.xs",
+    "text.caption.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "[hlmBadge]"
+}

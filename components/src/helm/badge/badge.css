@@ -1,0 +1,36 @@
+/* Badge. Semantic tokens only. Variant sets the role colors; appearance picks which ones apply. */
+.ds-badge {
+  --_tint: var(--color-background-surface-subtle);
+  --_ink: var(--color-foreground-neutral-default);
+  --_solid: var(--color-background-neutral-emphasis);
+  --_edge: var(--color-border-neutral-default);
+  --_dot: var(--color-foreground-neutral-subtle);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-inline-xs);
+  height: var(--size-badge-md);
+  max-width: 100%;
+  padding: 0 var(--space-inset-sm);
+  border: var(--border-width-sm) solid transparent;
+  border-radius: var(--radius-full);
+  font: var(--text-label-sm);
+  letter-spacing: var(--text-label-sm-letter-spacing);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.ds-badge--sm { height: var(--size-badge-sm); padding-inline: var(--space-inset-xs); font: var(--text-caption-md); letter-spacing: var(--text-caption-md-letter-spacing); }
+.ds-badge--info { --_tint: var(--color-background-info-subtle); --_ink: var(--color-foreground-info-emphasis); --_solid: var(--color-background-info-emphasis); --_edge: var(--color-border-info-emphasis); --_dot: var(--color-foreground-info-default); }
+.ds-badge--success { --_tint: var(--color-background-success-subtle); --_ink: var(--color-foreground-success-emphasis); --_solid: var(--color-background-success-emphasis); --_edge: var(--color-border-success-emphasis); --_dot: var(--color-foreground-success-default); }
+.ds-badge--warning { --_tint: var(--color-background-warning-subtle); --_ink: var(--color-foreground-warning-emphasis); --_solid: var(--color-background-warning-emphasis); --_edge: var(--color-border-warning-emphasis); --_dot: var(--color-foreground-warning-default); }
+.ds-badge--danger { --_tint: var(--color-background-danger-subtle); --_ink: var(--color-foreground-danger-emphasis); --_solid: var(--color-background-danger-emphasis); --_edge: var(--color-border-danger-emphasis); --_dot: var(--color-foreground-danger-default); }
+
+.ds-badge--subtle { background: var(--_tint); color: var(--_ink); }
+.ds-badge--solid { background: var(--_solid); color: var(--color-foreground-neutral-on-emphasis); --_dot: currentColor; }
+.ds-badge--outline { border-color: var(--_edge); color: var(--color-foreground-neutral-default); background: transparent; }
+.ds-badge--dot::before { content: ""; flex: none; width: calc(var(--icon-size-sm) / 2); height: calc(var(--icon-size-sm) / 2); border-radius: var(--radius-full); background: var(--_dot); }
+.ds-badge > .ds-icon, .ds-badge > svg { font-size: var(--icon-size-sm); }
+
+@media (forced-colors: active) { .ds-badge { border-color: CanvasText; } }

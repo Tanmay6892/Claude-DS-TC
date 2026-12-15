@@ -1,0 +1,58 @@
+/* Input, Textarea and the Select trigger share this look. Semantic tokens only. */
+.ds-input {
+  --_border: var(--color-border-neutral-default);
+  --_ring: var(--color-border-primary-emphasis);
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: var(--size-control-md);
+  margin: 0;
+  padding: 0 var(--space-inset-sm);
+  border: var(--border-width-sm) solid var(--_border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-surface-default);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+  outline: none;
+  transition: border-color var(--motion-duration-100) var(--motion-easing-standard), box-shadow var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-input::placeholder { color: var(--color-foreground-neutral-subtle); opacity: 1; }
+.ds-input:hover { --_border: var(--color-border-neutral-default-hover); }
+.ds-input:focus-visible, .ds-select[data-open] .ds-select__trigger {
+  --_border: var(--color-border-primary-emphasis);
+  outline: calc(var(--focus-ring-width) - var(--focus-ring-spacer-width)) solid transparent;
+  box-shadow: 0 0 0 var(--focus-ring-spacer-width) var(--focus-ring-spacer-color), 0 0 0 var(--focus-ring-width) var(--_ring);
+}
+.ds-input--sm { height: var(--size-control-sm); font: var(--text-body-sm); letter-spacing: var(--text-body-sm-letter-spacing); }
+.ds-input--lg { height: var(--size-control-lg); padding-inline: var(--space-inset-md); font: var(--text-body-lg); letter-spacing: var(--text-body-lg-letter-spacing); }
+
+/* Error state: border and ring switch to the danger role. */
+.ds-input[aria-invalid="true"] { --_border: var(--color-border-danger-emphasis); --_ring: var(--color-border-danger-emphasis); }
+.ds-input[aria-invalid="true"]:hover { --_border: var(--color-border-danger-emphasis); }
+
+/* Read-only: still focusable and selectable, looks recessed, no hover change. */
+.ds-input:read-only:not(:disabled):not(button) { --_border: var(--color-border-neutral-subtle); background-color: var(--color-background-surface-recessed); }
+
+.ds-input:disabled {
+  --_border: var(--color-border-neutral-disabled);
+  background-color: var(--color-background-disabled-default);
+  color: var(--color-foreground-neutral-disabled);
+  cursor: not-allowed;
+}
+.ds-input:disabled::placeholder { color: var(--color-foreground-neutral-disabled); }
+
+/* Textarea */
+.ds-textarea {
+  height: auto;
+  min-height: calc(var(--size-control-md) * 2);
+  padding-block: var(--space-inset-sm);
+  resize: vertical;
+}
+.ds-textarea--no-resize { resize: none; }
+
+@media (forced-colors: active) {
+  .ds-input { border-color: CanvasText; }
+  .ds-input[aria-invalid="true"] { border-style: dashed; }
+  .ds-input:focus-visible { outline-color: Highlight; }
+}

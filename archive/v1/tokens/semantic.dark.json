@@ -1,0 +1,228 @@
+{
+  "color": {
+    "background": {
+      "default": {
+        "$value": "{color.grey.1100}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.1100'"
+      },
+      "raised": {
+        "$value": "{color.grey.1000}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.1000'"
+      },
+      "recessed": {
+        "$value": "{color.grey.1200}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.1200'"
+      },
+      "subtle": {
+        "$value": "{color.grey.1000}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.1000'"
+      },
+      "emphasis": {
+        "$value": "{color.grey.600}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.600'"
+      },
+      "success": {
+        "$value": "{color.green.1000}",
+        "$type": "color",
+        "$description": "Garden source: 'successHue.1000'"
+      },
+      "warning": {
+        "$value": "{color.yellow.1000}",
+        "$type": "color",
+        "$description": "Garden source: 'warningHue.1000'"
+      },
+      "danger": {
+        "$value": "{color.red.1000}",
+        "$type": "color",
+        "$description": "Garden source: 'dangerHue.1000'"
+      },
+      "primaryEmphasis": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$description": "Garden source: 'primaryHue.600'"
+      },
+      "successEmphasis": {
+        "$value": "{color.green.600}",
+        "$type": "color",
+        "$description": "Garden source: 'successHue.600'"
+      },
+      "warningEmphasis": {
+        "$value": "{color.yellow.600}",
+        "$type": "color",
+        "$description": "Garden source: 'warningHue.600'"
+      },
+      "dangerEmphasis": {
+        "$value": "{color.red.600}",
+        "$type": "color",
+        "$description": "Garden source: 'dangerHue.600'"
+      },
+      "disabled": {
+        "$value": "rgba(255, 255, 255, 0.08)",
+        "$type": "color",
+        "$description": "{color.white} at {opacity.100} (0.08). Garden source: 'rgba(white, 100)'"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.grey.800}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.800'"
+      },
+      "emphasis": {
+        "$value": "{color.grey.600}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.600'"
+      },
+      "subtle": {
+        "$value": "{color.grey.900}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.900'"
+      },
+      "success": {
+        "$value": "{color.green.900}",
+        "$type": "color",
+        "$description": "Garden source: 'successHue.900'"
+      },
+      "warning": {
+        "$value": "{color.yellow.900}",
+        "$type": "color",
+        "$description": "Garden source: 'warningHue.900'"
+      },
+      "danger": {
+        "$value": "{color.red.900}",
+        "$type": "color",
+        "$description": "Garden source: 'dangerHue.900'"
+      },
+      "primaryEmphasis": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$description": "Garden source: 'primaryHue.600'"
+      },
+      "successEmphasis": {
+        "$value": "{color.green.600}",
+        "$type": "color",
+        "$description": "Garden source: 'successHue.600'"
+      },
+      "warningEmphasis": {
+        "$value": "{color.yellow.600}",
+        "$type": "color",
+        "$description": "Garden source: 'warningHue.600'"
+      },
+      "dangerEmphasis": {
+        "$value": "{color.red.600}",
+        "$type": "color",
+        "$description": "Garden source: 'dangerHue.600'"
+      },
+      "disabled": {
+        "$value": "{color.grey.800}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.800'"
+      }
+    },
+    "foreground": {
+      "default": {
+        "$value": "{color.grey.300}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.300'"
+      },
+      "subtle": {
+        "$value": "{color.grey.500}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.500'"
+      },
+      "onEmphasis": {
+        "$value": "{color.grey.1100}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.1100'"
+      },
+      "primary": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$description": "Garden source: 'primaryHue.600'"
+      },
+      "success": {
+        "$value": "{color.green.400}",
+        "$type": "color",
+        "$description": "Garden source: 'successHue.400'"
+      },
+      "warning": {
+        "$value": "{color.yellow.400}",
+        "$type": "color",
+        "$description": "Garden source: 'warningHue.400'"
+      },
+      "danger": {
+        "$value": "{color.red.400}",
+        "$type": "color",
+        "$description": "Garden source: 'dangerHue.400'"
+      },
+      "successEmphasis": {
+        "$value": "{color.green.300}",
+        "$type": "color",
+        "$description": "Garden source: 'successHue.300'"
+      },
+      "warningEmphasis": {
+        "$value": "{color.yellow.300}",
+        "$type": "color",
+        "$description": "Garden source: 'warningHue.300'"
+      },
+      "dangerEmphasis": {
+        "$value": "{color.red.300}",
+        "$type": "color",
+        "$description": "Garden source: 'dangerHue.300'"
+      },
+      "disabled": {
+        "$value": "{color.grey.700}",
+        "$type": "color",
+        "$description": "Garden source: 'neutralHue.700'"
+      }
+    },
+    "shadow": {
+      "small": {
+        "$value": "rgba(10, 13, 14, 0.88)",
+        "$type": "color",
+        "$description": "{color.grey.1200} at {opacity.1100} (0.88). Garden source: 'rgba(neutralHue.1200, 1100)'"
+      },
+      "medium": {
+        "$value": "rgba(10, 13, 14, 0.64)",
+        "$type": "color",
+        "$description": "{color.grey.1200} at {opacity.800} (0.64). Garden source: 'rgba(neutralHue.1200, 800)'"
+      },
+      "large": {
+        "$value": "rgba(10, 13, 14, 0.8)",
+        "$type": "color",
+        "$description": "{color.grey.1200} at {opacity.1000} (0.8). Garden source: 'rgba(neutralHue.1200, 1000)'"
+      }
+    }
+  },
+  "shadow": {
+    "elevation": {
+      "menu": {
+        "$value": {
+          "color": "{color.shadow.medium}",
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "20px",
+          "spread": "0px"
+        },
+        "$type": "shadow",
+        "$description": "Floating menu/popover shadow. Source: @zendeskgarden/react-theming@9.16.1 \u00b7 dist/esm/utils/menuStyles.js (offsetY = base*4, blur = base*5)."
+      }
+    }
+  },
+  "$extensions": {
+    "source": "@zendeskgarden/react-theming@9.16.1 \u00b7 dist/esm/elements/theme/index.js (repo: zendeskgarden/react-components \u203a packages/theming \u203a src/elements/theme) \u203a colors.variables.dark",
+    "roles": {
+      "primaryHue": "blue",
+      "dangerHue": "red",
+      "warningHue": "yellow",
+      "successHue": "green",
+      "neutralHue": "grey",
+      "chromeHue": "kale"
+    }
+  }
+}

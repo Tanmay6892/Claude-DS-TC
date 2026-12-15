@@ -1,0 +1,388 @@
+{
+  "name": "Toast",
+  "slug": "toast",
+  "category": "Feedback",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A short, temporary confirmation of something the user just did, shown in a stack at the edge of the screen. Service-based like Spartan's sonner: call it from anywhere, render one toaster. Timers pause on hover, focus and hidden tabs; text is announced through live regions.",
+  "import": "import { HlmToastImports, HlmToastService } from '@ds/helm/toast';   // <hlm-toaster /> once, inject(HlmToastService) anywhere",
+  "layers": {
+    "brain": "src/brain/toast/brn-toast.ts",
+    "helm": "src/helm/toast/",
+    "styles": "src/helm/toast/toast.css"
+  },
+  "anatomy": [
+    {
+      "part": "Toaster",
+      "description": "Fixed region (a named landmark) on the toast layer, in one of six positions, size.toast.offset from the edges.",
+      "tokens": [
+        "z-index.toast",
+        "size.toast.offset",
+        "size.toast.width"
+      ]
+    },
+    {
+      "part": "Toast",
+      "description": "Raised surface with an intent accent on the leading edge.",
+      "tokens": [
+        "color.background.surface.raised",
+        "shadow.elevation.md",
+        "color.border.*.emphasis",
+        "radius.md"
+      ]
+    },
+    {
+      "part": "Icon",
+      "description": "Intent icon (none for neutral).",
+      "tokens": [
+        "color.foreground.*.default",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Title and description",
+      "description": "Title is the message; the description is optional.",
+      "tokens": [
+        "text.label.md",
+        "text.body.sm",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Action",
+      "description": "Optional single action such as Undo.",
+      "tokens": [
+        "size.control.sm"
+      ]
+    },
+    {
+      "part": "Close",
+      "description": "Ghost icon button, on by default.",
+      "tokens": [
+        "size.control.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "HlmToastService",
+      "element": "injectable (root)",
+      "description": "Shows and dismisses toasts. Same class as BrnToastService.",
+      "props": [
+        {
+          "name": "show(options)",
+          "type": "(ToastOptions) => id",
+          "default": "—",
+          "description": "Shows a toast. Returns its id."
+        },
+        {
+          "name": "neutral | info | success | warning | danger(title, options?)",
+          "type": "(string, options) => id",
+          "default": "—",
+          "description": "Shortcuts that set the variant."
+        },
+        {
+          "name": "dismiss(id?)",
+          "type": "(string?) => void",
+          "default": "—",
+          "description": "Closes one toast, or all of them."
+        },
+        {
+          "name": "toasts",
+          "type": "Signal<ToastItem[]>",
+          "default": "—",
+          "description": "Current toasts, newest first."
+        }
+      ]
+    },
+    {
+      "name": "ToastOptions",
+      "element": "object",
+      "description": "What a toast says and does.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "required",
+          "description": "The message."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "—",
+          "description": "One more sentence when needed."
+        },
+        {
+          "name": "variant",
+          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+          "default": "'neutral'",
+          "description": "Intent. danger is announced assertively."
+        },
+        {
+          "name": "duration",
+          "type": "number (ms)",
+          "default": "5000, 10000 with action",
+          "description": "Time open while not paused. Infinity keeps it until dismissed."
+        },
+        {
+          "name": "action",
+          "type": "{ label, onClick }",
+          "default": "—",
+          "description": "One action. Closes the toast after onClick unless it returns false."
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the close button."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "generated",
+          "description": "Reuse to update a toast in place (progress → done)."
+        }
+      ]
+    },
+    {
+      "name": "hlm-toaster",
+      "element": "section[aria-label] > ol > li, plus two live regions",
+      "description": "Renders the stack and the live regions. Put exactly one near the app root.",
+      "props": [
+        {
+          "name": "position",
+          "type": "'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'",
+          "default": "'bottom-end'",
+          "description": "Where the stack sits. Newest is nearest the edge."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "3",
+          "description": "Toasts shown at once. Extra ones queue with timers stopped."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "'Notifications (F8)'",
+          "description": "Name of the region landmark. Mention the hotkey."
+        },
+        {
+          "name": "hotkey",
+          "type": "string",
+          "default": "'F8'",
+          "description": "Moves focus to the newest toast. '' turns it off."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "'Dismiss notification'",
+          "description": "Accessible name of each close button."
+        },
+        {
+          "name": "pauseAll",
+          "type": "boolean",
+          "default": "false",
+          "description": "Keeps every toast open. For docs and visual tests only."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "neutral",
+      "use": "Plain confirmations: Copied, Moved to Billing.",
+      "tokens": {
+        "accent": "color.border.neutral.subtle",
+        "icon": "none"
+      }
+    },
+    {
+      "name": "info",
+      "use": "Something started or will happen: Export started.",
+      "tokens": {
+        "accent": "color.border.info.emphasis",
+        "icon": "color.foreground.info.default"
+      }
+    },
+    {
+      "name": "success",
+      "use": "A task finished: Ticket solved, Profile updated.",
+      "tokens": {
+        "accent": "color.border.success.emphasis",
+        "icon": "color.foreground.success.default"
+      }
+    },
+    {
+      "name": "warning",
+      "use": "It worked, with a caveat: Saved offline.",
+      "tokens": {
+        "accent": "color.border.warning.emphasis",
+        "icon": "color.foreground.warning.default"
+      }
+    },
+    {
+      "name": "danger",
+      "use": "A background action failed and can be retried. Assertive.",
+      "tokens": {
+        "accent": "color.border.danger.emphasis",
+        "icon": "color.foreground.danger.default"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "entering",
+      "description": "Slides in from its edge over motion.duration.250 (0 with reduced motion)."
+    },
+    {
+      "name": "open",
+      "description": "Timer running."
+    },
+    {
+      "name": "paused",
+      "description": "Pointer over the stack, focus inside it, or the tab hidden: every timer stops and resumes where it left off."
+    },
+    {
+      "name": "queued",
+      "description": "Beyond max: not shown, timer stopped."
+    },
+    {
+      "name": "closing",
+      "description": "Fades and shrinks over motion.duration.150, then is removed. Focus moves to the next toast or back to where it was."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Confirming an action the user just took when the result isn't otherwise visible: Saved, Sent, Archived.",
+      "Offering a short-lived Undo instead of a confirmation dialog.",
+      "Background work that finished or failed: export ready, sync failed.",
+      "Alert: persistent, inline, about this page or section, stays until the situation changes. Toast: brief, global confirmation of something the user just did, goes away by itself, never the only place important information lives. Dialog: interrupts; use when the user must decide or enter something before continuing."
+    ],
+    "whenNot": [
+      "Errors the user must fix before going on: use the Field error, an Alert or a Dialog.",
+      "Information that must not be missed; toasts can be missed by design.",
+      "Anything with more than one action or a form.",
+      "Status that lasts (offline mode, trial ending): use an Alert."
+    ],
+    "do": [
+      "Keep it to one short line; add a description only if it adds something.",
+      "Make the action an Undo or a shortcut to the result (View ticket), and make sure the same thing can be done elsewhere.",
+      "Use one toaster per app and a consistent position.",
+      "Update a toast in place for progress instead of stacking more."
+    ],
+    "dont": [
+      "Toast on every save in an autosave UI.",
+      "Use danger toasts for validation errors.",
+      "Put links or actions that only exist in the toast.",
+      "Set short durations for toasts with actions."
+    ]
+  },
+  "content": [
+    "Past tense, subject first: Ticket #4521 solved. Profile updated.",
+    "Name the thing: 3 tickets archived, not Done.",
+    "Undo, not Revert or Cancel.",
+    "Failures say what failed and what to try: Couldn't send reply. Check your connection and try again.",
+    "No \"Success!\" or exclamation marks."
+  ],
+  "accessibility": {
+    "role": "region landmark named by label, with a list of toasts. Announcements go through a role=status (polite) and a role=alert (assertive, danger only) region that exist before any toast.",
+    "keyboard": [
+      {
+        "keys": "F8",
+        "action": "Moves focus to the newest toast's first button (hotkey input). Focus returns where it was when the stack empties."
+      },
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Moves through actions and close buttons in the stack."
+      },
+      {
+        "keys": "Escape",
+        "action": "Dismisses the toast that has focus."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Runs the focused action or closes."
+      }
+    ],
+    "notes": [
+      "Each toast is announced once with its title and description, politely, except danger which is assertive.",
+      "Timers pause on hover, focus and hidden tabs, and actions get 10 seconds by default (WCAG 2.2.1 Timing adjustable). Use duration: Infinity for anything the user must not miss.",
+      "Toasts never take focus on their own.",
+      "Reduced motion: durations come from motion tokens, which drop to 0.",
+      "Text passes AA on the raised surface; icons and accents pass 3:1."
+    ]
+  },
+  "examples": [
+    {
+      "id": "toast-setup",
+      "title": "Setup and position",
+      "description": "The one toaster on this page. Change its position and show a toast.",
+      "file": "preview/examples/toast/setup.ts"
+    },
+    {
+      "id": "toast-variants",
+      "title": "Variants",
+      "description": "One helper per intent.",
+      "file": "preview/examples/toast/variants.ts"
+    },
+    {
+      "id": "toast-action",
+      "title": "Undo action",
+      "description": "Archive, then undo from the toast.",
+      "file": "preview/examples/toast/action.ts"
+    },
+    {
+      "id": "toast-stacking",
+      "title": "Stacking and updates",
+      "description": "Five at once queue behind three; an import updates one toast in place.",
+      "file": "preview/examples/toast/stacking.ts"
+    }
+  ],
+  "aiHints": [
+    "Render <hlm-toaster /> once in the root component. Never inside a feature component.",
+    "inject(HlmToastService).success('Ticket solved'); use the variant helpers.",
+    "For Undo: show({ title, action: { label: 'Undo', onClick } }).",
+    "Never use a toast for form validation or as the only place for important information.",
+    "Use id to update a progress toast in place; duration: Infinity while it is running.",
+    "Keep titles past tense and specific."
+  ],
+  "tokens": [
+    "border-width.md",
+    "border-width.sm",
+    "color.background.surface.raised",
+    "color.border.danger.emphasis",
+    "color.border.info.emphasis",
+    "color.border.neutral.subtle",
+    "color.border.success.emphasis",
+    "color.border.warning.emphasis",
+    "color.foreground.danger.default",
+    "color.foreground.info.default",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "color.foreground.success.default",
+    "color.foreground.warning.default",
+    "icon-size.md",
+    "motion.duration.150",
+    "motion.duration.250",
+    "motion.easing.enter",
+    "motion.easing.standard",
+    "opacity.100",
+    "radius.md",
+    "shadow.elevation.md",
+    "size.toast.offset",
+    "size.toast.width",
+    "space.inline.sm",
+    "space.inset.md",
+    "space.inset.xs",
+    "space.stack.sm",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm",
+    "text.label.md",
+    "z-index.toast"
+  ],
+  "framework": "Angular 22 (standalone, signals)",
+  "selector": "hlm-toaster + HlmToastService"
+}

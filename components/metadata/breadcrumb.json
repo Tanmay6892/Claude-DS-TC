@@ -1,0 +1,242 @@
+{
+  "name": "Breadcrumb",
+  "slug": "breadcrumb",
+  "category": "Navigation",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Shows where the current page sits in the hierarchy and links to its ancestors. A nav landmark with an ordered list and aria-current on the last item; deep trails collapse their middle into a menu.",
+  "import": "import { HlmBreadcrumbImports } from '@ds/helm/breadcrumb';   // imports: [HlmBreadcrumbImports]",
+  "layers": {
+    "brain": "none (helm only, like Spartan); the collapse menu reuses the Dropdown Menu brain",
+    "helm": "src/helm/breadcrumb/",
+    "styles": "src/helm/breadcrumb/breadcrumb.css"
+  },
+  "anatomy": [
+    {
+      "part": "Nav",
+      "description": "nav landmark named \"Breadcrumb\".",
+      "tokens": []
+    },
+    {
+      "part": "Link",
+      "description": "Ancestor page. Truncates past 24 characters with an ellipsis (full text stays in the link).",
+      "tokens": [
+        "color.foreground.primary.default",
+        "color.foreground.primary.default-hover",
+        "text.body.md"
+      ]
+    },
+    {
+      "part": "Separator",
+      "description": "Chevron, aria-hidden.",
+      "tokens": [
+        "color.foreground.neutral.subtle",
+        "icon-size.sm"
+      ]
+    },
+    {
+      "part": "Current page",
+      "description": "Plain text with aria-current=\"page\".",
+      "tokens": [
+        "color.foreground.neutral.default"
+      ]
+    },
+    {
+      "part": "Overflow menu",
+      "description": "Ghost icon button with a dropdown of the hidden ancestors.",
+      "tokens": [
+        "size.control.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "nav[hlmBreadcrumb]",
+      "element": "nav",
+      "description": "Landmark.",
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "'Breadcrumb'",
+          "description": "Change only if a page has two trails."
+        }
+      ]
+    },
+    {
+      "name": "ol[hlmBreadcrumbList], li[hlmBreadcrumbItem]",
+      "element": "ol, li",
+      "description": "The ordered list and its items.",
+      "props": []
+    },
+    {
+      "name": "a[hlmBreadcrumbLink]",
+      "element": "a",
+      "description": "Link to an ancestor. Works with href or routerLink.",
+      "props": []
+    },
+    {
+      "name": "[hlmBreadcrumbPage]",
+      "element": "span",
+      "description": "Current page, aria-current=\"page\".",
+      "props": []
+    },
+    {
+      "name": "li[hlmBreadcrumbSeparator]",
+      "element": "li (aria-hidden)",
+      "description": "Chevron; project your own icon to change it.",
+      "props": []
+    },
+    {
+      "name": "hlm-breadcrumb-trail",
+      "element": "nav > ol",
+      "description": "Renders a list of items and collapses the middle past maxVisible.",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ label: string; href?: string }[]",
+          "default": "required",
+          "description": "Ancestors first, current page last."
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "default": "4",
+          "description": "Items before collapsing: first, a menu, then the last ones. Minimum 3."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "default": "'Show more pages'",
+          "description": "Name of the menu button; the hidden count is added."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "default": "'Breadcrumb'",
+          "description": "Landmark name."
+        },
+        {
+          "name": "(navigate)",
+          "type": "output: { item, event }",
+          "default": "—",
+          "description": "Fires when a link or menu item is chosen. In an SPA call event.preventDefault() and route."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "use": "One look.",
+      "tokens": {
+        "link": "color.foreground.primary.default",
+        "current": "color.foreground.neutral.default",
+        "separator": "color.foreground.neutral.subtle"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "link",
+      "description": "Primary text, no underline."
+    },
+    {
+      "name": "hover",
+      "description": "primary.default-hover and underline."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Underline plus the focus ring."
+    },
+    {
+      "name": "current",
+      "description": "Neutral text, not a link, aria-current=\"page\"."
+    },
+    {
+      "name": "collapsed",
+      "description": "The middle items move into a menu; its button announces how many are hidden."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Hierarchies three or more levels deep, where people arrive from search or links and need to go up.",
+      "Admin and settings areas, knowledge bases, nested records."
+    ],
+    "whenNot": [
+      "Flat sites or one-level apps.",
+      "Showing history: breadcrumbs show hierarchy, not the path the user took.",
+      "Steps of a process: use a stepper."
+    ],
+    "do": [
+      "Start at a meaningful root, end with the current page.",
+      "Use the same names as the page titles they lead to.",
+      "Collapse the middle, not the start or the end, when space is tight."
+    ],
+    "dont": [
+      "Link the current page.",
+      "Use breadcrumbs as the only navigation.",
+      "Put more than one trail on a page."
+    ]
+  },
+  "content": [
+    "Page names exactly as their titles, sentence case.",
+    "Shorten very long titles to their first words; the full title is on the page."
+  ],
+  "accessibility": {
+    "role": "navigation landmark named Breadcrumb, an ordered list, aria-current=\"page\" on the last item.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the links and the overflow button. The current page is not focusable."
+      },
+      {
+        "keys": "Enter",
+        "action": "Follows a link or opens the overflow menu (then Dropdown Menu keys)."
+      }
+    ],
+    "notes": [
+      "Separators are aria-hidden; the list conveys order and count.",
+      "Truncated labels keep their full text in the accessibility tree.",
+      "The overflow button is named with the number of hidden pages."
+    ]
+  },
+  "examples": [
+    {
+      "id": "breadcrumb-basic",
+      "title": "Parts",
+      "description": "nav, list, links and the current page.",
+      "file": "preview/examples/breadcrumb/basic.ts"
+    },
+    {
+      "id": "breadcrumb-collapsed",
+      "title": "Collapsed trail",
+      "description": "Six levels shown as four; the middle opens from a menu.",
+      "file": "preview/examples/breadcrumb/collapsed.ts"
+    }
+  ],
+  "aiHints": [
+    "Use <hlm-breadcrumb-trail [items]=\"…\" /> for data-driven trails; the parts for hand-written ones.",
+    "Last item is the current page: no href, rendered with aria-current.",
+    "One trail per page, at the top of the content, above the page title.",
+    "In an SPA, handle (navigate) and call event.preventDefault()."
+  ],
+  "tokens": [
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.default",
+    "color.foreground.primary.default-hover",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.sm",
+    "radius.sm",
+    "space.inline.xs",
+    "space.inset.xs",
+    "text.body.md"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "nav[hlmBreadcrumb] and parts, hlm-breadcrumb-trail"
+}

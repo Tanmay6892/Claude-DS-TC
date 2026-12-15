@@ -1,0 +1,302 @@
+{
+  "name": "Select",
+  "slug": "select",
+  "category": "Forms",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Pick one value from a list in a popup. A select-only combobox (WAI-ARIA APG): the trigger keeps focus and points at the active option with aria-activedescendant. Keyboard, typeahead and forms support built in.",
+  "import": "import { HlmSelectImports } from '@ds/helm/select';   // imports: [HlmSelectImports]",
+  "layers": {
+    "brain": "src/brain/select/brn-select.ts",
+    "helm": "src/helm/select/",
+    "styles": "src/helm/select/select.css"
+  },
+  "anatomy": [
+    {
+      "part": "Trigger",
+      "description": "A <button role=\"combobox\"> with the selected label (or placeholder) and a chevron. Same look and sizes as Input.",
+      "tokens": [
+        "color.background.surface.default",
+        "color.border.neutral.*",
+        "size.control.*",
+        "focus.ring.*"
+      ]
+    },
+    {
+      "part": "Listbox",
+      "description": "Overlay panel (CDK connected overlay) at least as wide as the trigger, scrolls past size.listbox.max-height. Flips above when there is no room.",
+      "tokens": [
+        "color.background.surface.raised",
+        "shadow.elevation.md",
+        "radius.md",
+        "size.listbox.max-height",
+        "z-index.dropdown"
+      ]
+    },
+    {
+      "part": "Option",
+      "description": "role=\"option\". Active option (keyboard or pointer) gets the hover fill; the selected one shows a check.",
+      "tokens": [
+        "color.background.primary.ghost-hover",
+        "text.body.md",
+        "icon-size.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-select",
+      "element": "hlm-select > button[role=combobox] + overlay div[role=listbox]",
+      "description": "Styled select. Value comes from ngModel, formControl or formControlName.",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Select an option'",
+          "description": "Shown when nothing is selected. Write it as an instruction: Choose a country."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "Trigger height from size.control.*."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables the trigger. Also set by FormControl.disable()."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "null",
+          "description": "Accessible name when there is no hlm-field label."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "generated",
+          "description": "Trigger id."
+        },
+        {
+          "name": "[formControl] / formControlName / [(ngModel)]",
+          "type": "Angular forms",
+          "default": "—",
+          "description": "Value of the selected option. Touched on blur when the list is closed."
+        }
+      ]
+    },
+    {
+      "name": "hlm-option",
+      "element": "div[role=option]",
+      "description": "One choice. Content is the label (used for typeahead and the trigger text).",
+      "props": [
+        {
+          "name": "value",
+          "type": "T (required)",
+          "default": "—",
+          "description": "The value written to the form control. Compared with Object.is."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "aria-disabled; skipped by arrows and typeahead, can't be picked."
+        }
+      ]
+    },
+    {
+      "name": "brnSelect / brnSelectOption",
+      "element": "brain directives",
+      "description": "Headless state, keyboard model, typeahead and ControlValueAccessor. Build another look on the same behaviour.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "use": "One look, matching Input.",
+      "tokens": {
+        "trigger": "Input tokens",
+        "panel": "color.background.surface.raised + shadow.elevation.md",
+        "active option": "color.background.primary.ghost-hover",
+        "check": "color.foreground.primary.default"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "size.control.sm (32px)",
+      "text": "text.body.sm",
+      "icon": "icon-size.sm",
+      "use": "Dense forms: filters, table toolbars."
+    },
+    {
+      "name": "md",
+      "height": "size.control.md (40px)",
+      "text": "text.body.md",
+      "icon": "icon-size.md",
+      "use": "Default. Same height as a md button so they line up in a row."
+    },
+    {
+      "name": "lg",
+      "height": "size.control.lg (48px)",
+      "text": "text.body.lg",
+      "icon": "icon-size.md",
+      "use": "Touch-first or single-field forms such as sign-in."
+    }
+  ],
+  "states": [
+    {
+      "name": "default",
+      "description": "Trigger like Input, placeholder in the subtle color."
+    },
+    {
+      "name": "hover",
+      "description": "Border to color.border.neutral.default-hover."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Primary border and focus ring on the trigger. Stays on the trigger while the list is open."
+    },
+    {
+      "name": "open",
+      "description": "aria-expanded=\"true\", chevron rotates, listbox visible."
+    },
+    {
+      "name": "disabled",
+      "description": "Disabled fill and text, not focusable. Disabled options are dimmed and skipped."
+    },
+    {
+      "name": "invalid",
+      "description": "After touch or submit: danger border and ring, aria-invalid, field error shown."
+    },
+    {
+      "name": "required",
+      "description": "aria-required on the trigger, asterisk on the field label."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "One choice from about 5 to 15 known options, where space is tight.",
+      "The options are less important than the rest of the form, so hiding them is fine."
+    ],
+    "whenNot": [
+      "2 to 5 options that people should compare: use Radio group.",
+      "Many options or free text: use a combobox with search (planned).",
+      "Several values: use checkboxes or a multi-select.",
+      "Actions, not values: use Dropdown Menu."
+    ],
+    "do": [
+      "Order options in a way people expect: alphabetical, by frequency, or natural order (sizes, dates).",
+      "Pre-select a sensible default when one exists, so the field isn't empty by accident.",
+      "Write option labels that start differently, so typeahead works."
+    ],
+    "dont": [
+      "Use a select to trigger navigation or actions.",
+      "Put a \"Select…\" option inside the list; use placeholder.",
+      "Make options long; the trigger truncates them."
+    ]
+  },
+  "content": [
+    "Placeholder: Choose a country, not Select…",
+    "Options: sentence case, no ending punctuation, distinct first words.",
+    "Error: Choose a plan."
+  ],
+  "accessibility": {
+    "role": "combobox (select-only) controlling a listbox, per WAI-ARIA APG. Focus stays on the trigger; aria-activedescendant points at the active option.",
+    "keyboard": [
+      {
+        "keys": "Enter / Space / Arrow Down / Arrow Up",
+        "action": "Opens the list on the selected option (Arrow Up: first, Arrow Down: selected or first)."
+      },
+      {
+        "keys": "Arrow Down / Arrow Up",
+        "action": "Moves the active option, skipping disabled ones."
+      },
+      {
+        "keys": "Home / End",
+        "action": "First or last option. Also opens the list when closed."
+      },
+      {
+        "keys": "Page Up / Page Down",
+        "action": "Moves 10 options."
+      },
+      {
+        "keys": "Type characters",
+        "action": "Typeahead: jumps to the next option starting with the typed text, open or closed."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Selects the active option and closes."
+      },
+      {
+        "keys": "Alt+Arrow Up",
+        "action": "Selects the active option and closes."
+      },
+      {
+        "keys": "Tab",
+        "action": "Selects the active option, closes, and moves focus on."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes without changing the value."
+      }
+    ],
+    "notes": [
+      "Labelled by the field label with aria-labelledby, so the name is the label and the value is read with it.",
+      "Selected option has aria-selected=\"true\"; disabled options aria-disabled=\"true\".",
+      "Clicking outside closes; mousedown on options doesn't steal focus from the trigger.",
+      "Works with ngModel, formControl and formControlName through a ControlValueAccessor; error state is invalid && (touched || form submitted), so nothing turns red while someone types for the first time."
+    ]
+  },
+  "examples": [
+    {
+      "id": "select-basic",
+      "title": "Basic with ngModel",
+      "description": "Template-driven select in a field. The chosen value prints below.",
+      "file": "preview/examples/select/basic.ts"
+    },
+    {
+      "id": "select-states",
+      "title": "Sizes and states",
+      "description": "Three sizes, disabled, a disabled option, and an invalid required select.",
+      "file": "preview/examples/select/states.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-select formControlName=\"plan\" placeholder=\"Choose a plan\"><hlm-option value=\"team\">Team</hlm-option>…</hlm-select> inside hlm-field.",
+    "Use Radio group instead for 2–5 options.",
+    "Never put a placeholder option in the list.",
+    "Values can be any type; use [value]=\"obj\" for objects.",
+    "Outside a field, pass aria-label."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.primary.ghost-active",
+    "color.background.primary.ghost-hover",
+    "color.background.surface.raised",
+    "color.border.neutral.subtle",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.default",
+    "icon-size.md",
+    "motion.duration.150",
+    "motion.easing.enter",
+    "motion.easing.standard",
+    "radius.md",
+    "radius.sm",
+    "shadow.elevation.md",
+    "size.listbox.max-height",
+    "space.inline.sm",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.inset.xs",
+    "text.body.md"
+  ],
+  "framework": "Angular 22 + @angular/cdk/overlay",
+  "selector": "hlm-select, hlm-option"
+}
