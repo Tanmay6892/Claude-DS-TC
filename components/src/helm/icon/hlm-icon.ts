@@ -9,6 +9,7 @@ export const ICONS = {
   dot: '<circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/>',
   minus: '<path d="M4 8h8"/>',
   'chevron-right': '<path d="M6 3.5L10.5 8 6 12.5"/>',
+  'chevron-left': '<path d="M10 3.5L5.5 8 10 12.5"/>',
   'chevron-down': '<path d="M3.5 6L8 10.5 12.5 6"/>',
   plus: '<path d="M8 3v10M3 8h10"/>',
   trash: '<path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4"/>',

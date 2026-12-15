@@ -1,12 +1,12 @@
 # Components (Angular, Spartan-style)
 
-Actions (Button, Dropdown Menu) and Forms (Field, Input, Textarea, Select, Checkbox, Radio group, Switch) , Feedback (Alert, Toast, Dialog), Navigation (Tabs, Breadcrumb) and Data display (Card, Badge, Table) for Claude Design System TC, built in Angular 22 with the same architecture as [Spartan UI](https://spartan.ng/components): a headless **brain** layer and a styled **helm** layer. Styles bind only to the semantic tokens in `../tokens.json`.
+Actions (Button, Dropdown Menu, Popover), Forms (Field, Input, Textarea, Select, Checkbox, Radio group, Switch), Feedback (Alert, Toast, Dialog, Progress, Skeleton), Navigation (Tabs, Breadcrumb, Pagination, Accordion) and Data display (Card, Badge, Avatar, Tooltip, Table) for Claude Design System TC, built in Angular 22 with the same architecture as [Spartan UI](https://spartan.ng/components): a headless **brain** layer and a styled **helm** layer. Styles bind only to the semantic tokens in `../tokens.json`.
 
 ## Layers
 
 | Layer | Folder | What it does | Spartan equivalent |
 |---|---|---|---|
-| Brain (headless) | `src/brain/` | Behaviour, keyboard, focus, ARIA. No styles. The menu is built on `@angular/cdk/menu`, as Spartan's is. | `@spartan-ng/brain` |
+| Brain (headless) | `src/brain/` | Behaviour, keyboard, focus, ARIA. No styles. The menu is built on `@angular/cdk/menu`, as Spartan's is; Tooltip and Popover on the CDK overlay. | `@spartan-ng/brain` |
 | Helm (styled) | `src/helm/` | Directives and small components (`hlmBtn`, `hlm-dropdown-menu`, `hlm-field`, `hlmInput`, `hlm-select`…) that add class names. Visuals live in one CSS file per component. | `@spartan-ng/helm` (copied into your app) |
 | Styles | `src/helm/*/*.css` → `dist/components.css` | Semantic tokens only. Checked by `scripts/lint-tokens.mjs`. | Tailwind classes |
 

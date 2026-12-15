@@ -1,0 +1,68 @@
+/* Accordion. Semantic tokens only. State hooks: aria-expanded, aria-disabled, data-state on the content.
+ * Height animates with the grid 0fr → 1fr technique; under reduced motion the durations are 0ms. */
+.ds-accordion { display: block; color: var(--color-foreground-neutral-default); }
+.ds-accordion__item { display: block; }
+.ds-accordion--divided .ds-accordion__item { border-bottom: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+.ds-accordion--contained { border: var(--border-width-sm) solid var(--color-border-neutral-default); border-radius: var(--radius-md); overflow: hidden; }
+.ds-accordion--contained .ds-accordion__item + .ds-accordion__item { border-top: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+
+.ds-accordion__heading { margin: 0; font: inherit; }
+.ds-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline-md);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-control-lg);
+  margin: 0;
+  padding: var(--space-inset-sm) var(--space-inset-xs);
+  border: 0;
+  background: transparent;
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-label-md);
+  letter-spacing: var(--text-label-md-letter-spacing);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--motion-duration-100) var(--motion-easing-standard);
+}
+.ds-accordion--contained .ds-accordion__trigger { padding-inline: var(--space-inset-md); }
+.ds-accordion__trigger:hover { background-color: var(--color-background-neutral-ghost-hover); }
+.ds-accordion__trigger:active { background-color: var(--color-background-neutral-ghost-active); }
+.ds-accordion__trigger:focus-visible { box-shadow: inset 0 0 0 var(--focus-ring-width) var(--color-border-primary-emphasis); border-radius: var(--radius-sm); }
+.ds-accordion__trigger[aria-disabled="true"] { background: transparent; color: var(--color-foreground-neutral-disabled); cursor: not-allowed; }
+.ds-accordion__label { flex: 1; min-width: 0; }
+.ds-accordion__chevron {
+  flex: none;
+  font-size: var(--icon-size-md);
+  color: var(--color-foreground-neutral-subtle);
+  transition: transform var(--motion-duration-200) var(--motion-easing-standard);
+}
+.ds-accordion__trigger[aria-expanded="true"] .ds-accordion__chevron { transform: rotate(180deg); }
+.ds-accordion__trigger[aria-disabled="true"] .ds-accordion__chevron { color: var(--color-foreground-neutral-disabled); }
+
+.ds-accordion__content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-duration-200) var(--motion-easing-standard), visibility 0s;
+}
+.ds-accordion__content[data-state="closed"] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-duration-200) var(--motion-easing-standard), visibility 0s linear var(--motion-duration-200);
+}
+.ds-accordion__clip { min-height: 0; overflow: hidden; }
+.ds-accordion__body {
+  padding: 0 var(--space-inset-xs) var(--space-inset-md);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+}
+.ds-accordion--contained .ds-accordion__body { padding-inline: var(--space-inset-md); }
+.ds-accordion__body > :first-child { margin-top: 0; }
+.ds-accordion__body > :last-child { margin-bottom: 0; }
+
+@media (forced-colors: active) {
+  .ds-accordion__trigger[aria-disabled="true"] { color: GrayText; }
+}

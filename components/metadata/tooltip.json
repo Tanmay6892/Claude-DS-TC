@@ -1,0 +1,205 @@
+{
+  "name": "Tooltip",
+  "slug": "tooltip",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A short text label that appears on hover or keyboard focus to name or briefly describe an element. Follows the WAI-ARIA tooltip pattern and WCAG 1.4.13: hoverable, dismissable with Escape, and persistent until hover or focus leaves.",
+  "import": "import { HlmTooltipImports } from '@ds/helm/tooltip';   // imports: [HlmTooltipImports]",
+  "layers": {
+    "brain": "src/brain/tooltip/brn-tooltip.ts",
+    "helm": "src/helm/tooltip/",
+    "styles": "src/helm/tooltip/tooltip.css"
+  },
+  "anatomy": [
+    {
+      "part": "Trigger",
+      "description": "Any focusable element: usually an icon-only button. Gets aria-describedby.",
+      "tokens": []
+    },
+    {
+      "part": "Tooltip",
+      "description": "Inverted chip in a CDK overlay, up to 240px wide, 8px from the trigger.",
+      "tokens": [
+        "color.background.neutral.inverse",
+        "color.foreground.neutral.on-emphasis",
+        "text.body.sm",
+        "size.tooltip.max-width",
+        "radius.md",
+        "shadow.elevation.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "[hlmTooltipTrigger]",
+      "element": "any focusable element (button, link, or an element with tabindex=\"0\")",
+      "description": "Directive on the trigger. Renders the tooltip in a CDK overlay with collision handling.",
+      "props": [
+        {
+          "name": "hlmTooltipTrigger",
+          "type": "string | TemplateRef",
+          "default": "—",
+          "description": "The tooltip. Prefer a short string; a template allows light formatting but must not contain links or buttons."
+        },
+        {
+          "name": "tooltipSide",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "default": "'top'",
+          "description": "Preferred side. Flips to the opposite side when there isn't room."
+        },
+        {
+          "name": "tooltipAlign",
+          "type": "'start' | 'center' | 'end'",
+          "default": "'center'",
+          "description": "Alignment against the trigger."
+        },
+        {
+          "name": "showDelay",
+          "type": "number",
+          "default": "500",
+          "description": "Hover delay in ms. Keyboard focus shows at once, and so does moving from one trigger to the next within 300ms."
+        },
+        {
+          "name": "hideDelay",
+          "type": "number",
+          "default": "100",
+          "description": "Delay before hiding once hover or focus leaves, so the pointer can reach the tooltip."
+        },
+        {
+          "name": "tooltipDisabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Turns the tooltip and its description off."
+        },
+        {
+          "name": "(tooltipOpenChange)",
+          "type": "boolean",
+          "default": "—",
+          "description": "Emits true when the tooltip shows and false when it hides."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "use": "The only look: an inverted chip, dark in light mode and light in dark mode, so it stands apart from surfaces and menus.",
+      "tokens": {
+        "background": "color.background.neutral.inverse",
+        "text": "color.foreground.neutral.on-emphasis"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "hidden",
+      "description": "Nothing rendered. The trigger is still described (aria-describedby to a hidden copy of the text)."
+    },
+    {
+      "name": "visible",
+      "description": "Fades in from its side (motion.duration.150, 0 with reduced motion). data-side tells which side it used."
+    },
+    {
+      "name": "hover over tooltip",
+      "description": "Stays open while the pointer is on it, so it can be read or magnified (WCAG 1.4.13)."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Naming an icon-only button: Copy link, Delete ticket.",
+      "Adding one short fact to text that is already labelled: the exact time behind '2 h ago'.",
+      "Showing the full text of a truncated label."
+    ],
+    "whenNot": [
+      "Anything people need to complete a task: put it on the page, in a hint or in an alert.",
+      "Interactive content (links, buttons, forms): use a Popover.",
+      "Touch-first screens: tooltips need hover or a keyboard. Make the label visible instead.",
+      "Repeating the visible label of a button."
+    ],
+    "do": [
+      "Keep it to a few words, one line where possible.",
+      "Use the same words as the trigger's aria-label for icon-only buttons.",
+      "Give non-button triggers tabindex=\"0\" so keyboard users can reach them."
+    ],
+    "dont": [
+      "Put tooltips on disabled buttons: they don't receive hover or focus. Explain why it is disabled in text, or use aria-disabled.",
+      "Hide essential information in a tooltip.",
+      "Put several tooltips on one element, or a tooltip on an element that also opens a popover."
+    ]
+  },
+  "content": [
+    "Sentence case, no ending period for fragments: Copy ticket link.",
+    "One line, about 40 characters at most; it wraps at 240px.",
+    "Describe the action or the value, not the control: Download as PDF, not PDF button."
+  ],
+  "accessibility": {
+    "role": "role='tooltip' on the floating element. The trigger gets aria-describedby, so the text is read as its description, after its name.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Focusing the trigger shows the tooltip at once."
+      },
+      {
+        "keys": "Escape",
+        "action": "Hides the tooltip; focus stays on the trigger. Doesn't close a dialog or popover around it."
+      },
+      {
+        "keys": "Shift+Tab / Tab",
+        "action": "Moving focus away hides it."
+      }
+    ],
+    "notes": [
+      "Text content is described through CDK's AriaDescriber: a visually hidden copy always exists, so screen readers read it on focus even before the tooltip appears. The visible copy is aria-hidden to avoid double reading.",
+      "Template content is linked with aria-describedby to the visible tooltip while it is open.",
+      "Hoverable, dismissable and persistent, as WCAG 1.4.13 requires.",
+      "When the tooltip text equals the trigger's aria-label, it isn't added again as a description.",
+      "Inverted colors pass AA: 13.05:1 light, 12.69:1 dark."
+    ]
+  },
+  "examples": [
+    {
+      "id": "tooltip-basic",
+      "title": "Icon buttons",
+      "description": "A toolbar of icon-only buttons, each named by aria-label and labelled visually by a tooltip.",
+      "file": "preview/examples/tooltip/basic.ts"
+    },
+    {
+      "id": "tooltip-placement",
+      "title": "Placement",
+      "description": "Top, right, bottom and left; the tooltip flips when there isn't room.",
+      "file": "preview/examples/tooltip/placement.ts"
+    },
+    {
+      "id": "tooltip-description",
+      "title": "Descriptions and templates",
+      "description": "Extra detail on text that is already named, and a non-interactive template.",
+      "file": "preview/examples/tooltip/description.ts"
+    }
+  ],
+  "aiHints": [
+    "<button hlmBtn variant=\"ghost\" iconOnly aria-label=\"Copy link\" hlmTooltipTrigger=\"Copy link\">: icon-only buttons always get both.",
+    "Use tooltipSide/tooltipAlign (not side/align) so it never clashes with hlmDropdownMenuTrigger on the same button.",
+    "Non-focusable triggers (span, badge) need tabindex=\"0\".",
+    "Never put links or buttons in a tooltip; use hlm-popover.",
+    "Never rely on a tooltip on touch devices or for required information."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.neutral.inverse",
+    "color.foreground.neutral.on-emphasis",
+    "motion.duration.150",
+    "motion.easing.enter",
+    "opacity.100",
+    "radius.md",
+    "shadow.elevation.sm",
+    "size.tooltip.max-width",
+    "space.inset.sm",
+    "space.inset.xs",
+    "text.body.sm",
+    "z-index.tooltip"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "[hlmTooltipTrigger]"
+}

@@ -13,7 +13,7 @@ export function loadComponents(ROOT) {
     return m;
   });
   // Sidebar order: categories, then components within each, in the order designers expect.
-  const ORDER = ['button', 'dropdown-menu', 'field', 'input', 'textarea', 'select', 'checkbox', 'radio-group', 'switch', 'alert', 'toast', 'dialog', 'tabs', 'breadcrumb', 'card', 'badge', 'table'];
+  const ORDER = ['button', 'dropdown-menu', 'popover', 'field', 'input', 'textarea', 'select', 'checkbox', 'radio-group', 'switch', 'alert', 'toast', 'dialog', 'progress', 'skeleton', 'tabs', 'breadcrumb', 'pagination', 'accordion', 'card', 'badge', 'avatar', 'tooltip', 'table'];
   const rank = (m) => (ORDER.indexOf(m.slug) + 1 || 999);
   metas.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
   return { metas, css: readFileSync(need[1], 'utf8'), js: readFileSync(need[0], 'utf8') };

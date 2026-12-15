@@ -1,0 +1,74 @@
+/* Progress. Semantic tokens only. data-state on the progressbar: loading | complete | indeterminate.
+ * --ds-progress (0–100) is set at runtime from the value. Indeterminate motion stops under reduced motion. */
+.ds-progress {
+  --_h: var(--size-progress-bar-md);
+  --_fill: var(--color-background-primary-emphasis);
+  display: grid;
+  gap: var(--space-stack-xs);
+  width: 100%;
+  min-width: 0;
+}
+.ds-progress--sm { --_h: var(--size-progress-bar-sm); }
+.ds-progress--lg { --_h: var(--size-progress-bar-lg); }
+
+.ds-progress__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-inline-md); }
+.ds-progress__label { color: var(--color-foreground-neutral-default); font: var(--text-label-md); letter-spacing: var(--text-label-md-letter-spacing); }
+.ds-progress__value { margin-inline-start: auto; color: var(--color-foreground-neutral-subtle); font: var(--text-body-sm); letter-spacing: var(--text-body-sm-letter-spacing); font-variant-numeric: tabular-nums; }
+
+.ds-progress__track {
+  position: relative;
+  height: var(--_h);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-neutral-muted);
+}
+.ds-progress__indicator {
+  height: 100%;
+  width: calc(var(--ds-progress, 0) * 1%);
+  border-radius: inherit;
+  background-color: var(--_fill);
+  transition: width var(--motion-duration-300) var(--motion-easing-standard);
+}
+.ds-progress__track[data-state="indeterminate"] .ds-progress__indicator {
+  position: absolute;
+  inset-block: 0;
+  width: 40%;
+  animation: ds-progress-slide var(--motion-duration-1500) var(--motion-easing-standard) infinite;
+}
+@keyframes ds-progress-slide {
+  from { inset-inline-start: -40%; }
+  to { inset-inline-start: 100%; }
+}
+
+/* Circle */
+.ds-progress-circle { --_ring: var(--size-progress-ring-md); --_fill: var(--color-background-primary-emphasis); display: inline-flex; align-items: center; gap: var(--space-inline-sm); vertical-align: middle; }
+.ds-progress-circle--sm { --_ring: var(--size-progress-ring-sm); }
+.ds-progress-circle--lg { --_ring: var(--size-progress-ring-lg); }
+.ds-progress-circle .ds-progress__label { font: var(--text-body-md); letter-spacing: var(--text-body-md-letter-spacing); }
+.ds-progress-circle__ring { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--_ring); height: var(--_ring); }
+.ds-progress-circle__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; }
+.ds-progress-circle__track { stroke: var(--color-background-neutral-muted); }
+.ds-progress-circle__indicator { stroke: var(--_fill); stroke-linecap: round; transition: stroke-dasharray var(--motion-duration-300) var(--motion-easing-standard); }
+.ds-progress-circle__ring[data-state="indeterminate"] svg { animation: ds-progress-spin var(--motion-duration-1500) linear infinite; }
+@keyframes ds-progress-spin {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+.ds-progress-circle__value { position: absolute; color: var(--color-foreground-neutral-default); font: var(--text-label-sm); letter-spacing: var(--text-label-sm-letter-spacing); font-variant-numeric: tabular-nums; }
+
+/* Intents, for both shapes (the class sits on hlm-progress and hlm-progress-circle). */
+:is(.ds-progress, .ds-progress-circle).ds-progress--success { --_fill: var(--color-background-success-emphasis); }
+:is(.ds-progress, .ds-progress-circle).ds-progress--warning { --_fill: var(--color-background-warning-emphasis); }
+:is(.ds-progress, .ds-progress-circle).ds-progress--danger { --_fill: var(--color-background-danger-emphasis); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* No sliding or spinning: a calm, partial fill says "working" without motion. */
+  .ds-progress__track[data-state="indeterminate"] .ds-progress__indicator { animation: none; inset-inline-start: 0; width: 100%; opacity: var(--opacity-500); }
+  .ds-progress-circle__ring[data-state="indeterminate"] svg { animation: none; }
+}
+@media (forced-colors: active) {
+  .ds-progress__track { border: var(--border-width-sm) solid CanvasText; }
+  .ds-progress__indicator { background-color: Highlight; }
+  .ds-progress-circle__indicator { stroke: Highlight; }
+  .ds-progress-circle__track { stroke: GrayText; }
+}

@@ -2,7 +2,7 @@
 
 A token-first design system with an Angular component library, built so that designers, developers and AI agents all read from the same source of truth. Zendesk Garden supplies the raw palette and measurements; the naming, structure, tooling and components are this system's own.
 
-**What's inside:** 415 design tokens (light and dark) with WCAG AA contrast checks on 110 text/background pairs, and 17 Angular 22 components in five groups, documented in a self-contained, Storybook-style preview site.
+**What's inside:** 431 design tokens (light and dark) with WCAG AA contrast checks on 122 text/background and indicator/track pairs, and 24 Angular 22 components in five groups, documented in a self-contained, Storybook-style preview site.
 
 ## Quick look
 
@@ -65,11 +65,11 @@ Every token records where its value came from in `$extensions`: **Garden** (copi
 
 | Group | Components |
 |---|---|
-| Actions | Button, Dropdown Menu |
+| Actions | Button, Dropdown Menu, Popover |
 | Forms | Field, Input, Textarea, Select, Checkbox, Radio group, Switch |
-| Feedback | Alert, Toast, Dialog |
-| Navigation | Tabs, Breadcrumb |
-| Data display | Card, Badge, Table |
+| Feedback | Alert, Toast, Dialog, Progress, Skeleton |
+| Navigation | Tabs, Breadcrumb, Pagination, Accordion |
+| Data display | Card, Badge, Avatar, Tooltip, Table |
 
 They follow [Spartan UI](https://spartan.ng/components)'s architecture: a headless **brain** layer (behaviour and accessibility, built on Angular CDK) and a styled **helm** layer. Helm uses plain CSS classes on top of the token variables instead of Tailwind, and a lint step fails the build if any component CSS uses a primitive, a raw color or a raw length. See [`components/README.md`](components/README.md).
 
@@ -90,7 +90,7 @@ The first start takes about a minute while it compiles. Your browser does not op
 
 - **Introduction**: how this Storybook works.
 - **Foundations**: every token from `tokens.json`, with previews (Color, Typography, Space and size, Shape and elevation, Motion and layers).
-- **Components**: all 17 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
+- **Components**: all 24 components in five groups. Each has a **Docs** page with usage guidance (when to use, do and don't, accessibility) and one story per variant or state. A **States** story shows hover, focus-visible, pressed and disabled side by side. The **Playground** story has the most controls.
 - **Toolbar**: the paintbrush switches Light and Dark (it sets `data-color-scheme`, exactly as your app would).
 - **Bottom panel**: **Controls** to change inputs live, **Accessibility** for axe results on the current story.
 

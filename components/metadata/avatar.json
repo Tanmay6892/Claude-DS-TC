@@ -1,0 +1,302 @@
+{
+  "name": "Avatar",
+  "slug": "avatar",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A picture of a person, team or organization, with initials or an icon when there is no image or it fails to load. Five sizes, circle or square, an optional presence status, and a stacked group with a +N overflow.",
+  "import": "import { HlmAvatarImports } from '@ds/helm/avatar';   // imports: [HlmAvatarImports]",
+  "layers": {
+    "brain": "src/brain/avatar/brn-avatar.ts",
+    "helm": "src/helm/avatar/",
+    "styles": "src/helm/avatar/avatar.css"
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "description": "Circle or square, 24 to 64px.",
+      "tokens": [
+        "size.avatar.*",
+        "radius.full",
+        "radius.md",
+        "color.background.neutral.muted"
+      ]
+    },
+    {
+      "part": "Image",
+      "description": "Cover-fit photo; fades in once loaded.",
+      "tokens": [
+        "motion.duration.150"
+      ]
+    },
+    {
+      "part": "Fallback",
+      "description": "Initials (one at xs) or projected content such as an icon.",
+      "tokens": [
+        "color.foreground.neutral.default",
+        "text.label.md",
+        "text.label.sm",
+        "text.heading.md",
+        "text.heading.lg"
+      ]
+    },
+    {
+      "part": "Status",
+      "description": "Presence dot on the bottom-end corner with a ring in the page color.",
+      "tokens": [
+        "color.background.success.emphasis",
+        "color.background.warning.emphasis",
+        "color.background.danger.emphasis",
+        "color.background.neutral.emphasis",
+        "color.background.surface.default"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-avatar",
+      "element": "span-like (role=\"img\")",
+      "description": "One avatar. Project content (an icon) to replace the initials fallback.",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": "required",
+          "description": "Person or team name. The accessible name and the source of the initials."
+        },
+        {
+          "name": "src",
+          "type": "string | null",
+          "default": "—",
+          "description": "Image URL. Initials show while it loads and if it fails."
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "'md'",
+          "description": "24, 32, 40, 48 or 64px (size.avatar.*)."
+        },
+        {
+          "name": "shape",
+          "type": "'circle' | 'square'",
+          "default": "'circle'",
+          "description": "circle for people; square for teams, organizations and bots."
+        },
+        {
+          "name": "status",
+          "type": "'online' | 'away' | 'busy' | 'offline'",
+          "default": "—",
+          "description": "Presence dot, added to the accessible name."
+        },
+        {
+          "name": "statusLabel",
+          "type": "string",
+          "default": "—",
+          "description": "Overrides the status word in the accessible name (translations)."
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "default": "false",
+          "description": "aria-hidden, for avatars next to a visible name."
+        }
+      ]
+    },
+    {
+      "name": "hlm-avatar-group",
+      "element": "div-like (role=\"group\")",
+      "description": "Overlapping stack of avatars with a +N chip.",
+      "props": [
+        {
+          "name": "max",
+          "type": "number",
+          "default": "0",
+          "description": "Show at most this many, then +N. 0 shows all."
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "—",
+          "description": "Size for every avatar in the group."
+        },
+        {
+          "name": "overflowLabel",
+          "type": "string",
+          "default": "'{n} more'",
+          "description": "Accessible name of the +N chip; {n} is the count."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "—",
+          "description": "Required: who these people are, such as Assignees."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "circle",
+      "use": "People.",
+      "tokens": {
+        "shape": "radius.full"
+      }
+    },
+    {
+      "name": "square",
+      "use": "Teams, organizations, bots and apps.",
+      "tokens": {
+        "shape": "radius.md (radius.lg at lg and xl)"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "xs",
+      "height": "size.avatar.xs (24px)",
+      "text": "text.label.sm, 1 initial",
+      "icon": "icon-size.md",
+      "use": "Dense lists, table cells, stacked groups."
+    },
+    {
+      "name": "sm",
+      "height": "size.avatar.sm (32px)",
+      "text": "text.label.sm",
+      "icon": "icon-size.md",
+      "use": "Comments, menus, compact headers."
+    },
+    {
+      "name": "md",
+      "height": "size.avatar.md (40px)",
+      "text": "text.label.md",
+      "icon": "icon-size.md",
+      "use": "Default: lists and cards."
+    },
+    {
+      "name": "lg",
+      "height": "size.avatar.lg (48px)",
+      "text": "text.heading.md",
+      "icon": "icon-size.lg",
+      "use": "Profile headers, account menus."
+    },
+    {
+      "name": "xl",
+      "height": "size.avatar.xl (64px)",
+      "text": "text.heading.lg",
+      "icon": "icon-size.lg",
+      "use": "Profile pages."
+    }
+  ],
+  "states": [
+    {
+      "name": "loading",
+      "description": "Initials show; the image is transparent until it loads (data-image=\"loading\")."
+    },
+    {
+      "name": "loaded",
+      "description": "The image fades in over motion.duration.150; the fallback is removed."
+    },
+    {
+      "name": "error / no image",
+      "description": "Initials (or projected content) on neutral.muted. No broken-image icon ever shows."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Showing who did something or who something belongs to: requester, assignee, author.",
+      "Lists of people where faces or initials help scanning.",
+      "Showing presence (online, away) next to a person."
+    ],
+    "whenNot": [
+      "Decoration without a person or team behind it.",
+      "As the only way to identify someone in a dense table; show the name too."
+    ],
+    "do": [
+      "Always pass name, even with an image.",
+      "Use one size per list.",
+      "Mark avatars decorative when the name is printed next to them."
+    ],
+    "dont": [
+      "Use color alone for status; the status word is in the accessible name, and pair it with text where it matters.",
+      "Make an avatar clickable on its own; wrap it in a button or link with a name.",
+      "Mix circle and square for the same kind of thing."
+    ]
+  },
+  "content": [
+    "Initials come from the first and last words of name: Asha Rao → AR.",
+    "Group labels name the relationship: Assignees, Followers, Viewing now.",
+    "Status words: Online, Away, Busy, Offline."
+  ],
+  "accessibility": {
+    "role": "role='img' named by name and status ('Asha Rao, online'). Image, initials and dot are hidden from assistive tech. Groups are role='group' with an aria-label; the +N chip is role='img' named '2 more'.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable. Put interactive avatars inside a button or link."
+      }
+    ],
+    "notes": [
+      "decorative removes it from the accessibility tree when the name is already visible.",
+      "Initials on neutral.muted pass AA: 10.82:1 light, 9.45:1 dark.",
+      "Status dots have a ring in the page color so they read on any photo, and pass 3:1 against the surface."
+    ]
+  },
+  "examples": [
+    {
+      "id": "avatar-basic",
+      "title": "Image and fallbacks",
+      "description": "Photo, initials, a failed image falling back to initials, an icon for a team, and the square shape.",
+      "file": "preview/examples/avatar/basic.ts"
+    },
+    {
+      "id": "avatar-sizes",
+      "title": "Sizes and status",
+      "description": "xs to xl, and the four presence statuses.",
+      "file": "preview/examples/avatar/sizes.ts"
+    },
+    {
+      "id": "avatar-group",
+      "title": "Group",
+      "description": "A stacked group with +N overflow, and a decorative avatar next to a name.",
+      "file": "preview/examples/avatar/group.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-avatar name=\"Asha Rao\" src=\"…\" />; name is required even with an image.",
+    "shape=\"square\" for teams, organizations and bots.",
+    "Add decorative when the name is shown next to the avatar.",
+    "<hlm-avatar-group aria-label=\"Assignees\" [max]=\"3\" size=\"sm\"> for stacks.",
+    "Never make hlm-avatar itself clickable."
+  ],
+  "tokens": [
+    "border-width.md",
+    "border-width.sm",
+    "color.background.danger.emphasis",
+    "color.background.neutral.emphasis",
+    "color.background.neutral.muted",
+    "color.background.success.emphasis",
+    "color.background.surface.default",
+    "color.background.surface.subtle",
+    "color.background.warning.emphasis",
+    "color.border.neutral.default",
+    "color.foreground.neutral.default",
+    "icon-size.lg",
+    "icon-size.md",
+    "motion.duration.150",
+    "motion.easing.standard",
+    "radius.full",
+    "radius.lg",
+    "radius.md",
+    "size.avatar.lg",
+    "size.avatar.md",
+    "size.avatar.sm",
+    "size.avatar.xl",
+    "size.avatar.xs",
+    "text.heading.lg",
+    "text.heading.md",
+    "text.label.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-avatar"
+}

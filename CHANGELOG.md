@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.5: Tooltip, Popover, Avatar, Pagination, Accordion, Skeleton and Progress (2026-12-15)
+
+- **Tooltip** (brain: `BrnTooltipTrigger` on the CDK overlay): APG tooltip with WCAG 1.4.13 behaviour. Hover shows after 500ms, keyboard focus at once, moving between triggers skips the delay, Escape hides it without closing a surrounding dialog, and the pointer can move onto it. Text is wired with CDK's `AriaDescriber`, so the trigger is described even before the tooltip shows. Inputs are `tooltipSide`/`tooltipAlign`, so a button can carry both a tooltip and a dropdown menu.
+- **Popover** (brain: `BrnPopover`, trigger, panel, title, description, close): a non-modal dialog anchored to its trigger. Focus moves in on open and back on Escape; outside clicks close it; Tab past the end closes it and continues after the trigger. `modal` traps focus behind a transparent backdrop.
+- **Avatar** (brain: `BrnAvatar` image status): image with initials or icon fallback (no broken images), five sizes, circle/square, presence status in the accessible name, `decorative`, and `hlm-avatar-group` with `max` and a "+N" chip.
+- **Pagination** (brain: `BrnPagination` + `paginationRange`): nav landmark, `aria-current="page"`, a constant-width page list with ellipses, previous/next that use `aria-disabled` so focus never drops, compact variant, polite range summary and an optional Rows per page select.
+- **Accordion** (brain: `BrnAccordion`, item, trigger, content): APG accordion with buttons in headings, `aria-expanded`/`aria-controls`, labelled regions, inert closed panels, ArrowUp/ArrowDown/Home/End, single (collapsible) or multiple, and `divided` or `contained` looks. Height animates and respects reduced motion.
+- **Skeleton** (helm only): text lines, circle and rect, always `aria-hidden`, with the `aria-busy` + status-message pattern documented and shown in an example. The pulse stops under reduced motion.
+- **Progress** (brain: `BrnProgress`): `hlm-progress` (bar, sm/md/lg) and `hlm-progress-circle` (ring, sm/md/lg), determinate or indeterminate, four intents, `role="progressbar"` with value text and a dev-mode warning when it has no accessible name. Indeterminate motion holds still under reduced motion.
+- **New tokens:** `color.background.neutral.muted` (skeletons, progress tracks, avatar fallbacks) and `color.background.neutral.inverse` (tooltips); `size.avatar.xs|sm|md|lg|xl` (24–64px), `size.tooltip.max-width` (240px), `size.popover.width` (320px), `size.progress.bar.sm|md|lg` (4, 8, 12px), `size.progress.ring.sm|md|lg` (24, 40, 64px) and `motion.duration.1500` for loops. The grammar gains the `muted` and `inverse` variants. New contrast pairs cover text on both new fills and every progress indicator against its track (3:1); all 122 pairs pass AA in light and dark.
+- **Shared:** a `chevron-left` icon.
+
 ## v2.4: Navigation and Data display components (2026-12-15)
 
 - **Tabs** (brain: `BrnTabs`, list, trigger, content): APG tabs with roving tabindex, arrows that follow the orientation (flipped in RTL), Home/End, automatic or manual activation, and disabled tabs that are skipped. Two looks: `line` and `contained`.

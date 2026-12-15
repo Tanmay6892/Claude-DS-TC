@@ -1,0 +1,370 @@
+{
+  "name": "Progress",
+  "slug": "progress",
+  "category": "Feedback",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Shows how far a task has got (determinate) or that it is under way (indeterminate). A linear bar in three thicknesses and a circular ring in three sizes, both role='progressbar' with an accessible name and value text.",
+  "import": "import { HlmProgressImports } from '@ds/helm/progress';   // imports: [HlmProgressImports]",
+  "layers": {
+    "brain": "src/brain/progress/brn-progress.ts",
+    "helm": "src/helm/progress/",
+    "styles": "src/helm/progress/progress.css"
+  },
+  "anatomy": [
+    {
+      "part": "Label row",
+      "description": "Optional visible label (names the progressbar) and value text.",
+      "tokens": [
+        "text.label.md",
+        "text.body.sm",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Track",
+      "description": "Full-width rounded bar, or the ring's background circle.",
+      "tokens": [
+        "color.background.neutral.muted",
+        "size.progress.bar.*",
+        "size.progress.ring.*",
+        "radius.full"
+      ]
+    },
+    {
+      "part": "Indicator",
+      "description": "Fill that grows with the value, or slides/spins when indeterminate.",
+      "tokens": [
+        "color.background.primary.emphasis",
+        "color.background.success.emphasis",
+        "color.background.warning.emphasis",
+        "color.background.danger.emphasis",
+        "motion.duration.300",
+        "motion.duration.1500"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-progress",
+      "element": "div-like with an inner role=\"progressbar\"",
+      "description": "Linear bar.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number | null",
+          "default": "null",
+          "description": "Current value. null = indeterminate."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0",
+          "description": "Minimum."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "description": "Maximum."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Visible label; also the accessible name."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the value text."
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "default": "—",
+          "description": "Replaces the percentage on screen and for screen readers: Step 2 of 5."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "Thickness: 4, 8 or 12px (size.progress.bar.*)."
+        },
+        {
+          "name": "variant",
+          "type": "'primary' | 'success' | 'warning' | 'danger'",
+          "default": "'primary'",
+          "description": "Intent. Only for results or limits."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "—",
+          "description": "Accessible name when there is no visible label."
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "default": "—",
+          "description": "Id of an existing visible label."
+        }
+      ]
+    },
+    {
+      "name": "hlm-progress-circle",
+      "element": "span-like with an inner role=\"progressbar\"",
+      "description": "Circular ring; the label sits beside it. showValue works at lg only.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number | null",
+          "default": "null",
+          "description": "Current value. null = indeterminate."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0",
+          "description": "Minimum."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "description": "Maximum."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Visible label; also the accessible name."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the value text."
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "default": "—",
+          "description": "Replaces the percentage on screen and for screen readers: Step 2 of 5."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "default": "'md'",
+          "description": "24, 40 or 64px (size.progress.ring.*)."
+        },
+        {
+          "name": "variant",
+          "type": "'primary' | 'success' | 'warning' | 'danger'",
+          "default": "'primary'",
+          "description": "Intent."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "—",
+          "description": "Accessible name when there is no visible label."
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "default": "—",
+          "description": "Id of an existing visible label."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "primary",
+      "use": "Default for any task in progress.",
+      "tokens": {
+        "fill": "color.background.primary.emphasis"
+      }
+    },
+    {
+      "name": "success",
+      "use": "A finished task, briefly, before it goes away.",
+      "tokens": {
+        "fill": "color.background.success.emphasis"
+      }
+    },
+    {
+      "name": "warning",
+      "use": "A limit getting close: 85% of storage.",
+      "tokens": {
+        "fill": "color.background.warning.emphasis"
+      }
+    },
+    {
+      "name": "danger",
+      "use": "A limit reached or a failed task.",
+      "tokens": {
+        "fill": "color.background.danger.emphasis"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "bar sm",
+      "height": "size.progress.bar.sm (4px)",
+      "text": "—",
+      "icon": "—",
+      "use": "Inline: cards, table cells, uploads."
+    },
+    {
+      "name": "bar md",
+      "height": "size.progress.bar.md (8px)",
+      "text": "text.label.md",
+      "icon": "—",
+      "use": "Default, with a label above."
+    },
+    {
+      "name": "bar lg",
+      "height": "size.progress.bar.lg (12px)",
+      "text": "text.label.md",
+      "icon": "—",
+      "use": "Prominent progress on its own page."
+    },
+    {
+      "name": "ring sm",
+      "height": "size.progress.ring.sm (24px)",
+      "text": "—",
+      "icon": "—",
+      "use": "Inside buttons, fields and rows."
+    },
+    {
+      "name": "ring md",
+      "height": "size.progress.ring.md (40px)",
+      "text": "—",
+      "icon": "—",
+      "use": "Loading a card or panel."
+    },
+    {
+      "name": "ring lg",
+      "height": "size.progress.ring.lg (64px)",
+      "text": "text.label.sm inside",
+      "icon": "—",
+      "use": "Determinate with the percentage in the middle."
+    }
+  ],
+  "states": [
+    {
+      "name": "loading",
+      "description": "data-state=\"loading\": fill width (or arc) follows the value, animated over motion.duration.300."
+    },
+    {
+      "name": "complete",
+      "description": "data-state=\"complete\" when value = max."
+    },
+    {
+      "name": "indeterminate",
+      "description": "No value: the bar slides and the ring spins (motion.duration.1500). Under reduced motion the bar holds a 40%-opacity full fill and the ring stops."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Tasks longer than about a second: uploads, imports, exports, setup steps.",
+      "Showing how much of a limit is used: storage, seats.",
+      "Indeterminate when the work has started but its length is unknown."
+    ],
+    "whenNot": [
+      "Page or section loading with a known layout: use Skeleton.",
+      "A button's own action: use the button's loading state.",
+      "Ratings or scores: those are meters, not progress."
+    ],
+    "do": [
+      "Always name it: a visible label or aria-label that says what is progressing.",
+      "Switch from indeterminate to determinate as soon as the total is known.",
+      "Say what happens next when it completes (a toast, a link)."
+    ],
+    "dont": [
+      "Use intents for decoration.",
+      "Show several indeterminate spinners on one screen.",
+      "Let a determinate bar go backwards."
+    ]
+  },
+  "content": [
+    "Label the task, not the widget: Uploading report.pdf, not Progress.",
+    "Use valueLabel for counts that mean more than a percentage: 3 of 12 files.",
+    "No ellipsis or 'please wait' in labels."
+  ],
+  "accessibility": {
+    "role": "role='progressbar' with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext ('42%' or valueLabel). Indeterminate has no aria-valuenow. Named by the visible label (aria-labelledby) or aria-label.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable."
+      }
+    ],
+    "notes": [
+      "A dev-mode warning logs when a progressbar has no accessible name.",
+      "Value text on screen is aria-hidden; the progressbar's aria-valuetext carries it.",
+      "Indicator colors pass 3:1 against the track in light and dark (WCAG 1.4.11).",
+      "For important completion, also announce it (for example a toast); screen readers don't announce every value change."
+    ]
+  },
+  "examples": [
+    {
+      "id": "progress-linear",
+      "title": "Linear",
+      "description": "Labelled bars with value text, a step count and the intents.",
+      "file": "preview/examples/progress/linear.ts"
+    },
+    {
+      "id": "progress-indeterminate",
+      "title": "Indeterminate",
+      "description": "Unknown duration, as a bar and as rings; still under reduced motion.",
+      "file": "preview/examples/progress/indeterminate.ts"
+    },
+    {
+      "id": "progress-circle",
+      "title": "Circular",
+      "description": "Three ring sizes, with the percentage inside at lg.",
+      "file": "preview/examples/progress/circle.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-progress label=\"Uploading report.pdf\" [value]=\"pct\" showValue />.",
+    "Leave value null for indeterminate.",
+    "Every progress needs label, aria-label or aria-labelledby.",
+    "variant is for results and limits only; primary otherwise.",
+    "Use hlm-skeleton for loading layouts and hlmBtn [loading] for button actions."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.danger.emphasis",
+    "color.background.neutral.muted",
+    "color.background.primary.emphasis",
+    "color.background.success.emphasis",
+    "color.background.warning.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "motion.duration.1500",
+    "motion.duration.300",
+    "motion.easing.standard",
+    "opacity.500",
+    "radius.full",
+    "size.progress.bar.lg",
+    "size.progress.bar.md",
+    "size.progress.bar.sm",
+    "size.progress.ring.lg",
+    "size.progress.ring.md",
+    "size.progress.ring.sm",
+    "space.inline.md",
+    "space.inline.sm",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm",
+    "text.label.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-progress, hlm-progress-circle"
+}

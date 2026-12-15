@@ -1,0 +1,223 @@
+{
+  "name": "Skeleton",
+  "slug": "skeleton",
+  "category": "Feedback",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Placeholder shapes that hold the layout while content loads, so the page doesn't jump. Text lines, circles and rectangles with a gentle pulse that stops under reduced motion. Always hidden from assistive tech; the region carries aria-busy.",
+  "import": "import { HlmSkeletonImports } from '@ds/helm/skeleton';   // imports: [HlmSkeletonImports]",
+  "layers": {
+    "brain": "none (helm only, like Spartan)",
+    "helm": "src/helm/skeleton/",
+    "styles": "src/helm/skeleton/skeleton.css"
+  },
+  "anatomy": [
+    {
+      "part": "Shape",
+      "description": "Text line, circle or rectangle in a quiet neutral fill.",
+      "tokens": [
+        "color.background.neutral.muted",
+        "radius.sm",
+        "radius.md",
+        "radius.full"
+      ]
+    },
+    {
+      "part": "Pulse",
+      "description": "Opacity eases to 64% and back every 1.5s; off under reduced motion.",
+      "tokens": [
+        "motion.duration.1500",
+        "motion.easing.standard",
+        "opacity.800"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-skeleton, [hlmSkeleton]",
+      "element": "span or div (aria-hidden)",
+      "description": "One placeholder. Size rects with layout CSS (height, aspect-ratio).",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'text' | 'circle' | 'rect'",
+          "default": "'text'",
+          "description": "text: lines of body text. circle: avatars and icons. rect: images, cards, charts."
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "default": "1",
+          "description": "text only: number of lines; the last is shorter when there are two or more."
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "default": "'md'",
+          "description": "circle only: the avatar sizes (size.avatar.*)."
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "default": "false",
+          "description": "No pulse, for long lists of skeletons."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "text",
+      "use": "Lines of text; 16px bars with the line rhythm of body text.",
+      "tokens": {
+        "fill": "color.background.neutral.muted",
+        "gap": "space.stack.sm"
+      }
+    },
+    {
+      "name": "circle",
+      "use": "Avatars and round icons; matches size.avatar.*.",
+      "tokens": {
+        "size": "size.avatar.*"
+      }
+    },
+    {
+      "name": "rect",
+      "use": "Images, cards, charts and inputs; at least 40px high by default.",
+      "tokens": {
+        "radius": "radius.md"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "xs",
+      "height": "size.avatar.xs (24px)",
+      "text": "—",
+      "icon": "—",
+      "use": "circle variant"
+    },
+    {
+      "name": "sm",
+      "height": "size.avatar.sm (32px)",
+      "text": "—",
+      "icon": "—",
+      "use": "circle variant"
+    },
+    {
+      "name": "md",
+      "height": "size.avatar.md (40px)",
+      "text": "—",
+      "icon": "—",
+      "use": "circle variant"
+    },
+    {
+      "name": "lg",
+      "height": "size.avatar.lg (48px)",
+      "text": "—",
+      "icon": "—",
+      "use": "circle variant"
+    },
+    {
+      "name": "xl",
+      "height": "size.avatar.xl (64px)",
+      "text": "—",
+      "icon": "—",
+      "use": "circle variant"
+    }
+  ],
+  "states": [
+    {
+      "name": "pulsing",
+      "description": "Default: opacity eases between 100% and 64% over motion.duration.1500."
+    },
+    {
+      "name": "reduced motion",
+      "description": "prefers-reduced-motion: no animation (the duration token is also 0ms)."
+    },
+    {
+      "name": "static",
+      "description": "static input: no animation."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Loading content whose layout is known: cards, lists, profiles.",
+      "Loads that usually take between about 300ms and a few seconds.",
+      "First load of a page section."
+    ],
+    "whenNot": [
+      "Actions in progress (saving, sending): use a button's loading state or a Progress.",
+      "Loads with a known duration or percentage: use Progress.",
+      "Very fast loads under about 300ms: show nothing, to avoid a flash."
+    ],
+    "do": [
+      "Match the shape and size of the real content, so nothing shifts when it arrives.",
+      "Put aria-busy=\"true\" on the region and a visually hidden status message that says what is loading.",
+      "Replace all skeletons in a region at once."
+    ],
+    "dont": [
+      "Use skeletons for content that may not exist; show an empty state instead.",
+      "Animate dozens of skeletons at once; use static in long lists.",
+      "Give skeletons text or an accessible name."
+    ]
+  },
+  "content": [
+    "Skeletons have no text. Say what is loading in a visually hidden role=\"status\": Loading requester.",
+    "Show about as many lines as the real content usually has."
+  ],
+  "accessibility": {
+    "role": "None: always aria-hidden. Put aria-busy='true' on the container that is loading, and a role='status' message such as 'Loading tickets' (visually hidden).",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable."
+      }
+    ],
+    "notes": [
+      "Remove aria-busy when the content arrives so assistive tech reads the new content.",
+      "The pulse stops under prefers-reduced-motion.",
+      "neutral.muted is decorative and not a text background; real content replaces it."
+    ]
+  },
+  "examples": [
+    {
+      "id": "skeleton-shapes",
+      "title": "Shapes",
+      "description": "Circle, text lines and a rectangle laid out like a card.",
+      "file": "preview/examples/skeleton/shapes.ts"
+    },
+    {
+      "id": "skeleton-loading",
+      "title": "Loading pattern",
+      "description": "A region with aria-busy and a status message, replaced by the real content in the same layout.",
+      "file": "preview/examples/skeleton/loading.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-skeleton variant=\"text\" [lines]=\"3\" />, <hlm-skeleton variant=\"circle\" size=\"md\" />, <hlm-skeleton variant=\"rect\" style=\"height: 160px\" />.",
+    "Always pair with aria-busy on the region and a visually hidden role=\"status\" message.",
+    "Match the real layout: same avatar size, same number of lines.",
+    "Use Progress, not Skeleton, for actions in progress."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.neutral.muted",
+    "motion.duration.1500",
+    "motion.easing.standard",
+    "opacity.800",
+    "radius.full",
+    "radius.md",
+    "radius.sm",
+    "size.avatar.lg",
+    "size.avatar.md",
+    "size.avatar.sm",
+    "size.avatar.xl",
+    "size.avatar.xs",
+    "size.control.md",
+    "space.inset.md",
+    "space.stack.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-skeleton, [hlmSkeleton]"
+}
