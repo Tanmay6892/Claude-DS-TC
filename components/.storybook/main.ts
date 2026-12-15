@@ -14,5 +14,7 @@ const config: StorybookConfig = {
     },
   ],
   core: { disableTelemetry: true },
+  // Logo and favicon, served from the site root.
+  staticDirs: ['./public'],
 };
 export default config;
