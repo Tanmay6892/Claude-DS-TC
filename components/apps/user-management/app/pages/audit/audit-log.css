@@ -1,0 +1,2 @@
+/* Audit log. Semantic tokens only. */
+.um-audit { display: grid; gap: var(--space-stack-md); }

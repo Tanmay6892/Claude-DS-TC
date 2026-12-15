@@ -1,0 +1,173 @@
+{
+  "name": "Timeline",
+  "slug": "timeline",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A vertical list of events in time order, for activity, history and audit trails: a marker per event (icon or dot, tinted by intent), a connecting line, title, description and time.",
+  "import": "import { HlmTimelineImports } from '@ds/helm/timeline';   // imports: [HlmTimelineImports]",
+  "layers": {
+    "brain": "none (helm only)",
+    "helm": "src/helm/timeline/",
+    "styles": "src/helm/timeline/timeline.css"
+  },
+  "anatomy": [
+    {
+      "part": "Marker",
+      "description": "32px circle with an icon or a dot.",
+      "tokens": [
+        "size.avatar.sm",
+        "icon-size.sm",
+        "color.background.*.subtle"
+      ]
+    },
+    {
+      "part": "Line",
+      "description": "Hairline joining markers.",
+      "tokens": [
+        "color.border.neutral.subtle",
+        "border-width.sm"
+      ]
+    },
+    {
+      "part": "Title, description, time",
+      "description": "Text of the event.",
+      "tokens": [
+        "text.body.md",
+        "text.body.sm",
+        "text.caption.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "ol[hlmTimeline]",
+      "element": "ol",
+      "description": "Root. Name it with aria-label.",
+      "props": []
+    },
+    {
+      "name": "li[hlmTimelineItem]",
+      "element": "li",
+      "description": "One event.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "IconDef | null",
+          "default": "null",
+          "description": "Marker icon; a dot when unset."
+        },
+        {
+          "name": "variant",
+          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+          "default": "'neutral'",
+          "description": "Marker tint."
+        }
+      ]
+    },
+    {
+      "name": "[hlmTimelineTitle], [hlmTimelineDescription], time[hlmTimelineTime]",
+      "element": "p, time",
+      "description": "Event text. Time always has a datetime attribute.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "neutral",
+      "use": "Routine events: sign-ins, edits.",
+      "tokens": {
+        "marker": "color.background.surface.subtle"
+      }
+    },
+    {
+      "name": "info / success / warning / danger",
+      "use": "Changes worth noticing: role changes, joined, failures, deactivation.",
+      "tokens": {
+        "marker": "color.background.*.subtle",
+        "icon": "color.foreground.*.default"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "static",
+      "description": "No interactive states; links inside work as usual."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Activity and history of a record.",
+      "Audit logs."
+    ],
+    "whenNot": [
+      "Steps of a process the user is going through: use a stepper.",
+      "Data to sort or compare: use a Table."
+    ],
+    "do": [
+      "Newest first.",
+      "Say who did it when it was someone else.",
+      "Paginate or cap long histories."
+    ],
+    "dont": [
+      "Don't rely on the marker color; the title says what happened."
+    ]
+  },
+  "content": [
+    "Titles in past tense: Role changed to Manager.",
+    "Relative times for recent events, absolute dates for older ones."
+  ],
+  "accessibility": {
+    "role": "Ordered list of events.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable; links inside are."
+      }
+    ],
+    "notes": [
+      "Markers are decorative.",
+      "Use <time datetime> so dates are machine-readable."
+    ]
+  },
+  "examples": [
+    {
+      "id": "timeline-basic",
+      "title": "Activity",
+      "description": "Icons, intents and times.",
+      "file": "preview/examples/timeline/basic.ts"
+    }
+  ],
+  "aiHints": [
+    "<ol hlmTimeline aria-label=\"Activity\"><li hlmTimelineItem [icon]=\"phSignIn\"><p hlmTimelineTitle>…</p><time hlmTimelineTime datetime=\"…\">…</time></li></ol>.",
+    "variant=\"danger\" only for destructive or failed events."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.danger.subtle",
+    "color.background.info.subtle",
+    "color.background.success.subtle",
+    "color.background.surface.subtle",
+    "color.background.warning.subtle",
+    "color.border.neutral.subtle",
+    "color.foreground.danger.default",
+    "color.foreground.info.default",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "color.foreground.success.default",
+    "color.foreground.warning.default",
+    "icon-size.sm",
+    "radius.full",
+    "size.avatar.sm",
+    "space.inline.md",
+    "space.inset.xs",
+    "space.stack.lg",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm",
+    "text.caption.md"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "ol[hlmTimeline] and parts"
+}

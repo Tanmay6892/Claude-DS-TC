@@ -1,0 +1,27 @@
+/* Description list. Semantic tokens only. --_cols is set from the columns input. */
+.ds-description-list {
+  --_cols: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+  gap: var(--space-stack-lg) var(--space-inline-xl);
+  margin: 0;
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+}
+.ds-description-list__item { display: flex; flex-direction: column; gap: var(--space-stack-xs); min-width: 0; }
+.ds-description-list__term { color: var(--color-foreground-neutral-subtle); font: var(--text-label-sm); letter-spacing: var(--text-label-sm-letter-spacing); }
+.ds-description-list__details { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-inline-xs); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.ds-description-list--inline { row-gap: 0; }
+.ds-description-list--inline .ds-description-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: var(--space-inline-md);
+  padding-block: var(--space-inset-sm);
+}
+.ds-description-list--divided .ds-description-list__item { padding-block: var(--space-inset-sm); border-block-end: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+.ds-description-list--divided { row-gap: 0; }
+
+:root[data-viewport="mobile"] .ds-description-list { grid-template-columns: minmax(0, 1fr); }

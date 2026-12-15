@@ -1,0 +1,160 @@
+{
+  "name": "Description list",
+  "slug": "description-list",
+  "category": "Data display",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Label and value pairs for a record's details, on a native <dl>. Stacked or inline, one or more columns, optional dividers; one column on mobile.",
+  "import": "import { HlmDescriptionListImports } from '@ds/helm/description-list';   // imports: [HlmDescriptionListImports]",
+  "layers": {
+    "brain": "none (helm only)",
+    "helm": "src/helm/description-list/",
+    "styles": "src/helm/description-list/description-list.css"
+  },
+  "anatomy": [
+    {
+      "part": "Term",
+      "description": "The label.",
+      "tokens": [
+        "text.label.sm",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Details",
+      "description": "The value.",
+      "tokens": [
+        "text.body.md"
+      ]
+    },
+    {
+      "part": "Divider",
+      "description": "Optional hairline between items.",
+      "tokens": [
+        "color.border.neutral.subtle"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "dl[hlmDescriptionList]",
+      "element": "dl",
+      "description": "Root.",
+      "props": [
+        {
+          "name": "layout",
+          "type": "'stacked' | 'inline'",
+          "default": "'stacked'",
+          "description": "Label above or beside the value."
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "default": "1",
+          "description": "Columns on wide screens."
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "default": "false",
+          "description": "Hairlines between items."
+        }
+      ]
+    },
+    {
+      "name": "hlm-description-item",
+      "element": "hlm-description-item",
+      "description": "Wraps one dt and its dd.",
+      "props": []
+    },
+    {
+      "name": "dt[hlmDescriptionTerm], dd[hlmDescriptionDetails]",
+      "element": "dt, dd",
+      "description": "Term and details.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "stacked",
+      "use": "Cards and record details.",
+      "tokens": {
+        "gap": "space.stack.lg"
+      }
+    },
+    {
+      "name": "inline",
+      "use": "Short summaries in side panels.",
+      "tokens": {
+        "gap": "space.inline.md"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "static",
+      "description": "No interactive states."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Showing a record's attributes: profile details, settings summaries."
+    ],
+    "whenNot": [
+      "Comparing many records: use a Table.",
+      "Editable values: use a form."
+    ],
+    "do": [
+      "Show \"Not set\" in subtle text for empty values.",
+      "Keep terms short: Email, Team, Joined."
+    ],
+    "dont": [
+      "Don't put long paragraphs in details."
+    ]
+  },
+  "content": [
+    "Terms are nouns in sentence case.",
+    "Dates in the same format everywhere."
+  ],
+  "accessibility": {
+    "role": "Native description list: terms and their details are announced together.",
+    "keyboard": [
+      {
+        "keys": "—",
+        "action": "Not focusable."
+      }
+    ],
+    "notes": [
+      "Item wrappers carry role=\"none\" so the list keeps its dt/dd semantics."
+    ]
+  },
+  "examples": [
+    {
+      "id": "description-list-basic",
+      "title": "Stacked and inline",
+      "description": "Two columns of details, and an inline divided summary.",
+      "file": "preview/examples/description-list/basic.ts"
+    }
+  ],
+  "aiHints": [
+    "<dl hlmDescriptionList [columns]=\"2\"><hlm-description-item><dt hlmDescriptionTerm>Email</dt><dd hlmDescriptionDetails>…</dd></hlm-description-item></dl>.",
+    "layout=\"inline\" divided for short summaries."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.border.neutral.subtle",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "space.inline.md",
+    "space.inline.xl",
+    "space.inline.xs",
+    "space.inset.sm",
+    "space.stack.lg",
+    "space.stack.xs",
+    "text.body.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "dl[hlmDescriptionList] and parts"
+}

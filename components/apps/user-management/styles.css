@@ -1,0 +1,25 @@
+/* Global styles for the User Management prototype. Load after dist/tokens.css and components.css.
+ * Semantic tokens only (checked by scripts/lint-tokens.mjs). */
+html { background-color: var(--color-background-surface-default); }
+body {
+  margin: 0;
+  background-color: var(--color-background-surface-default);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Shared form layout in dialogs */
+.um-form { display: contents; }
+.um-form__fields { display: grid; gap: var(--space-stack-md); }
+.um-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-stack-md) var(--space-inline-md); }
+:root[data-viewport="mobile"] .um-form__row { grid-template-columns: minmax(0, 1fr); }
+
+/* Shared page sections */
+.um-stack { display: grid; gap: var(--space-stack-lg); }
+.um-subtle { color: var(--color-foreground-neutral-subtle); }
+.um-link { color: var(--color-foreground-neutral-default); font: var(--text-label-md); text-decoration: none; border-radius: var(--radius-sm); outline: none; }
+.um-link:hover { color: var(--color-foreground-primary-default); text-decoration: underline; text-underline-offset: var(--space-inset-xs); }
+.um-link:focus-visible { box-shadow: 0 0 0 var(--focus-ring-width) var(--color-border-primary-emphasis); }

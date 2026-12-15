@@ -1,0 +1,249 @@
+{
+  "name": "Filter bar",
+  "slug": "filter-bar",
+  "category": "Forms",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "The toolbar above a list or table: a search field, filter buttons that open checkbox menus, a live result summary with Clear filters, and a selection bar for bulk actions.",
+  "import": "import { HlmFilterBarImports } from '@ds/helm/filter-bar';   // imports: [HlmFilterBarImports]",
+  "layers": {
+    "brain": "src/brain/filter-bar/ (BrnFilterSearch: query model, Escape clears, \"/\" focuses)",
+    "helm": "src/helm/filter-bar/",
+    "styles": "src/helm/filter-bar/filter-bar.css"
+  },
+  "anatomy": [
+    {
+      "part": "Search",
+      "description": "Small input with a leading icon and a clear button, up to 320px.",
+      "tokens": [
+        "size.search.width",
+        "size.control.sm",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Filter trigger",
+      "description": "Dashed button, solid with a count chip once a value is chosen.",
+      "tokens": [
+        "color.border.primary.emphasis",
+        "color.background.primary.emphasis",
+        "size.badge.sm"
+      ]
+    },
+    {
+      "part": "Summary",
+      "description": "Live result count.",
+      "tokens": [
+        "text.body.sm",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Selection bar",
+      "description": "Tinted bar shown while rows are selected.",
+      "tokens": [
+        "color.background.primary.subtle",
+        "color.border.primary.subtle",
+        "radius.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-filter-bar",
+      "element": "hlm-filter-bar",
+      "description": "role=\"search\". Name it with aria-label. Wraps on narrow screens.",
+      "props": []
+    },
+    {
+      "name": "hlm-filter-search",
+      "element": "hlm-filter-search",
+      "description": "Search field.",
+      "props": [
+        {
+          "name": "query / (queryChange)",
+          "type": "string",
+          "default": "''",
+          "description": "Two-way: [(query)]."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "required",
+          "description": "Accessible name."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Search'",
+          "description": "Example of what to type."
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "default": "'Clear search'",
+          "description": "Name of the clear button."
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "default": "'/'",
+          "description": "Page key that focuses the field. '' turns it off."
+        }
+      ]
+    },
+    {
+      "name": "button[hlmFilterTrigger]",
+      "element": "button",
+      "description": "On a <button hlmBtn> with [hlmDropdownMenuTrigger]. Project a caret icon after the label.",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": "0",
+          "description": "Values chosen. Shown as a chip and read as part of the name: \"Role 2\"."
+        }
+      ]
+    },
+    {
+      "name": "hlm-filter-bar-end",
+      "element": "hlm-filter-bar-end",
+      "description": "End slot: summary and Clear filters.",
+      "props": []
+    },
+    {
+      "name": "[hlmFilterBarSummary]",
+      "element": "span",
+      "description": "role=\"status\" result count.",
+      "props": []
+    },
+    {
+      "name": "hlm-filter-bar-selection",
+      "element": "hlm-filter-bar-selection",
+      "description": "Shown in place of the bar while rows are selected. Name it with aria-label.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "filter",
+      "use": "Default: search, filters and summary.",
+      "tokens": {
+        "gap": "space.inline.sm"
+      }
+    },
+    {
+      "name": "selection",
+      "use": "While rows are selected: count, bulk actions, Clear selection.",
+      "tokens": {
+        "background": "color.background.primary.subtle"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "filter active",
+      "description": "Trigger border solid primary, count chip in primary emphasis."
+    },
+    {
+      "name": "query",
+      "description": "Clear button appears in the search field."
+    },
+    {
+      "name": "mobile",
+      "description": "Search takes the full row; the end slot moves to its own row."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Above any list or table that people search or narrow down."
+    ],
+    "whenNot": [
+      "A global site search: use a search page.",
+      "Fewer than ten items: show them all."
+    ],
+    "do": [
+      "Filter as people type; no Apply button.",
+      "Use checkbox items so several values can be chosen.",
+      "Always offer Clear filters when anything is applied.",
+      "Reset pagination to page 1 when filters change."
+    ],
+    "dont": [
+      "Don't hide the summary; it is how screen reader users learn the result changed.",
+      "Don't put bulk actions in the filter bar; swap to the selection bar."
+    ]
+  },
+  "content": [
+    "Search label: Search people. Placeholder: what can be searched (name, email or title).",
+    "Summary: 12 of 42 people.",
+    "Filter labels are the field name: Role, Status, Team."
+  ],
+  "accessibility": {
+    "role": "search landmark; the summary is a status live region.",
+    "keyboard": [
+      {
+        "keys": "/",
+        "action": "Focuses the search from anywhere outside a text field."
+      },
+      {
+        "keys": "Escape",
+        "action": "In the search: clears the query."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "On a filter: opens its menu (then Dropdown Menu keys)."
+      }
+    ],
+    "notes": [
+      "The count chip is CSS generated text, so it is part of the button name.",
+      "The clear button has its own name and returns focus to the field."
+    ]
+  },
+  "examples": [
+    {
+      "id": "filter-bar-basic",
+      "title": "Search and filters",
+      "description": "Search, a checkbox filter and a live summary.",
+      "file": "preview/examples/filter-bar/basic.ts"
+    },
+    {
+      "id": "filter-bar-selection",
+      "title": "Selection bar",
+      "description": "Bulk actions while rows are selected.",
+      "file": "preview/examples/filter-bar/selection.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-filter-bar aria-label=\"Filter people\"><hlm-filter-search label=\"Search people\" [(query)]=\"q\" />…</hlm-filter-bar>.",
+    "Filter: <button hlmBtn variant=\"secondary\" size=\"sm\" hlmFilterTrigger [count]=\"roles().size\" [hlmDropdownMenuTrigger]=\"menu\">Role <hlm-icon [icon]=\"phCaretDownBold\" /></button> with hlmDropdownMenuCheckbox items.",
+    "@if (selected().size) { <hlm-filter-bar-selection aria-label=\"Bulk actions\">…</hlm-filter-bar-selection> } @else { <hlm-filter-bar>… }."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.primary.emphasis",
+    "color.background.primary.subtle",
+    "color.border.primary.emphasis",
+    "color.border.primary.subtle",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.on-emphasis",
+    "color.foreground.neutral.subtle",
+    "icon-size.md",
+    "radius.full",
+    "radius.md",
+    "size.badge.sm",
+    "size.control.md",
+    "size.control.sm",
+    "size.search.width",
+    "space.inline.sm",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.inset.xs",
+    "space.stack.sm",
+    "text.body.sm",
+    "text.caption.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-filter-bar and parts"
+}

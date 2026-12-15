@@ -1,0 +1,25 @@
+/* User profile. Semantic tokens only. */
+.um-profile__alert { margin-block-end: var(--space-stack-lg); }
+.um-profile__panel { padding-block-start: var(--space-stack-lg); }
+.um-profile__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-stack-lg); align-items: start; }
+.um-profile__side { display: grid; gap: var(--space-stack-lg); }
+:root[data-viewport="tablet"] .um-profile__grid,
+:root[data-viewport="mobile"] .um-profile__grid { grid-template-columns: minmax(0, 1fr); }
+
+.um-inline-badge { margin-inline-start: var(--space-inline-sm); vertical-align: middle; }
+
+.um-perm-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-stack-lg) var(--space-inline-xl); }
+:root[data-viewport="mobile"] .um-perm-summary { grid-template-columns: minmax(0, 1fr); }
+.um-perm-summary__title { margin: 0 0 var(--space-stack-sm); font: var(--text-label-md); letter-spacing: var(--text-label-md-letter-spacing); }
+.um-perm-summary__title .um-subtle { margin-inline-start: var(--space-inline-xs); font: var(--text-body-sm); }
+.um-perm-summary__list { display: grid; gap: var(--space-stack-xs); margin: 0; padding: 0; list-style: none; }
+.um-perm-summary__list > li { display: flex; align-items: center; gap: var(--space-inline-sm); }
+.um-perm-summary__list .ds-icon { color: var(--color-foreground-success-default); font-size: var(--icon-size-sm); }
+.um-perm-summary__off { color: var(--color-foreground-neutral-subtle); }
+.um-perm-summary__off .ds-icon { color: var(--color-foreground-neutral-subtle); }
+
+.um-profile__header-skeleton { display: flex; align-items: center; gap: var(--space-inline-lg); margin-block-end: var(--space-stack-xl); }
+.um-profile__header-skeleton-text { display: grid; gap: var(--space-stack-sm); flex: 1; }
+.um-skel-title.ds-skeleton { width: calc(var(--size-search-width) * 0.75); }
+.um-skel-line.ds-skeleton { width: var(--size-search-width); }
+.um-skel-card.ds-skeleton { height: calc(var(--size-search-width) * 0.9); }

@@ -1,0 +1,182 @@
+{
+  "name": "Page header",
+  "slug": "page-header",
+  "category": "Layout",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "The top of a page: optional breadcrumb, leading avatar or icon, the page's h1, a description, a row of meta and the page actions. Actions move under the title on mobile.",
+  "import": "import { HlmPageHeaderImports } from '@ds/helm/page-header';   // imports: [HlmPageHeaderImports]",
+  "layers": {
+    "brain": "none (helm only)",
+    "helm": "src/helm/page-header/",
+    "styles": "src/helm/page-header/page-header.css"
+  },
+  "anatomy": [
+    {
+      "part": "Breadcrumb",
+      "description": "Optional, above the title.",
+      "tokens": [
+        "space.stack.md"
+      ]
+    },
+    {
+      "part": "Title",
+      "description": "The page's h1.",
+      "tokens": [
+        "text.heading.xl"
+      ]
+    },
+    {
+      "part": "Description",
+      "description": "One sentence.",
+      "tokens": [
+        "text.body.md",
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Meta",
+      "description": "Badges and short facts.",
+      "tokens": [
+        "text.body.sm",
+        "space.inline.sm"
+      ]
+    },
+    {
+      "part": "Actions",
+      "description": "Page-level buttons at the end of the row.",
+      "tokens": [
+        "space.inline.sm"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-page-header",
+      "element": "hlm-page-header",
+      "description": "Root. Projects nav, hlm-breadcrumb-trail or [hlmPageHeaderNav] first.",
+      "props": []
+    },
+    {
+      "name": "[hlmPageHeaderTitle]",
+      "element": "h1",
+      "description": "The page title.",
+      "props": []
+    },
+    {
+      "name": "[hlmPageHeaderDescription]",
+      "element": "p",
+      "description": "One sentence under the title.",
+      "props": []
+    },
+    {
+      "name": "hlm-page-header-meta",
+      "element": "hlm-page-header-meta",
+      "description": "Badges and facts.",
+      "props": []
+    },
+    {
+      "name": "hlm-page-header-media",
+      "element": "hlm-page-header-media",
+      "description": "Leading avatar or icon for record pages.",
+      "props": []
+    },
+    {
+      "name": "hlm-page-header-actions",
+      "element": "hlm-page-header-actions",
+      "description": "Page actions.",
+      "props": []
+    }
+  ],
+  "variants": [
+    {
+      "name": "list",
+      "use": "Collection pages: title, description, actions.",
+      "tokens": {
+        "title": "text.heading.xl"
+      }
+    },
+    {
+      "name": "record",
+      "use": "One record: breadcrumb, avatar, meta and actions.",
+      "tokens": {
+        "media": "size.avatar.xl"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "mobile",
+      "description": "html[data-viewport=\"mobile\"]: actions wrap onto their own row under the title."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "The top of every page in the app shell."
+    ],
+    "whenNot": [
+      "Section headings inside a page: use a card header or a plain heading."
+    ],
+    "do": [
+      "One primary action at most.",
+      "Put rarely used actions in an overflow menu button.",
+      "Use the breadcrumb on pages below the top level."
+    ],
+    "dont": [
+      "Don't put filters here; use a Filter bar under it.",
+      "Don't use more than one page header per page."
+    ]
+  },
+  "content": [
+    "Title: the page or record name, not a sentence.",
+    "Description: what the page is for, in one sentence."
+  ],
+  "accessibility": {
+    "role": "No role of its own. The title is the page h1.",
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the breadcrumb links and the actions."
+      }
+    ],
+    "notes": [
+      "Mark the avatar decorative when the title already names the person.",
+      "Icon-only actions need aria-label."
+    ]
+  },
+  "examples": [
+    {
+      "id": "page-header-basic",
+      "title": "List page",
+      "description": "Title, description and actions.",
+      "file": "preview/examples/page-header/basic.ts"
+    },
+    {
+      "id": "page-header-record",
+      "title": "Record page",
+      "description": "Breadcrumb, avatar, meta and an overflow action.",
+      "file": "preview/examples/page-header/record.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-page-header><h1 hlmPageHeaderTitle>Users</h1><p hlmPageHeaderDescription>…</p><hlm-page-header-actions>…</hlm-page-header-actions></hlm-page-header>.",
+    "Breadcrumb goes first inside hlm-page-header as <nav hlmBreadcrumb>.",
+    "One variant=\"primary\" button at most in the actions."
+  ],
+  "tokens": [
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.subtle",
+    "space.inline.lg",
+    "space.inline.md",
+    "space.inline.sm",
+    "space.stack.md",
+    "space.stack.xl",
+    "space.stack.xs",
+    "text.body.md",
+    "text.body.sm",
+    "text.heading.xl"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-page-header and parts"
+}

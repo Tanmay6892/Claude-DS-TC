@@ -1,0 +1,43 @@
+/* Timeline. Semantic tokens only. */
+.ds-timeline { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; color: var(--color-foreground-neutral-default); }
+.ds-timeline__item {
+  --_tint: var(--color-background-surface-subtle);
+  --_ink: var(--color-foreground-neutral-subtle);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--size-avatar-sm) minmax(0, 1fr);
+  column-gap: var(--space-inline-md);
+  padding-block-end: var(--space-stack-lg);
+}
+.ds-timeline__item:last-child { padding-block-end: 0; }
+.ds-timeline__item::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--size-avatar-sm) 0;
+  inset-inline-start: calc(var(--size-avatar-sm) / 2 - var(--border-width-sm) / 2);
+  border-inline-start: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+}
+.ds-timeline__item:last-child::before { display: none; }
+.ds-timeline__item--info { --_tint: var(--color-background-info-subtle); --_ink: var(--color-foreground-info-default); }
+.ds-timeline__item--success { --_tint: var(--color-background-success-subtle); --_ink: var(--color-foreground-success-default); }
+.ds-timeline__item--warning { --_tint: var(--color-background-warning-subtle); --_ink: var(--color-foreground-warning-default); }
+.ds-timeline__item--danger { --_tint: var(--color-background-danger-subtle); --_ink: var(--color-foreground-danger-default); }
+
+.ds-timeline__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--_tint);
+  color: var(--_ink);
+  font-size: var(--icon-size-sm);
+}
+.ds-timeline__marker:empty::after { content: ""; width: calc(var(--icon-size-sm) / 2); height: calc(var(--icon-size-sm) / 2); border-radius: var(--radius-full); background-color: currentColor; }
+.ds-timeline__content { display: flex; flex-direction: column; gap: var(--space-stack-xs); min-width: 0; padding-block-start: var(--space-inset-xs); }
+.ds-timeline__title { margin: 0; font: var(--text-body-md); letter-spacing: var(--text-body-md-letter-spacing); overflow-wrap: anywhere; }
+.ds-timeline__description { margin: 0; color: var(--color-foreground-neutral-subtle); font: var(--text-body-sm); letter-spacing: var(--text-body-sm-letter-spacing); }
+.ds-timeline__time { color: var(--color-foreground-neutral-subtle); font: var(--text-caption-md); letter-spacing: var(--text-caption-md-letter-spacing); }
+
+@media (forced-colors: active) { .ds-timeline__marker { border: var(--border-width-sm) solid CanvasText; } }

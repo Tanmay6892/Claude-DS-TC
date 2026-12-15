@@ -10,6 +10,8 @@
     "postinstall": "npm --prefix components install",
     "storybook": "npm --prefix components run storybook",
     "build-storybook": "npm --prefix components run build-storybook",
+    "prototype": "npm --prefix components run prototype",
+    "prototype:build": "npm --prefix components run build:prototype",
     "tokens:validate": "node scripts/validate.mjs",
     "tokens:build": "node scripts/build.mjs",
     "components:build": "npm --prefix components run build",

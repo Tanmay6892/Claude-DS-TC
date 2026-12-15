@@ -149,6 +149,92 @@ export class AlertVariantsExample {}
 
 **Tokens:** `border-width.sm`, `color.background.danger.subtle`, `color.background.info.subtle`, `color.background.success.subtle`, `color.background.surface.subtle`, `color.background.warning.subtle`, `color.border.danger.subtle`, `color.border.info.subtle`, `color.border.neutral.subtle`, `color.border.success.subtle`, `color.border.warning.subtle`, `color.foreground.danger.default`, `color.foreground.danger.emphasis`, `color.foreground.info.default`, `color.foreground.info.emphasis`, `color.foreground.neutral.default`, `color.foreground.neutral.subtle`, `color.foreground.success.default`, `color.foreground.success.emphasis`, `color.foreground.warning.default`, `color.foreground.warning.emphasis`, `icon-size.md`, `radius.md`, `space.inline.sm`, `space.inset.md`, `space.inset.xs`, `space.stack.xs`, `text.body.md`, `text.label.md`
 
+## App shell
+
+The frame of an app page: a sidebar, an app bar and the main region. The sidebar is expanded on desktop, an icon rail on tablet and a modal drawer on mobile, chosen from the breakpoint tokens at runtime.
+
+```ts
+import { HlmAppShellImports } from '@ds/helm/app-shell';   // imports: [HlmAppShellImports]
+```
+
+**Selector:** `hlm-app-shell and parts`
+
+**Parts, inputs and outputs**
+
+- `hlm-app-shell`: `collapsed / (collapsedChange)` boolean | undefined = undefined
+- `hlm-app-shell-sidebar`
+- `hlm-app-shell-header`
+- `hlm-app-shell-spacer`
+- `hlm-app-shell-main`: `fluid` boolean = false
+- `button[hlmAppShellTrigger]`
+- `BrnViewport`
+
+**Variants:** `expanded` (Desktop (breakpoint.xl and up): icons and labels); `rail` (Tablet (breakpoint.md to xl), or collapsed on desktop: icons only, labels kept for screen readers); `drawer` (Mobile (below breakpoint.md): off-canvas, opened by the trigger)
+
+**Rules for agents**
+
+- <hlm-app-shell #app="hlmAppShell"><hlm-app-shell-sidebar><nav hlmSidebarNav aria-label="Main">…</nav></hlm-app-shell-sidebar><hlm-app-shell-header><button hlmBtn variant="ghost" iconOnly hlmAppShellTrigger aria-label="Toggle navigation">…</button></hlm-app-shell-header><hlm-app-shell-main><router-outlet /></hlm-app-shell-main></hlm-app-shell>.
+- Use app.shell.mode() to change the trigger label or enable rail tooltips.
+- Responsive CSS elsewhere: :root[data-viewport="mobile"] .x { … }, never @media with px.
+
+**Keyboard:** Tab: Moves through the sidebar, app bar and page in order. Enter / Space: On the trigger: opens, collapses or expands the sidebar. Escape: Closes the drawer and returns focus to the trigger.
+
+**Example**
+
+```ts
+import { Component } from '@angular/core';
+import { HlmAppShellImports } from '@ds/helm/app-shell';
+import { HlmButtonImports } from '@ds/helm/button';
+import { HlmIcon, phChartBar, phGear, phHouse, phSidebarSimple, phUsers } from '@ds/helm/icon';
+import { HlmSidebarNavImports } from '@ds/helm/sidebar-nav';
+
+// The frame of an app page. The sidebar is expanded on desktop, an icon rail on tablet and a drawer on
+// mobile (resize the window); the trigger collapses, expands or opens it. Here the shell is boxed in a
+// frame so it fits the docs page; in an app it fills the viewport.
+@Component({
+  selector: 'app-shell-basic-example',
+  imports: [HlmAppShellImports, HlmSidebarNavImports, HlmButtonImports, HlmIcon],
+  styles: `
+    :host { display: block; width: 100%; }
+    .frame { width: calc(var(--size-search-width) * 2.5); max-width: 100%; height: calc(var(--size-search-width) * 1.25); overflow: auto; border: var(--border-width-sm) solid var(--color-border-neutral-subtle); border-radius: var(--radius-lg); }
+    .frame .ds-app-shell, .frame .ds-app-shell__sidebar { min-height: 100%; height: auto; }
+    .frame .ds-app-shell__main { padding: var(--space-inset-lg); }
+    h1 { margin: 0 0 var(--space-stack-sm); font: var(--text-heading-lg); }
+    p { margin: 0; color: var(--color-foreground-neutral-subtle); }
+  `,
+  template: `
+    <div class="frame">
+      <hlm-app-shell #app="hlmAppShell">
+        <hlm-app-shell-sidebar>
+          <nav hlmSidebarNav aria-label="Example">
+            <hlm-sidebar-nav-group>
+              <a hlmSidebarNavItem href="#app-shell" aria-current="page"><hlm-icon [icon]="i.home" /><span hlmSidebarNavLabel>Home</span></a>
+              <a hlmSidebarNavItem href="#app-shell"><hlm-icon [icon]="i.users" /><span hlmSidebarNavLabel>People</span></a>
+              <a hlmSidebarNavItem href="#app-shell"><hlm-icon [icon]="i.reports" /><span hlmSidebarNavLabel>Reports</span></a>
+              <a hlmSidebarNavItem href="#app-shell"><hlm-icon [icon]="i.settings" /><span hlmSidebarNavLabel>Settings</span></a>
+            </hlm-sidebar-nav-group>
+          </nav>
+        </hlm-app-shell-sidebar>
+        <hlm-app-shell-header>
+          <button hlmBtn variant="ghost" iconOnly hlmAppShellTrigger aria-label="Toggle navigation"><hlm-icon [icon]="i.toggle" /></button>
+          <hlm-app-shell-spacer />
+          <button hlmBtn variant="secondary" size="sm">Help</button>
+        </hlm-app-shell-header>
+        <hlm-app-shell-main>
+          <h1>Home</h1>
+          <p>Sidebar mode: {{ app.shell.mode() }}. Viewport: {{ app.shell.viewport() }}.</p>
+        </hlm-app-shell-main>
+      </hlm-app-shell>
+    </div>
+  `,
+})
+export class AppShellBasicExample {
+  protected readonly i = { home: phHouse, users: phUsers, reports: phChartBar, settings: phGear, toggle: phSidebarSimple };
+}
+```
+
+**Tokens:** `border-width.sm`, `color.background.overlay.default`, `color.background.surface.default`, `color.background.surface.raised`, `color.background.surface.subtle`, `color.border.neutral.subtle`, `color.foreground.neutral.default`, `motion.duration.200`, `motion.duration.250`, `motion.easing.enter`, `motion.easing.standard`, `shadow.elevation.lg`, `size.app-bar.height`, `size.page.max-width`, `size.sidebar.rail`, `size.sidebar.width`, `space.inline.sm`, `space.inset.lg`, `space.inset.md`, `space.inset.xl`, `space.stack.2xl`, `space.stack.xl`, `text.body.md`, `z-index.drawer`, `z-index.overlay`, `z-index.sticky`
+
 ## Avatar
 
 A picture of a person, team or organization, with initials or an icon when there is no image or it fails to load. Five sizes, circle or square, an optional presence status, and a stacked group with a +N overflow.
@@ -522,6 +608,63 @@ export class CheckboxBasicExample {}
 
 **Tokens:** `border-width.sm`, `color.background.disabled.default`, `color.background.neutral.emphasis`, `color.background.neutral.emphasis-active`, `color.background.neutral.emphasis-hover`, `color.background.primary.emphasis`, `color.background.primary.emphasis-active`, `color.background.primary.emphasis-hover`, `color.background.surface.default`, `color.border.danger.emphasis`, `color.border.neutral.disabled`, `color.border.neutral.emphasis`, `color.border.primary.emphasis`, `color.foreground.neutral.disabled`, `color.foreground.neutral.on-emphasis`, `focus.ring.spacer-color`, `focus.ring.spacer-width`, `focus.ring.width`, `icon-size.md`, `icon-size.sm`, `motion.duration.100`, `motion.duration.150`, `motion.easing.standard`, `radius.full`, `radius.sm`, `shadow.elevation.sm`, `size.switch.track-height`, `size.switch.track-width`, `space.inset.xs`
 
+## Description list
+
+Label and value pairs for a record's details, on a native <dl>. Stacked or inline, one or more columns, optional dividers; one column on mobile.
+
+```ts
+import { HlmDescriptionListImports } from '@ds/helm/description-list';   // imports: [HlmDescriptionListImports]
+```
+
+**Selector:** `dl[hlmDescriptionList] and parts`
+
+**Parts, inputs and outputs**
+
+- `dl[hlmDescriptionList]`: `layout` 'stacked' | 'inline' = 'stacked'; `columns` number = 1; `divided` boolean = false
+- `hlm-description-item`
+- `dt[hlmDescriptionTerm], dd[hlmDescriptionDetails]`
+
+**Variants:** `stacked` (Cards and record details); `inline` (Short summaries in side panels)
+
+**Rules for agents**
+
+- <dl hlmDescriptionList [columns]="2"><hlm-description-item><dt hlmDescriptionTerm>Email</dt><dd hlmDescriptionDetails>…</dd></hlm-description-item></dl>.
+- layout="inline" divided for short summaries.
+
+**Keyboard:** —: Not focusable.
+
+**Example**
+
+```ts
+import { Component } from '@angular/core';
+import { HlmBadgeImports } from '@ds/helm/badge';
+import { HlmDescriptionListImports } from '@ds/helm/description-list';
+
+// Stacked in two columns for a record's details, and inline (label beside value) for a short settings
+// summary. Missing values say "Not set" in subtle text instead of leaving a gap.
+@Component({
+  selector: 'description-list-basic-example',
+  imports: [HlmDescriptionListImports, HlmBadgeImports],
+  styles: `:host { display: grid; gap: var(--space-stack-xl); width: 100%; max-width: calc(var(--size-search-width) * 2); } .subtle { color: var(--color-foreground-neutral-subtle); }`,
+  template: `
+    <dl hlmDescriptionList [columns]="2">
+      <hlm-description-item><dt hlmDescriptionTerm>Full name</dt><dd hlmDescriptionDetails>Ananya Iyer</dd></hlm-description-item>
+      <hlm-description-item><dt hlmDescriptionTerm>Email</dt><dd hlmDescriptionDetails>ananya.iyer&#64;lumenlabs.io</dd></hlm-description-item>
+      <hlm-description-item><dt hlmDescriptionTerm>Team</dt><dd hlmDescriptionDetails>Product</dd></hlm-description-item>
+      <hlm-description-item><dt hlmDescriptionTerm>Phone</dt><dd hlmDescriptionDetails class="subtle">Not set</dd></hlm-description-item>
+    </dl>
+    <dl hlmDescriptionList layout="inline" divided>
+      <hlm-description-item><dt hlmDescriptionTerm>Two-factor</dt><dd hlmDescriptionDetails><span hlmBadge size="sm" variant="success">On</span></dd></hlm-description-item>
+      <hlm-description-item><dt hlmDescriptionTerm>Sign-in</dt><dd hlmDescriptionDetails>Email and password</dd></hlm-description-item>
+      <hlm-description-item><dt hlmDescriptionTerm>Last active</dt><dd hlmDescriptionDetails>2 hours ago</dd></hlm-description-item>
+    </dl>
+  `,
+})
+export class DescriptionListBasicExample {}
+```
+
+**Tokens:** `border-width.sm`, `color.border.neutral.subtle`, `color.foreground.neutral.default`, `color.foreground.neutral.subtle`, `space.inline.md`, `space.inline.xl`, `space.inline.xs`, `space.inset.sm`, `space.stack.lg`, `space.stack.xs`, `text.body.md`, `text.label.sm`
+
 ## Dialog
 
 A modal window that interrupts to ask for a decision or input. On @angular/cdk/dialog: focus trap, focus return, Escape and backdrop dismiss, scroll lock, aria-modal, and automatic labelling from its title and description. Includes an alert-dialog role for destructive confirmations and a service for opening from code.
@@ -708,6 +851,77 @@ export class DropdownMenuBasicExample {}
 
 **Tokens:** `border-width.sm`, `color.background.danger.ghost-active`, `color.background.danger.ghost-hover`, `color.background.neutral.ghost-hover`, `color.background.primary.ghost-active`, `color.background.primary.ghost-hover`, `color.background.surface.raised`, `color.border.neutral.subtle`, `color.foreground.danger.default`, `color.foreground.danger.default-active`, `color.foreground.danger.default-hover`, `color.foreground.neutral.default`, `color.foreground.neutral.disabled`, `color.foreground.neutral.subtle`, `color.foreground.primary.default`, `icon-size.md`, `icon-size.sm`, `motion.duration.100`, `motion.duration.150`, `motion.easing.enter`, `motion.easing.standard`, `opacity.100`, `radius.md`, `radius.sm`, `shadow.elevation.md`, `size.menu.min-width`, `space.inline.lg`, `space.inline.sm`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.stack.xs`, `text.body.md`, `text.caption.md`, `text.label.sm`
 
+## Empty state
+
+What a list, table or panel shows when it has nothing to display, and why: empty (nothing yet), no-results (filters hide everything) or error (it failed to load), each with a next step.
+
+```ts
+import { HlmEmptyStateImports } from '@ds/helm/empty-state';   // imports: [HlmEmptyStateImports]
+```
+
+**Selector:** `hlm-empty-state and parts`
+
+**Parts, inputs and outputs**
+
+- `hlm-empty-state`: `variant` 'empty' | 'no-results' | 'error' = 'empty'; `icon` IconDef | false | null = variant icon; `size` 'sm' | 'md' = 'md'; `role` 'auto' | 'status' | 'alert' | 'none' = 'auto'
+- `[hlmEmptyStateTitle]`
+- `[hlmEmptyStateDescription]`
+- `hlm-empty-state-actions`
+
+**Variants:** `empty` (Nothing has been created yet. Invite the first action); `no-results` (Search or filters hide everything. Offer to clear them); `error` (Loading failed. Say what happened and offer Try again)
+
+**Sizes:** `sm` —, `md` —
+
+**Rules for agents**
+
+- <hlm-empty-state variant="no-results"><h2 hlmEmptyStateTitle>…</h2><p hlmEmptyStateDescription>…</p><hlm-empty-state-actions><button hlmBtn variant="secondary">Clear filters</button></hlm-empty-state-actions></hlm-empty-state>.
+- error variant always has a Try again action.
+- size="sm" inside cards.
+
+**Keyboard:** Tab: Moves to the actions.
+
+**Example**
+
+```ts
+import { Component } from '@angular/core';
+import { HlmButtonImports } from '@ds/helm/button';
+import { HlmEmptyStateImports } from '@ds/helm/empty-state';
+import { HlmIcon, phArrowClockwise, phUserPlus, phUsersThree } from '@ds/helm/icon';
+
+// The three reasons a view can be empty, each with its own next step: start (empty), widen the search
+// (no-results) and retry (error).
+@Component({
+  selector: 'empty-state-variants-example',
+  imports: [HlmEmptyStateImports, HlmButtonImports, HlmIcon],
+  styles: `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--size-search-width), 1fr)); gap: var(--space-stack-md); width: 100%; }
+    .grid > * { border: var(--border-width-sm) solid var(--color-border-neutral-subtle); border-radius: var(--radius-lg); }`,
+  template: `
+    <div class="grid">
+      <hlm-empty-state variant="empty" [icon]="i.team" size="sm">
+        <h3 hlmEmptyStateTitle>Bring your team in</h3>
+        <p hlmEmptyStateDescription>Invite the people you work with and pick a role for each.</p>
+        <hlm-empty-state-actions><button hlmBtn size="sm"><hlm-icon [icon]="i.invite" /> Invite people</button></hlm-empty-state-actions>
+      </hlm-empty-state>
+      <hlm-empty-state variant="no-results" size="sm" role="none">
+        <h3 hlmEmptyStateTitle>No one matches “zed”</h3>
+        <p hlmEmptyStateDescription>Check the spelling or clear the filters to see everyone.</p>
+        <hlm-empty-state-actions><button hlmBtn variant="secondary" size="sm">Clear filters</button></hlm-empty-state-actions>
+      </hlm-empty-state>
+      <hlm-empty-state variant="error" size="sm" role="none">
+        <h3 hlmEmptyStateTitle>We couldn't load your people</h3>
+        <p hlmEmptyStateDescription>The server didn't respond. Your data is safe.</p>
+        <hlm-empty-state-actions><button hlmBtn variant="secondary" size="sm"><hlm-icon [icon]="i.retry" /> Try again</button></hlm-empty-state-actions>
+      </hlm-empty-state>
+    </div>
+  `,
+})
+export class EmptyStateVariantsExample {
+  protected readonly i = { team: phUsersThree, invite: phUserPlus, retry: phArrowClockwise };
+}
+```
+
+**Tokens:** `color.background.danger.subtle`, `color.background.surface.subtle`, `color.foreground.danger.default`, `color.foreground.neutral.default`, `color.foreground.neutral.subtle`, `icon-size.lg`, `icon-size.md`, `radius.full`, `size.avatar.lg`, `size.avatar.md`, `size.empty-state.max-width`, `space.inline.sm`, `space.inset.lg`, `space.inset.md`, `space.stack.2xl`, `space.stack.sm`, `space.stack.xl`, `space.stack.xs`, `text.body.md`, `text.body.sm`, `text.heading.md`
+
 ## Field
 
 Wraps any form control with a label, help text and an error message, and wires them up for assistive tech: label for/id (or aria-labelledby for groups), aria-describedby, aria-invalid and aria-required. Error visibility follows Angular forms state.
@@ -774,6 +988,95 @@ export class FieldBasicExample {}
 ```
 
 **Tokens:** `color.foreground.danger.default`, `color.foreground.neutral.default`, `color.foreground.neutral.disabled`, `color.foreground.neutral.subtle`, `icon-size.sm`, `space.inline.sm`, `space.inline.xs`, `space.inset.xs`, `space.stack.xs`, `text.body.md`, `text.caption.md`, `text.label.md`
+
+## Filter bar
+
+The toolbar above a list or table: a search field, filter buttons that open checkbox menus, a live result summary with Clear filters, and a selection bar for bulk actions.
+
+```ts
+import { HlmFilterBarImports } from '@ds/helm/filter-bar';   // imports: [HlmFilterBarImports]
+```
+
+**Selector:** `hlm-filter-bar and parts`
+
+**Parts, inputs and outputs**
+
+- `hlm-filter-bar`
+- `hlm-filter-search`: `query / (queryChange)` string = ''; `label` string = required; `placeholder` string = 'Search'; `clearLabel` string = 'Clear search'; `shortcut` string = '/'
+- `button[hlmFilterTrigger]`: `count` number = 0
+- `hlm-filter-bar-end`
+- `[hlmFilterBarSummary]`
+- `hlm-filter-bar-selection`
+
+**Variants:** `filter` (Default: search, filters and summary); `selection` (While rows are selected: count, bulk actions, Clear selection)
+
+**Rules for agents**
+
+- <hlm-filter-bar aria-label="Filter people"><hlm-filter-search label="Search people" [(query)]="q" />…</hlm-filter-bar>.
+- Filter: <button hlmBtn variant="secondary" size="sm" hlmFilterTrigger [count]="roles().size" [hlmDropdownMenuTrigger]="menu">Role <hlm-icon [icon]="phCaretDownBold" /></button> with hlmDropdownMenuCheckbox items.
+- @if (selected().size) { <hlm-filter-bar-selection aria-label="Bulk actions">…</hlm-filter-bar-selection> } @else { <hlm-filter-bar>… }.
+
+**Keyboard:** /: Focuses the search from anywhere outside a text field. Escape: In the search: clears the query. Enter / Space: On a filter: opens its menu (then Dropdown Menu keys).
+
+**Example**
+
+```ts
+import { Component, computed, signal } from '@angular/core';
+import { HlmButtonImports } from '@ds/helm/button';
+import { HlmDropdownMenuImports } from '@ds/helm/dropdown-menu';
+import { HlmFilterBarImports } from '@ds/helm/filter-bar';
+import { HlmIcon, phCaretDownBold } from '@ds/helm/icon';
+
+const PEOPLE = [
+  { name: 'Asha Rao', role: 'Admin' }, { name: 'Ravi Menon', role: 'Member' }, { name: 'Mei Tan', role: 'Viewer' },
+  { name: 'Sara Lindqvist', role: 'Member' }, { name: 'Daniel Okafor', role: 'Manager' },
+];
+const ROLES = ['Admin', 'Manager', 'Member', 'Viewer'];
+
+// Search, one filter (a Dropdown Menu of checkbox items) and a live result summary with Clear filters.
+// Escape clears the search; "/" focuses it from anywhere on the page.
+@Component({
+  selector: 'filter-bar-basic-example',
+  imports: [HlmFilterBarImports, HlmButtonImports, HlmDropdownMenuImports, HlmIcon],
+  styles: `:host { display: grid; gap: var(--space-stack-md); width: 100%; } ul { margin: 0; padding-inline-start: var(--space-inset-lg); }`,
+  template: `
+    <hlm-filter-bar aria-label="Filter people">
+      <hlm-filter-search label="Search people" placeholder="Search by name" [(query)]="query" />
+      <button hlmBtn variant="secondary" size="sm" hlmFilterTrigger [count]="roles().size" [hlmDropdownMenuTrigger]="menu">
+        Role <hlm-icon [icon]="caret" />
+      </button>
+      <ng-template #menu>
+        <hlm-dropdown-menu>
+          <hlm-dropdown-menu-group>
+            <hlm-dropdown-menu-label inset>Role</hlm-dropdown-menu-label>
+            @for (r of allRoles; track r) {
+              <button hlmDropdownMenuCheckbox [checked]="roles().has(r)" (triggered)="toggle(r)"><hlm-dropdown-menu-checkbox-indicator /> {{ r }}</button>
+            }
+          </hlm-dropdown-menu-group>
+        </hlm-dropdown-menu>
+      </ng-template>
+      <hlm-filter-bar-end>
+        <span hlmFilterBarSummary>{{ rows().length }} of {{ people.length }} people</span>
+        @if (query() || roles().size) { <button hlmBtn variant="ghost" size="sm" (click)="clear()">Clear filters</button> }
+      </hlm-filter-bar-end>
+    </hlm-filter-bar>
+    <ul>@for (p of rows(); track p.name) { <li>{{ p.name }}, {{ p.role }}</li> } @empty { <li>No one matches.</li> }</ul>
+  `,
+})
+export class FilterBarBasicExample {
+  protected readonly caret = phCaretDownBold;
+  protected readonly people = PEOPLE;
+  protected readonly allRoles = ROLES;
+  protected readonly query = signal('');
+  protected readonly roles = signal(new Set<string>());
+  protected readonly rows = computed(() => PEOPLE.filter((p) =>
+    p.name.toLowerCase().includes(this.query().toLowerCase()) && (!this.roles().size || this.roles().has(p.role))));
+  protected toggle(r: string) { this.roles.update((s) => { const n = new Set(s); n.has(r) ? n.delete(r) : n.add(r); return n; }); }
+  protected clear() { this.query.set(''); this.roles.set(new Set()); }
+}
+```
+
+**Tokens:** `border-width.sm`, `color.background.primary.emphasis`, `color.background.primary.subtle`, `color.border.primary.emphasis`, `color.border.primary.subtle`, `color.foreground.neutral.default`, `color.foreground.neutral.on-emphasis`, `color.foreground.neutral.subtle`, `icon-size.md`, `radius.full`, `radius.md`, `size.badge.sm`, `size.control.md`, `size.control.sm`, `size.search.width`, `space.inline.sm`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.stack.sm`, `text.body.sm`, `text.caption.md`, `text.label.sm`
 
 ## Icon
 
@@ -894,6 +1197,67 @@ export class InputTypesExample {}
 ```
 
 **Tokens:** `border-width.sm`, `color.background.disabled.default`, `color.background.surface.default`, `color.background.surface.recessed`, `color.border.danger.emphasis`, `color.border.neutral.default`, `color.border.neutral.default-hover`, `color.border.neutral.disabled`, `color.border.neutral.subtle`, `color.border.primary.emphasis`, `color.foreground.neutral.default`, `color.foreground.neutral.disabled`, `color.foreground.neutral.subtle`, `focus.ring.spacer-color`, `focus.ring.spacer-width`, `focus.ring.width`, `motion.duration.100`, `motion.easing.standard`, `radius.md`, `size.control.lg`, `size.control.md`, `size.control.sm`, `space.inset.md`, `space.inset.sm`, `text.body.lg`, `text.body.md`, `text.body.sm`
+
+## Page header
+
+The top of a page: optional breadcrumb, leading avatar or icon, the page's h1, a description, a row of meta and the page actions. Actions move under the title on mobile.
+
+```ts
+import { HlmPageHeaderImports } from '@ds/helm/page-header';   // imports: [HlmPageHeaderImports]
+```
+
+**Selector:** `hlm-page-header and parts`
+
+**Parts, inputs and outputs**
+
+- `hlm-page-header`
+- `[hlmPageHeaderTitle]`
+- `[hlmPageHeaderDescription]`
+- `hlm-page-header-meta`
+- `hlm-page-header-media`
+- `hlm-page-header-actions`
+
+**Variants:** `list` (Collection pages: title, description, actions); `record` (One record: breadcrumb, avatar, meta and actions)
+
+**Rules for agents**
+
+- <hlm-page-header><h1 hlmPageHeaderTitle>Users</h1><p hlmPageHeaderDescription>…</p><hlm-page-header-actions>…</hlm-page-header-actions></hlm-page-header>.
+- Breadcrumb goes first inside hlm-page-header as <nav hlmBreadcrumb>.
+- One variant="primary" button at most in the actions.
+
+**Keyboard:** Tab: Moves through the breadcrumb links and the actions.
+
+**Example**
+
+```ts
+import { Component } from '@angular/core';
+import { HlmButtonImports } from '@ds/helm/button';
+import { HlmIcon, phDownloadSimple, phUserPlus } from '@ds/helm/icon';
+import { HlmPageHeaderImports } from '@ds/helm/page-header';
+
+// A list page: title (the page's h1), one sentence on what the page is for, and the page actions:
+// one primary, the rest secondary.
+@Component({
+  selector: 'page-header-basic-example',
+  imports: [HlmPageHeaderImports, HlmButtonImports, HlmIcon],
+  styles: `:host { display: block; width: 100%; }`,
+  template: `
+    <hlm-page-header>
+      <h1 hlmPageHeaderTitle>Users</h1>
+      <p hlmPageHeaderDescription>Manage who can access Lumen Labs and what they can do.</p>
+      <hlm-page-header-actions>
+        <button hlmBtn variant="secondary"><hlm-icon [icon]="i.export" /> Export</button>
+        <button hlmBtn><hlm-icon [icon]="i.invite" /> Invite people</button>
+      </hlm-page-header-actions>
+    </hlm-page-header>
+  `,
+})
+export class PageHeaderBasicExample {
+  protected readonly i = { export: phDownloadSimple, invite: phUserPlus };
+}
+```
+
+**Tokens:** `color.foreground.neutral.default`, `color.foreground.neutral.subtle`, `space.inline.lg`, `space.inline.md`, `space.inline.sm`, `space.stack.md`, `space.stack.xl`, `space.stack.xs`, `text.body.md`, `text.body.sm`, `text.heading.xl`
 
 ## Pagination
 
@@ -1206,6 +1570,86 @@ export class SelectBasicExample {
 ```
 
 **Tokens:** `border-width.sm`, `color.background.primary.ghost-active`, `color.background.primary.ghost-hover`, `color.background.surface.raised`, `color.border.neutral.subtle`, `color.foreground.neutral.default`, `color.foreground.neutral.disabled`, `color.foreground.neutral.subtle`, `color.foreground.primary.default`, `icon-size.md`, `motion.duration.150`, `motion.easing.enter`, `motion.easing.standard`, `radius.md`, `radius.sm`, `shadow.elevation.md`, `size.listbox.max-height`, `space.inline.sm`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `text.body.md`
+
+## Sidebar nav
+
+The app's primary navigation: native links in labelled groups, with the current page marked by aria-current. Collapses to an icon rail inside the app shell.
+
+```ts
+import { HlmSidebarNavImports } from '@ds/helm/sidebar-nav';   // imports: [HlmSidebarNavImports]
+```
+
+**Selector:** `nav[hlmSidebarNav] and parts`
+
+**Parts, inputs and outputs**
+
+- `nav[hlmSidebarNav]`
+- `hlm-sidebar-nav-header, hlm-sidebar-nav-footer`
+- `hlm-sidebar-nav-group`: `label` string = ''
+- `a[hlmSidebarNavItem]`
+- `[hlmSidebarNavLabel]`
+- `[hlmSidebarNavMeta]`
+
+**Variants:** `expanded` (Default: icons and labels); `rail` (Inside any element with data-sidebar="rail" (the app shell on tablet): icons only, centred)
+
+**Rules for agents**
+
+- <a hlmSidebarNavItem routerLink="/users" routerLinkActive ariaCurrentWhenActive="page"><hlm-icon [icon]="phUsers" /><span hlmSidebarNavLabel>Users</span></a>.
+- Wrap links in <hlm-sidebar-nav-group label="People">.
+- In rail mode add hlmTooltipTrigger with tooltipSide="right" and [tooltipDisabled] when not a rail.
+
+**Keyboard:** Tab: Moves through the links. Enter: Follows a link.
+
+**Example**
+
+```ts
+import { Component, signal } from '@angular/core';
+import { HlmAvatarImports } from '@ds/helm/avatar';
+import { HlmIcon, phClockCounterClockwise, phGear, phShieldCheck, phUsers } from '@ds/helm/icon';
+import { HlmSidebarNavImports } from '@ds/helm/sidebar-nav';
+
+// Links in named groups. The current page carries aria-current="page" (routerLinkActive's
+// ariaCurrentWhenActive="page" in an app), which is also what styles it. Meta holds a count.
+@Component({
+  selector: 'sidebar-nav-basic-example',
+  imports: [HlmSidebarNavImports, HlmIcon, HlmAvatarImports],
+  styles: `.box { width: var(--size-sidebar-width); background: var(--color-background-surface-subtle); border-radius: var(--radius-lg); }
+    .brand { font: var(--text-heading-sm); } .count { color: var(--color-foreground-neutral-subtle); font: var(--text-caption-md); }`,
+  template: `
+    <div class="box">
+      <nav hlmSidebarNav aria-label="Main">
+        <hlm-sidebar-nav-header>
+          <hlm-avatar name="Lumen Labs" shape="square" size="sm" decorative /><span hlmSidebarNavLabel class="brand">Lumen Labs</span>
+        </hlm-sidebar-nav-header>
+        <hlm-sidebar-nav-group label="People">
+          @for (l of links; track l.id) {
+            <a hlmSidebarNavItem href="#sidebar-nav" [attr.aria-current]="current() === l.id ? 'page' : null" (click)="$event.preventDefault(); current.set(l.id)">
+              <hlm-icon [icon]="l.icon" /><span hlmSidebarNavLabel>{{ l.label }}</span>
+              @if (l.count) { <span hlmSidebarNavMeta class="count">{{ l.count }}</span> }
+            </a>
+          }
+        </hlm-sidebar-nav-group>
+        <hlm-sidebar-nav-group label="Workspace">
+          <a hlmSidebarNavItem href="#sidebar-nav" [attr.aria-current]="current() === 'audit' ? 'page' : null" (click)="$event.preventDefault(); current.set('audit')">
+            <hlm-icon [icon]="audit" /><span hlmSidebarNavLabel>Audit log</span>
+          </a>
+          <a hlmSidebarNavItem href="#sidebar-nav" [attr.aria-current]="current() === 'settings' ? 'page' : null" (click)="$event.preventDefault(); current.set('settings')">
+            <hlm-icon [icon]="settings" /><span hlmSidebarNavLabel>Settings</span>
+          </a>
+        </hlm-sidebar-nav-group>
+      </nav>
+    </div>
+  `,
+})
+export class SidebarNavBasicExample {
+  protected readonly current = signal('users');
+  protected readonly links = [{ id: 'users', label: 'Users', icon: phUsers, count: 42 }, { id: 'roles', label: 'Roles', icon: phShieldCheck, count: 0 }];
+  protected readonly audit = phClockCounterClockwise;
+  protected readonly settings = phGear;
+}
+```
+
+**Tokens:** `border-width.md`, `border-width.sm`, `color.background.neutral.ghost-active`, `color.background.neutral.ghost-hover`, `color.background.surface.default`, `color.border.primary.emphasis`, `color.foreground.neutral.default`, `color.foreground.neutral.subtle`, `color.foreground.primary.default`, `focus.ring.spacer-color`, `focus.ring.spacer-width`, `focus.ring.width`, `icon-size.md`, `motion.duration.100`, `motion.easing.standard`, `radius.md`, `shadow.elevation.sm`, `size.control.md`, `space.inline.sm`, `space.inset.md`, `space.inset.sm`, `space.inset.xs`, `space.stack.lg`, `space.stack.xs`, `text.body.md`, `text.caption.md`, `text.label.md`
 
 ## Skeleton
 
@@ -1527,6 +1971,78 @@ export class TextareaBasicExample {
 ```
 
 **Tokens:** `border-width.sm`, `color.background.disabled.default`, `color.background.surface.default`, `color.background.surface.recessed`, `color.border.danger.emphasis`, `color.border.neutral.default`, `color.border.neutral.default-hover`, `color.border.neutral.disabled`, `color.border.neutral.subtle`, `color.border.primary.emphasis`, `color.foreground.neutral.default`, `color.foreground.neutral.disabled`, `color.foreground.neutral.subtle`, `focus.ring.spacer-color`, `focus.ring.spacer-width`, `focus.ring.width`, `motion.duration.100`, `motion.easing.standard`, `radius.md`, `size.control.lg`, `size.control.md`, `size.control.sm`, `space.inset.md`, `space.inset.sm`, `text.body.lg`, `text.body.md`, `text.body.sm`
+
+## Timeline
+
+A vertical list of events in time order, for activity, history and audit trails: a marker per event (icon or dot, tinted by intent), a connecting line, title, description and time.
+
+```ts
+import { HlmTimelineImports } from '@ds/helm/timeline';   // imports: [HlmTimelineImports]
+```
+
+**Selector:** `ol[hlmTimeline] and parts`
+
+**Parts, inputs and outputs**
+
+- `ol[hlmTimeline]`
+- `li[hlmTimelineItem]`: `icon` IconDef | null = null; `variant` 'neutral' | 'info' | 'success' | 'warning' | 'danger' = 'neutral'
+- `[hlmTimelineTitle], [hlmTimelineDescription], time[hlmTimelineTime]`
+
+**Variants:** `neutral` (Routine events: sign-ins, edits); `info / success / warning / danger` (Changes worth noticing: role changes, joined, failures, deactivation)
+
+**Rules for agents**
+
+- <ol hlmTimeline aria-label="Activity"><li hlmTimelineItem [icon]="phSignIn"><p hlmTimelineTitle>…</p><time hlmTimelineTime datetime="…">…</time></li></ol>.
+- variant="danger" only for destructive or failed events.
+
+**Keyboard:** —: Not focusable; links inside are.
+
+**Example**
+
+```ts
+import { Component } from '@angular/core';
+import { phKey, phSignIn, phUserGear, phUserPlus } from '@ds/helm/icon';
+import { HlmTimelineImports } from '@ds/helm/timeline';
+
+// An activity history. Each event has a marker (icon or dot, tinted by variant), a title, an optional
+// description and a <time> with a machine-readable datetime.
+@Component({
+  selector: 'timeline-basic-example',
+  imports: [HlmTimelineImports],
+  styles: `:host { display: block; width: 100%; max-width: calc(var(--size-search-width) * 1.5); }`,
+  template: `
+    <ol hlmTimeline aria-label="Recent activity">
+      <li hlmTimelineItem [icon]="i.signIn">
+        <p hlmTimelineTitle>Signed in from Chrome on macOS</p>
+        <p hlmTimelineDescription>Bengaluru, India</p>
+        <time hlmTimelineTime datetime="2026-12-15T09:12">Today, 09:12</time>
+      </li>
+      <li hlmTimelineItem [icon]="i.role" variant="info">
+        <p hlmTimelineTitle>Role changed to Manager</p>
+        <p hlmTimelineDescription>From Member · by Riya Kapoor</p>
+        <time hlmTimelineTime datetime="2026-12-10T16:40">10 Dec 2026, 16:40</time>
+      </li>
+      <li hlmTimelineItem [icon]="i.mfa" variant="success">
+        <p hlmTimelineTitle>Turned on two-factor authentication</p>
+        <time hlmTimelineTime datetime="2026-11-02T11:05">2 Nov 2026, 11:05</time>
+      </li>
+      <li hlmTimelineItem [icon]="i.joined" variant="success">
+        <p hlmTimelineTitle>Joined Lumen Labs</p>
+        <time hlmTimelineTime datetime="2026-11-02T10:58">2 Nov 2026, 10:58</time>
+      </li>
+      <li hlmTimelineItem>
+        <p hlmTimelineTitle>Invitation sent</p>
+        <time hlmTimelineTime datetime="2026-11-01T18:20">1 Nov 2026, 18:20</time>
+      </li>
+    </ol>
+  `,
+})
+export class TimelineBasicExample {
+  protected readonly i = { signIn: phSignIn, role: phUserGear, mfa: phKey, joined: phUserPlus };
+}
+```
+
+**Tokens:** `border-width.sm`, `color.background.danger.subtle`, `color.background.info.subtle`, `color.background.success.subtle`, `color.background.surface.subtle`, `color.background.warning.subtle`, `color.border.neutral.subtle`, `color.foreground.danger.default`, `color.foreground.info.default`, `color.foreground.neutral.default`, `color.foreground.neutral.subtle`, `color.foreground.success.default`, `color.foreground.warning.default`, `icon-size.sm`, `radius.full`, `size.avatar.sm`, `space.inline.md`, `space.inset.xs`, `space.stack.lg`, `space.stack.xs`, `text.body.md`, `text.body.sm`, `text.caption.md`
 
 ## Toast
 

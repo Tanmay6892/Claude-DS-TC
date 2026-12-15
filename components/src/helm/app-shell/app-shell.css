@@ -1,0 +1,84 @@
+/* App shell. Semantic tokens only. Modes come from data-sidebar (brain): expanded, rail, drawer. */
+.ds-app-shell {
+  --_sidebar: var(--size-sidebar-width);
+  display: grid;
+  grid-template-columns: var(--_sidebar) minmax(0, 1fr);
+  min-height: 100dvh;
+  background-color: var(--color-background-surface-default);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+}
+.ds-app-shell[data-sidebar="rail"] { --_sidebar: var(--size-sidebar-rail); }
+.ds-app-shell[data-sidebar="drawer"] { grid-template-columns: minmax(0, 1fr); }
+
+.ds-app-shell__sidebar {
+  box-sizing: border-box;
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden auto;
+  border-inline-end: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  background-color: var(--color-background-surface-subtle);
+  transition: width var(--motion-duration-200) var(--motion-easing-standard);
+}
+.ds-app-shell[data-sidebar="drawer"] > .ds-app-shell__sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--z-index-drawer);
+  width: var(--size-sidebar-width);
+  max-width: 100%;
+  border-inline-end: 0;
+  background-color: var(--color-background-surface-raised);
+  box-shadow: var(--shadow-elevation-lg);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform var(--motion-duration-250) var(--motion-easing-enter), visibility 0s linear var(--motion-duration-250);
+}
+[dir="rtl"] .ds-app-shell[data-sidebar="drawer"] > .ds-app-shell__sidebar { transform: translateX(100%); }
+.ds-app-shell[data-drawer-open] > .ds-app-shell__sidebar { transform: none; visibility: visible; transition: transform var(--motion-duration-250) var(--motion-easing-enter); }
+
+.ds-app-shell__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-overlay);
+  background-color: var(--color-background-overlay-default);
+}
+
+.ds-app-shell__frame { display: flex; flex-direction: column; min-width: 0; }
+
+.ds-app-shell__header {
+  box-sizing: border-box;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-index-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline-sm);
+  height: var(--size-app-bar-height);
+  padding-inline: var(--space-inset-md);
+  border-block-end: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  background-color: var(--color-background-surface-default);
+}
+.ds-app-shell__spacer { flex: 1 1 auto; }
+
+.ds-app-shell__main {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: var(--size-page-max-width);
+  margin-inline: auto;
+  padding: var(--space-inset-xl) var(--space-inset-xl) var(--space-stack-2xl);
+  outline: none;
+}
+.ds-app-shell__main[data-fluid] { max-width: none; }
+.ds-app-shell[data-viewport="mobile"] .ds-app-shell__main { padding: var(--space-inset-lg) var(--space-inset-md) var(--space-stack-xl); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-app-shell__sidebar, .ds-app-shell[data-sidebar="drawer"] > .ds-app-shell__sidebar { transition: none; }
+}
+@media (forced-colors: active) { .ds-app-shell__sidebar { border-inline-end-color: CanvasText; } }

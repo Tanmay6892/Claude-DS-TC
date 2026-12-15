@@ -1,0 +1,105 @@
+@if (store.state() === 'loading') {
+  <div aria-busy="true" class="um-access">
+    <span class="ds-visually-hidden" role="status">Loading access settings</span>
+    <hlm-skeleton class="um-skel-heading" />
+    <hlm-skeleton variant="rect" class="um-skel-block" />
+    <hlm-skeleton variant="rect" class="um-skel-block" />
+  </div>
+} @else if (store.state() === 'error') {
+  <hlm-empty-state variant="error">
+    <h1 hlmEmptyStateTitle>We couldn't load access settings</h1>
+    <p hlmEmptyStateDescription>The server didn't respond. Check your connection and try again.</p>
+    <hlm-empty-state-actions><button hlmBtn variant="secondary" (click)="store.retry()">Try again</button></hlm-empty-state-actions>
+  </hlm-empty-state>
+} @else if (user(); as u) {
+  <hlm-page-header>
+    <nav hlmBreadcrumb>
+      <ol hlmBreadcrumbList>
+        <li hlmBreadcrumbItem><a hlmBreadcrumbLink routerLink="/users">Users</a></li>
+        <li hlmBreadcrumbSeparator></li>
+        <li hlmBreadcrumbItem><a hlmBreadcrumbLink [routerLink]="['/users', u.id]">{{ u.name }}</a></li>
+        <li hlmBreadcrumbSeparator></li>
+        <li hlmBreadcrumbItem><span hlmBreadcrumbPage>Role and permissions</span></li>
+      </ol>
+    </nav>
+    <h1 hlmPageHeaderTitle>Role and permissions</h1>
+    <p hlmPageHeaderDescription>Choose what {{ u.name }} can see and do in {{ workspace }}.</p>
+  </hlm-page-header>
+
+  @if (u.role === 'owner') {
+    <hlm-alert variant="info" role="none">
+      <h2 hlmAlertTitle>Owners have every permission</h2>
+      <p hlmAlertDescription>To change {{ firstName() }}'s access, first transfer ownership of the workspace to someone else.</p>
+    </hlm-alert>
+  } @else {
+    <form class="um-access" (ngSubmit)="save()">
+      <section hlmCard aria-labelledby="um-role-title">
+        <hlm-card-header>
+          <h2 hlmCardTitle id="um-role-title">Role</h2>
+          <p hlmCardDescription>A role sets the default permissions. Changing it replaces any custom permissions below.</p>
+        </hlm-card-header>
+        <hlm-card-content>
+          <hlm-field>
+            <label hlmLabel class="ds-visually-hidden">Role</label>
+            <hlm-radio-group class="um-role-options" [ngModel]="role()" (ngModelChange)="pickRole($event)" name="role">
+              @for (r of roles; track r.id) {
+                <hlm-radio [value]="r.id">
+                  <span class="um-role-option">
+                    <span class="um-role-option__name">{{ r.name }}</span>
+                    <span class="um-role-option__desc">{{ r.description }}</span>
+                  </span>
+                </hlm-radio>
+              }
+            </hlm-radio-group>
+          </hlm-field>
+        </hlm-card-content>
+      </section>
+
+      <section hlmCard aria-labelledby="um-perms-title">
+        <hlm-card-header>
+          <h2 hlmCardTitle id="um-perms-title">Permissions @if (custom()) { <span hlmBadge size="sm" variant="warning" class="um-inline-badge">Customised</span> }</h2>
+          <p hlmCardDescription>Fine-tune what this person can do. Changes from the role's defaults are marked.</p>
+          @if (custom()) {
+            <hlm-card-action><button hlmBtn variant="ghost" size="sm" (click)="resetToRole()"><hlm-icon [icon]="resetIcon" /> Reset to role defaults</button></hlm-card-action>
+          }
+        </hlm-card-header>
+        <hlm-card-content>
+          <hlm-accordion type="multiple" variant="contained" [(value)]="open">
+            @for (g of groups; track g.id) {
+              <hlm-accordion-item [value]="g.id">
+                <h3 hlmAccordionHeading>
+                  <button hlmAccordionTrigger>
+                    <span class="um-group-trigger">{{ g.name }} <span class="um-subtle">{{ countIn(g) }} of {{ g.permissions.length }}</span></span>
+                  </button>
+                </h3>
+                <hlm-accordion-content>
+                  <div class="um-perm-list">
+                    @for (p of g.permissions; track p.id) {
+                      <hlm-field orientation="horizontal" class="um-perm">
+                        <input type="checkbox" hlmSwitch [name]="p.id" [ngModel]="granted().has(p.id)" (ngModelChange)="toggle(p.id, $event)" />
+                        <label hlmLabel>{{ p.name }}@if (!isDefault(p.id)) { <span hlmBadge size="sm" variant="warning" class="um-inline-badge">Changed</span> }</label>
+                        <hlm-hint>{{ p.description }}</hlm-hint>
+                      </hlm-field>
+                    }
+                  </div>
+                </hlm-accordion-content>
+              </hlm-accordion-item>
+            }
+          </hlm-accordion>
+        </hlm-card-content>
+      </section>
+
+      <div class="um-savebar" [attr.data-dirty]="dirty() ? '' : null">
+        <span class="um-savebar__status" role="status">{{ dirty() ? 'You have unsaved changes' : 'No changes yet' }}</span>
+        <a hlmBtn variant="secondary" [routerLink]="['/users', u.id]">Cancel</a>
+        <button hlmBtn type="submit" [disabled]="!dirty()" [loading]="saving()" loadingLabel="Saving">Save changes</button>
+      </div>
+    </form>
+  }
+} @else {
+  <hlm-empty-state variant="error" role="none">
+    <h1 hlmEmptyStateTitle>This person isn't in {{ workspace }}</h1>
+    <p hlmEmptyStateDescription>They may have been deleted, or the link is out of date.</p>
+    <hlm-empty-state-actions><a hlmBtn variant="secondary" routerLink="/users">Back to users</a></hlm-empty-state-actions>
+  </hlm-empty-state>
+}

@@ -5,6 +5,7 @@ import { AccordionMultipleExample } from './examples/accordion/multiple';
 import { AlertVariantsExample } from './examples/alert/variants';
 import { AlertActionsExample } from './examples/alert/actions';
 import { AlertLiveExample } from './examples/alert/live';
+import { AppShellBasicExample } from './examples/app-shell/basic';
 import { AvatarBasicExample } from './examples/avatar/basic';
 import { AvatarSizesExample } from './examples/avatar/sizes';
 import { AvatarGroupExample } from './examples/avatar/group';
@@ -26,6 +27,7 @@ import { CardVariantsExample } from './examples/card/variants';
 import { CardLinkExample } from './examples/card/link';
 import { CheckboxBasicExample } from './examples/checkbox/basic';
 import { CheckboxSelectAllExample } from './examples/checkbox/select-all';
+import { DescriptionListBasicExample } from './examples/description-list/basic';
 import { DialogFormExample } from './examples/dialog/form';
 import { DialogAlertExample } from './examples/dialog/alert-dialog';
 import { DialogSizesExample } from './examples/dialog/sizes';
@@ -38,8 +40,11 @@ import { DropdownMenuRadioExample } from './examples/dropdown-menu/radio-items';
 import { DropdownMenuSubmenuExample } from './examples/dropdown-menu/submenu';
 import { DropdownMenuEventsExample } from './examples/dropdown-menu/events';
 import { DropdownMenuPlacementExample } from './examples/dropdown-menu/placement';
+import { EmptyStateVariantsExample } from './examples/empty-state/variants';
 import { FieldBasicExample } from './examples/field/basic';
 import { FieldValidationExample } from './examples/field/validation';
+import { FilterBarBasicExample } from './examples/filter-bar/basic';
+import { FilterBarSelectionExample } from './examples/filter-bar/selection';
 import { IconWeightsExample } from './examples/icon/weights';
 import { IconSizesExample } from './examples/icon/sizes';
 import { IconAccessibilityExample } from './examples/icon/accessibility';
@@ -48,6 +53,8 @@ import { InputTypesExample } from './examples/input/types';
 import { InputSizesExample } from './examples/input/sizes';
 import { InputStatesExample } from './examples/input/states';
 import { InputNgModelExample } from './examples/input/ngmodel';
+import { PageHeaderBasicExample } from './examples/page-header/basic';
+import { PageHeaderRecordExample } from './examples/page-header/record';
 import { PaginationBasicExample } from './examples/pagination/basic';
 import { PaginationCompactExample } from './examples/pagination/compact';
 import { PopoverBasicExample } from './examples/popover/basic';
@@ -60,6 +67,8 @@ import { RadioGroupBasicExample } from './examples/radio-group/basic';
 import { RadioGroupHorizontalExample } from './examples/radio-group/horizontal';
 import { SelectBasicExample } from './examples/select/basic';
 import { SelectStatesExample } from './examples/select/states';
+import { SidebarNavBasicExample } from './examples/sidebar-nav/basic';
+import { SidebarNavRailExample } from './examples/sidebar-nav/rail';
 import { SkeletonShapesExample } from './examples/skeleton/shapes';
 import { SkeletonLoadingExample } from './examples/skeleton/loading';
 import { SwitchBasicExample } from './examples/switch/basic';
@@ -72,6 +81,7 @@ import { TabsContainedExample } from './examples/tabs/contained';
 import { TabsVerticalExample } from './examples/tabs/vertical';
 import { TextareaBasicExample } from './examples/textarea/basic';
 import { TextareaStatesExample } from './examples/textarea/states';
+import { TimelineBasicExample } from './examples/timeline/basic';
 import { ToastSetupExample } from './examples/toast/setup';
 import { ToastVariantsExample } from './examples/toast/variants';
 import { ToastActionExample } from './examples/toast/action';
@@ -86,6 +96,7 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'alert-variants': AlertVariantsExample,
   'alert-actions': AlertActionsExample,
   'alert-live': AlertLiveExample,
+  'app-shell-basic': AppShellBasicExample,
   'avatar-basic': AvatarBasicExample,
   'avatar-sizes': AvatarSizesExample,
   'avatar-group': AvatarGroupExample,
@@ -107,6 +118,7 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'card-link': CardLinkExample,
   'checkbox-basic': CheckboxBasicExample,
   'checkbox-select-all': CheckboxSelectAllExample,
+  'description-list-basic': DescriptionListBasicExample,
   'dialog-form': DialogFormExample,
   'dialog-alert': DialogAlertExample,
   'dialog-sizes': DialogSizesExample,
@@ -119,8 +131,11 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'menu-submenu': DropdownMenuSubmenuExample,
   'menu-events': DropdownMenuEventsExample,
   'menu-placement': DropdownMenuPlacementExample,
+  'empty-state-variants': EmptyStateVariantsExample,
   'field-basic': FieldBasicExample,
   'field-validation': FieldValidationExample,
+  'filter-bar-basic': FilterBarBasicExample,
+  'filter-bar-selection': FilterBarSelectionExample,
   'icon-weights': IconWeightsExample,
   'icon-sizes': IconSizesExample,
   'icon-accessibility': IconAccessibilityExample,
@@ -129,6 +144,8 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'input-sizes': InputSizesExample,
   'input-states': InputStatesExample,
   'input-ngmodel': InputNgModelExample,
+  'page-header-basic': PageHeaderBasicExample,
+  'page-header-record': PageHeaderRecordExample,
   'pagination-basic': PaginationBasicExample,
   'pagination-compact': PaginationCompactExample,
   'popover-basic': PopoverBasicExample,
@@ -141,6 +158,8 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'radio-group-horizontal': RadioGroupHorizontalExample,
   'select-basic': SelectBasicExample,
   'select-states': SelectStatesExample,
+  'sidebar-nav-basic': SidebarNavBasicExample,
+  'sidebar-nav-rail': SidebarNavRailExample,
   'skeleton-shapes': SkeletonShapesExample,
   'skeleton-loading': SkeletonLoadingExample,
   'switch-basic': SwitchBasicExample,
@@ -153,6 +172,7 @@ export const EXAMPLES: Record<string, Type<unknown>> = {
   'tabs-vertical': TabsVerticalExample,
   'textarea-basic': TextareaBasicExample,
   'textarea-states': TextareaStatesExample,
+  'timeline-basic': TimelineBasicExample,
   'toast-setup': ToastSetupExample,
   'toast-variants': ToastVariantsExample,
   'toast-action': ToastActionExample,

@@ -1,0 +1,227 @@
+<hlm-page-header>
+  <h1 hlmPageHeaderTitle>Users</h1>
+  <p hlmPageHeaderDescription>Manage who can access {{ workspace }} and what they can do.</p>
+  <hlm-page-header-actions>
+    <button hlmBtn variant="secondary" [disabled]="store.state() !== 'ready' || !store.users().length" (click)="actions.export(filtered().length)">
+      <hlm-icon [icon]="i.export" /> Export
+    </button>
+    <button hlmBtn (click)="actions.invite()"><hlm-icon [icon]="i.invite" /> Invite people</button>
+  </hlm-page-header-actions>
+</hlm-page-header>
+
+@switch (store.state()) {
+  @case ('error') {
+    <section class="um-panel">
+      <hlm-empty-state variant="error">
+        <h2 hlmEmptyStateTitle>We couldn't load your people</h2>
+        <p hlmEmptyStateDescription>The server didn't respond. Your data is safe. Check your connection and try again.</p>
+        <hlm-empty-state-actions>
+          <button hlmBtn variant="secondary" (click)="store.retry()"><hlm-icon [icon]="i.retry" /> Try again</button>
+        </hlm-empty-state-actions>
+      </hlm-empty-state>
+    </section>
+  }
+  @case ('loading') {
+    <section class="um-users" aria-busy="true" aria-labelledby="um-users-loading">
+      <span id="um-users-loading" class="ds-visually-hidden" role="status">Loading people</span>
+      <div class="um-users__toolbar-skeleton">
+        <hlm-skeleton variant="rect" class="um-skel-search" />
+        <hlm-skeleton variant="rect" class="um-skel-filter" />
+        <hlm-skeleton variant="rect" class="um-skel-filter" />
+      </div>
+      <div hlmTableContainer aria-label="People, loading">
+        <table hlmTable [hoverable]="false">
+          <thead hlmThead>
+            <tr hlmTr>
+              <th hlmTh shrink><span class="ds-visually-hidden">Select</span></th>
+              <th hlmTh>Name</th><th hlmTh class="um-col-role">Role</th><th hlmTh class="um-col-status">Status</th>
+              <th hlmTh class="um-col-team">Team</th><th hlmTh class="um-col-active">Last active</th>
+              <th hlmTh shrink><span class="ds-visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody hlmTbody>
+            @for (r of skeletonRows; track $index) {
+              <tr hlmTr>
+                <td hlmTd shrink><hlm-skeleton variant="rect" class="um-skel-check" static /></td>
+                <td hlmTd><div class="um-user-cell"><hlm-skeleton variant="circle" size="sm" /><div class="um-user-cell__text um-user-cell__text--skeleton"><hlm-skeleton class="um-skel-name" /><hlm-skeleton class="um-skel-email" /></div></div></td>
+                <td hlmTd class="um-col-role"><hlm-skeleton class="um-skel-badge" /></td>
+                <td hlmTd class="um-col-status"><hlm-skeleton class="um-skel-badge" /></td>
+                <td hlmTd class="um-col-team"><hlm-skeleton class="um-skel-text" /></td>
+                <td hlmTd class="um-col-active"><hlm-skeleton class="um-skel-text" /></td>
+                <td hlmTd shrink></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+  @default {
+    @if (!store.users().length) {
+      <section class="um-panel">
+        <hlm-empty-state variant="empty" [icon]="i.team">
+          <h2 hlmEmptyStateTitle>Bring your team into {{ workspace }}</h2>
+          <p hlmEmptyStateDescription>Invite the people you work with. Pick a role for each one, and change it whenever you need to.</p>
+          <hlm-empty-state-actions>
+            <button hlmBtn (click)="actions.invite()"><hlm-icon [icon]="i.invite" /> Invite people</button>
+          </hlm-empty-state-actions>
+        </hlm-empty-state>
+      </section>
+    } @else {
+      <section class="um-users" aria-label="People">
+        @if (selected().size) {
+          <hlm-filter-bar-selection aria-label="Bulk actions">
+            <span role="status" class="um-users__selected">{{ selected().size }} selected</span>
+            <div class="um-users__bulk">
+              <button hlmBtn variant="secondary" size="sm" [hlmDropdownMenuTrigger]="roleMenu">Change role</button>
+              <ng-template #roleMenu>
+                <hlm-dropdown-menu>
+                  <hlm-dropdown-menu-group>
+                    <hlm-dropdown-menu-label>Change role to</hlm-dropdown-menu-label>
+                    @for (r of assignable; track r.id) { <button hlmDropdownMenuItem (triggered)="bulkRole(r.id)">{{ r.name }}</button> }
+                  </hlm-dropdown-menu-group>
+                </hlm-dropdown-menu>
+              </ng-template>
+              @if (canReactivate()) { <button hlmBtn variant="secondary" size="sm" (click)="bulkReactivate()">Reactivate</button> }
+              @if (canDeactivate()) { <button hlmBtn variant="secondary" size="sm" (click)="bulkDeactivate()">Deactivate</button> }
+              <button hlmBtn variant="secondary" size="sm" class="um-danger-text" (click)="bulkDelete()">Delete</button>
+            </div>
+            <hlm-filter-bar-end>
+              <button hlmBtn variant="ghost" size="sm" (click)="clearSelection()">Clear selection</button>
+            </hlm-filter-bar-end>
+          </hlm-filter-bar-selection>
+        } @else {
+          <hlm-filter-bar aria-label="Filter people">
+            <hlm-filter-search label="Search people" placeholder="Search by name, email or title" [(query)]="query" />
+            <button hlmBtn variant="secondary" size="sm" hlmFilterTrigger [count]="roleFilter().size" [hlmDropdownMenuTrigger]="roleFilterMenu">Role <hlm-icon [icon]="i.caret" /></button>
+            <ng-template #roleFilterMenu>
+              <hlm-dropdown-menu>
+                <hlm-dropdown-menu-group>
+                  <hlm-dropdown-menu-label inset>Role</hlm-dropdown-menu-label>
+                  @for (r of roles; track r.id) {
+                    <button hlmDropdownMenuCheckbox [checked]="roleFilter().has(r.id)" (triggered)="toggleIn(roleFilter, r.id)"><hlm-dropdown-menu-checkbox-indicator /> {{ r.name }}</button>
+                  }
+                </hlm-dropdown-menu-group>
+                @if (roleFilter().size) {
+                  <hlm-dropdown-menu-separator />
+                  <button hlmDropdownMenuItem inset (triggered)="clearRoles()">Clear role filter</button>
+                }
+              </hlm-dropdown-menu>
+            </ng-template>
+            <button hlmBtn variant="secondary" size="sm" hlmFilterTrigger [count]="statusFilter().size" [hlmDropdownMenuTrigger]="statusFilterMenu">Status <hlm-icon [icon]="i.caret" /></button>
+            <ng-template #statusFilterMenu>
+              <hlm-dropdown-menu>
+                <hlm-dropdown-menu-group>
+                  <hlm-dropdown-menu-label inset>Status</hlm-dropdown-menu-label>
+                  @for (s of statuses; track s) {
+                    <button hlmDropdownMenuCheckbox [checked]="statusFilter().has(s)" (triggered)="toggleIn(statusFilter, s)"><hlm-dropdown-menu-checkbox-indicator /> {{ statusLabel[s] }}</button>
+                  }
+                </hlm-dropdown-menu-group>
+              </hlm-dropdown-menu>
+            </ng-template>
+            <button hlmBtn variant="secondary" size="sm" hlmFilterTrigger [count]="teamFilter().size" [hlmDropdownMenuTrigger]="teamFilterMenu">Team <hlm-icon [icon]="i.caret" /></button>
+            <ng-template #teamFilterMenu>
+              <hlm-dropdown-menu>
+                <hlm-dropdown-menu-group>
+                  <hlm-dropdown-menu-label inset>Team</hlm-dropdown-menu-label>
+                  @for (t of teams; track t) {
+                    <button hlmDropdownMenuCheckbox [checked]="teamFilter().has(t)" (triggered)="toggleIn(teamFilter, t)"><hlm-dropdown-menu-checkbox-indicator /> {{ t }}</button>
+                  }
+                </hlm-dropdown-menu-group>
+              </hlm-dropdown-menu>
+            </ng-template>
+            <hlm-filter-bar-end>
+              <span hlmFilterBarSummary>{{ summary() }}</span>
+              @if (filterCount() || query()) { <button hlmBtn variant="ghost" size="sm" (click)="clearFilters()">Clear filters</button> }
+            </hlm-filter-bar-end>
+          </hlm-filter-bar>
+        }
+
+        @if (!filtered().length) {
+          <div class="um-panel">
+            <hlm-empty-state variant="no-results">
+              <h2 hlmEmptyStateTitle>{{ query() ? 'No one matches “' + query() + '”' : 'No one matches these filters' }}</h2>
+              <p hlmEmptyStateDescription>Check the spelling, try a name or email address, or clear the filters to see everyone.</p>
+              <hlm-empty-state-actions>
+                <button hlmBtn variant="secondary" (click)="clearFilters()">Clear filters</button>
+              </hlm-empty-state-actions>
+            </hlm-empty-state>
+          </div>
+        } @else {
+          <div hlmTableContainer aria-label="People">
+            <table hlmTable [(sort)]="sort">
+              <caption hlmCaption class="ds-visually-hidden">People in {{ workspace }}, {{ summary() }}, sortable by name, role and last active</caption>
+              <thead hlmThead>
+                <tr hlmTr>
+                  <th hlmTh shrink>
+                    <input type="checkbox" hlmCheckbox aria-label="Select everyone on this page" [checked]="allOnPage()" [indeterminate]="someOnPage()" (change)="toggleAll()" />
+                  </th>
+                  <th hlmTh sortKey="name">Name</th>
+                  <th hlmTh sortKey="role" class="um-col-role">Role</th>
+                  <th hlmTh class="um-col-status">Status</th>
+                  <th hlmTh sortKey="team" class="um-col-team">Team</th>
+                  <th hlmTh sortKey="lastActive" class="um-col-active">Last active</th>
+                  <th hlmTh shrink><span class="ds-visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody hlmTbody>
+                @for (u of rows(); track u.id) {
+                  <tr hlmTr [selected]="selected().has(u.id)">
+                    <td hlmTd shrink>
+                      @if (u.id === store.currentUserId) {
+                        <input type="checkbox" hlmCheckbox disabled aria-label="You can't select yourself" />
+                      } @else {
+                        <input type="checkbox" hlmCheckbox [attr.aria-label]="'Select ' + u.name" [checked]="selected().has(u.id)" (change)="toggle(u.id)" />
+                      }
+                    </td>
+                    <td hlmTd>
+                      <div class="um-user-cell">
+                        <hlm-avatar [name]="u.name" size="sm" decorative />
+                        <div class="um-user-cell__text">
+                          <a class="um-link" [routerLink]="['/users', u.id]">{{ u.name }}@if (u.id === store.currentUserId) { <span class="um-subtle"> (you)</span> }</a>
+                          <span class="um-user-cell__email">{{ u.email }}</span>
+                          <span class="um-user-cell__meta"><span hlmBadge size="sm" dot [variant]="statusBadge[u.status]">{{ statusLabel[u.status] }}</span> {{ roleName(u.role) }}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td hlmTd class="um-col-role"><span hlmBadge size="sm" appearance="outline">{{ roleName(u.role) }}</span></td>
+                    <td hlmTd class="um-col-status"><span hlmBadge size="sm" dot [variant]="statusBadge[u.status]">{{ statusLabel[u.status] }}</span></td>
+                    <td hlmTd class="um-col-team">{{ u.team }}</td>
+                    <td hlmTd class="um-col-active um-subtle">{{ u.status === 'invited' ? 'Invited ' + (u.invitedAt | ago) : (u.lastActiveAt | ago) }}</td>
+                    <td hlmTd shrink>
+                      <button hlmBtn variant="ghost" size="sm" iconOnly [attr.aria-label]="'Actions for ' + u.name" [hlmDropdownMenuTrigger]="rowMenu" align="end">
+                        <hlm-icon [icon]="i.more" />
+                      </button>
+                      <ng-template #rowMenu>
+                        <hlm-dropdown-menu>
+                          <button hlmDropdownMenuItem (triggered)="actions.open(u)"><hlm-icon [icon]="i.view" /> View profile</button>
+                          <button hlmDropdownMenuItem [disabled]="u.role === 'owner'" (triggered)="actions.editAccess(u)"><hlm-icon [icon]="i.access" /> Edit role and permissions</button>
+                          <button hlmDropdownMenuItem (triggered)="actions.editDetails(u)"><hlm-icon [icon]="i.edit" /> Edit details</button>
+                          @if (u.status === 'invited') {
+                            <button hlmDropdownMenuItem (triggered)="actions.resendInvite(u)"><hlm-icon [icon]="i.resend" /> Resend invitation</button>
+                          }
+                          @if (u.id !== store.currentUserId) {
+                            <hlm-dropdown-menu-separator />
+                            @if (u.status === 'deactivated') {
+                              <button hlmDropdownMenuItem (triggered)="actions.reactivate([u])"><hlm-icon [icon]="i.reactivate" /> Reactivate</button>
+                            } @else {
+                              <button hlmDropdownMenuItem (triggered)="actions.deactivate([u])"><hlm-icon [icon]="i.deactivate" /> Deactivate</button>
+                            }
+                            <button hlmDropdownMenuItem variant="destructive" (triggered)="actions.remove([u])"><hlm-icon [icon]="i.trash" /> Delete user</button>
+                          }
+                        </hlm-dropdown-menu>
+                      </ng-template>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (filtered().length > 10) {
+            <hlm-pagination aria-label="People pages" [(page)]="page" [(pageSize)]="pageSize" [total]="filtered().length" [pageSizeOptions]="[10, 25, 50]" showSummary size="sm" />
+          }
+        }
+      </section>
+    }
+  }
+}

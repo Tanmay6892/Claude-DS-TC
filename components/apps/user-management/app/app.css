@@ -1,0 +1,24 @@
+/* App frame. Semantic tokens only (checked by scripts/lint-tokens.mjs). */
+.um-skip-link {
+  position: absolute;
+  inset-block-start: var(--space-inset-sm);
+  inset-inline-start: var(--space-inset-sm);
+  z-index: var(--z-index-toast);
+  padding: var(--space-inset-sm) var(--space-inset-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-surface-raised);
+  color: var(--color-foreground-primary-default);
+  box-shadow: var(--shadow-elevation-md);
+  font: var(--text-label-md);
+}
+.um-skip-link:not(:focus) { clip-path: inset(50%); opacity: 0; pointer-events: none; }
+
+.um-brand { color: var(--color-foreground-neutral-default); font: var(--text-heading-sm); letter-spacing: var(--text-heading-sm-letter-spacing); }
+.um-nav-count { color: var(--color-foreground-neutral-subtle); font: var(--text-caption-md); font-variant-numeric: tabular-nums; }
+
+.um-appbar-title { display: none; font: var(--text-heading-sm); letter-spacing: var(--text-heading-sm-letter-spacing); }
+:root[data-viewport="mobile"] .um-appbar-title { display: inline; }
+
+.um-account.ds-button { border-radius: var(--radius-full); }
+.um-account__name { display: block; color: var(--color-foreground-neutral-default); font: var(--text-label-md); }
+.um-account__email { display: block; color: var(--color-foreground-neutral-subtle); font: var(--text-caption-md); }
