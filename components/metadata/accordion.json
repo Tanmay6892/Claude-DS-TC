@@ -1,0 +1,267 @@
+{
+  "name": "Accordion",
+  "slug": "accordion",
+  "category": "Navigation",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "A stack of headings that each show or hide a section of content. Single or multiple open, two looks, and the WAI-ARIA accordion pattern: buttons in headings with aria-expanded, regions, and arrow keys between headers.",
+  "import": "import { HlmAccordionImports } from '@ds/helm/accordion';   // imports: [HlmAccordionImports]",
+  "layers": {
+    "brain": "src/brain/accordion/brn-accordion.ts",
+    "helm": "src/helm/accordion/",
+    "styles": "src/helm/accordion/accordion.css"
+  },
+  "anatomy": [
+    {
+      "part": "Item",
+      "description": "Heading plus content; divided by hairlines or inside one bordered box.",
+      "tokens": [
+        "color.border.neutral.subtle",
+        "color.border.neutral.default",
+        "radius.md"
+      ]
+    },
+    {
+      "part": "Trigger",
+      "description": "Full-width button inside a heading, at least 48px high, with a chevron.",
+      "tokens": [
+        "size.control.lg",
+        "text.label.md",
+        "color.background.neutral.ghost-hover",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Content",
+      "description": "Body text; height animates open and closed.",
+      "tokens": [
+        "text.body.md",
+        "space.inset.md",
+        "motion.duration.200"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-accordion",
+      "element": "div-like (hosts BrnAccordion)",
+      "description": "The group. Handles single/multiple and arrow keys.",
+      "props": [
+        {
+          "name": "type",
+          "type": "'single' | 'multiple'",
+          "default": "'single'",
+          "description": "single: one open at a time. multiple: any number."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "default": "true",
+          "description": "single only: the open item can close so none is open."
+        },
+        {
+          "name": "value / (valueChange)",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Open item values. Two-way: [(value)]."
+        },
+        {
+          "name": "variant",
+          "type": "'divided' | 'contained'",
+          "default": "'divided'",
+          "description": "divided: hairlines between items. contained: one bordered box."
+        }
+      ]
+    },
+    {
+      "name": "hlm-accordion-item",
+      "element": "div-like",
+      "description": "One section.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": "required",
+          "description": "Identifies the item in the accordion's value."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Can't be toggled; still focusable (aria-disabled) and skipped by arrow keys."
+        }
+      ]
+    },
+    {
+      "name": "[hlmAccordionHeading]",
+      "element": "h2–h6",
+      "description": "The heading around the trigger. Pick the level that fits the page outline.",
+      "props": []
+    },
+    {
+      "name": "button[hlmAccordionTrigger]",
+      "element": "button",
+      "description": "The header button: aria-expanded, aria-controls and a chevron.",
+      "props": []
+    },
+    {
+      "name": "hlm-accordion-content",
+      "element": "div-like",
+      "description": "The panel: role=\"region\" labelled by the header, inert while closed.",
+      "props": [
+        {
+          "name": "region",
+          "type": "boolean",
+          "default": "true",
+          "description": "role=\"region\". Turn off when there are more than about six panels (APG)."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "divided",
+      "use": "Default. FAQs and page sections: hairlines between items, no box.",
+      "tokens": {
+        "divider": "color.border.neutral.subtle"
+      }
+    },
+    {
+      "name": "contained",
+      "use": "Settings panels and side bars: one bordered box with inner padding.",
+      "tokens": {
+        "border": "color.border.neutral.default",
+        "divider": "color.border.neutral.subtle"
+      }
+    }
+  ],
+  "sizes": [],
+  "states": [
+    {
+      "name": "rest",
+      "description": "Transparent trigger, chevron down."
+    },
+    {
+      "name": "hover",
+      "description": "color.background.neutral.ghost-hover on the trigger."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Inset focus ring (focus.ring.width, border.primary.emphasis)."
+    },
+    {
+      "name": "active",
+      "description": "color.background.neutral.ghost-active while pressed."
+    },
+    {
+      "name": "expanded",
+      "description": "aria-expanded=\"true\", chevron rotates 180°, content grows over motion.duration.200 (0 with reduced motion)."
+    },
+    {
+      "name": "disabled",
+      "description": "aria-disabled: neutral.disabled text, not toggleable, still focusable."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Long pages where people need only some sections: FAQs, settings, help.",
+      "Progressive disclosure of secondary details.",
+      "Side panels with several groups of controls."
+    ],
+    "whenNot": [
+      "Content people need to compare across sections at once: show it all.",
+      "Switching between views of the same thing: use Tabs.",
+      "A single show/hide: a disclosure button is enough.",
+      "Critical information that must not be missed."
+    ],
+    "do": [
+      "Write headers that say what is inside.",
+      "Open the most useful item by default when it helps.",
+      "Use the heading level that fits the outline (h2–h6)."
+    ],
+    "dont": [
+      "Nest accordions.",
+      "Put interactive controls inside the header button.",
+      "Hide the only path to a required step in a collapsed item."
+    ]
+  },
+  "content": [
+    "Headers in sentence case, as a question for FAQs or a noun for sections: Notifications.",
+    "Keep each header to one line.",
+    "Badges in a header are fine (they are text); buttons are not."
+  ],
+  "accessibility": {
+    "role": "Each header is a button inside a heading, with aria-expanded and aria-controls. Each panel is role='region' with aria-labelledby (optional for long lists). Closed panels are inert.",
+    "keyboard": [
+      {
+        "keys": "Enter / Space",
+        "action": "Toggle the focused section."
+      },
+      {
+        "keys": "ArrowDown / ArrowUp",
+        "action": "Next or previous header (wraps)."
+      },
+      {
+        "keys": "Home / End",
+        "action": "First or last header."
+      },
+      {
+        "keys": "Tab",
+        "action": "Moves through headers and into open content in page order."
+      }
+    ],
+    "notes": [
+      "Disabled items use aria-disabled, so they stay discoverable and are skipped by arrow keys.",
+      "Closed content is inert: out of the tab order and the accessibility tree, but kept in the DOM so its height can animate.",
+      "The chevron is decorative (aria-hidden); state comes from aria-expanded."
+    ]
+  },
+  "examples": [
+    {
+      "id": "accordion-basic",
+      "title": "Single",
+      "description": "An FAQ with one item open at a time.",
+      "file": "preview/examples/accordion/basic.ts"
+    },
+    {
+      "id": "accordion-multiple",
+      "title": "Multiple, contained",
+      "description": "Settings sections that open independently, with a disabled item.",
+      "file": "preview/examples/accordion/multiple.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-accordion-item value=\"x\"><h3 hlmAccordionHeading><button hlmAccordionTrigger>…</button></h3><hlm-accordion-content>…</hlm-accordion-content></hlm-accordion-item>.",
+    "value is always an array: [(value)]=\"open\" with open = signal<string[]>([]).",
+    "type=\"multiple\" for settings; single (default) for FAQs.",
+    "Set region=false on hlm-accordion-content when there are more than six items.",
+    "Never nest accordions or put buttons in the trigger."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.neutral.ghost-active",
+    "color.background.neutral.ghost-hover",
+    "color.border.neutral.default",
+    "color.border.neutral.subtle",
+    "color.border.primary.emphasis",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "focus.ring.width",
+    "icon-size.md",
+    "motion.duration.100",
+    "motion.duration.200",
+    "motion.easing.standard",
+    "radius.md",
+    "radius.sm",
+    "size.control.lg",
+    "space.inline.md",
+    "space.inset.md",
+    "space.inset.sm",
+    "space.inset.xs",
+    "text.body.md",
+    "text.label.md"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-accordion"
+}

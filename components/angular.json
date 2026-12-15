@@ -41,7 +41,9 @@
             "styles": [
               "../dist/tokens.css",
               "src/helm/base.css",
+              "src/helm/accordion/accordion.css",
               "src/helm/alert/alert.css",
+              "src/helm/avatar/avatar.css",
               "src/helm/badge/badge.css",
               "src/helm/breadcrumb/breadcrumb.css",
               "src/helm/button/button.css",
@@ -51,11 +53,16 @@
               "src/helm/dropdown-menu/dropdown-menu.css",
               "src/helm/field/field.css",
               "src/helm/input/input.css",
+              "src/helm/pagination/pagination.css",
+              "src/helm/popover/popover.css",
+              "src/helm/progress/progress.css",
               "src/helm/radio-group/radio-group.css",
               "src/helm/select/select.css",
+              "src/helm/skeleton/skeleton.css",
               "src/helm/table/table.css",
               "src/helm/tabs/tabs.css",
-              "src/helm/toast/toast.css"
+              "src/helm/toast/toast.css",
+              "src/helm/tooltip/tooltip.css"
             ],
             "compodoc": false,
             "port": 6006
@@ -70,7 +77,9 @@
             "styles": [
               "../dist/tokens.css",
               "src/helm/base.css",
+              "src/helm/accordion/accordion.css",
               "src/helm/alert/alert.css",
+              "src/helm/avatar/avatar.css",
               "src/helm/badge/badge.css",
               "src/helm/breadcrumb/breadcrumb.css",
               "src/helm/button/button.css",
@@ -80,11 +89,16 @@
               "src/helm/dropdown-menu/dropdown-menu.css",
               "src/helm/field/field.css",
               "src/helm/input/input.css",
+              "src/helm/pagination/pagination.css",
+              "src/helm/popover/popover.css",
+              "src/helm/progress/progress.css",
               "src/helm/radio-group/radio-group.css",
               "src/helm/select/select.css",
+              "src/helm/skeleton/skeleton.css",
               "src/helm/table/table.css",
               "src/helm/tabs/tabs.css",
-              "src/helm/toast/toast.css"
+              "src/helm/toast/toast.css",
+              "src/helm/tooltip/tooltip.css"
             ],
             "compodoc": false,
             "outputDir": "storybook-static"

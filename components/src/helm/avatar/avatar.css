@@ -1,0 +1,73 @@
+/* Avatar. Semantic tokens only. data-image (from the brain) is idle | loading | loaded | error. */
+.ds-avatar {
+  --_size: var(--size-avatar-md);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-neutral-muted);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-label-md);
+  letter-spacing: var(--text-label-md-letter-spacing);
+  vertical-align: middle;
+  user-select: none;
+}
+.ds-avatar[hidden] { display: none; }
+.ds-avatar--xs { --_size: var(--size-avatar-xs); font: var(--text-label-sm); letter-spacing: var(--text-label-sm-letter-spacing); }
+.ds-avatar--sm { --_size: var(--size-avatar-sm); font: var(--text-label-sm); letter-spacing: var(--text-label-sm-letter-spacing); }
+.ds-avatar--lg { --_size: var(--size-avatar-lg); font: var(--text-heading-md); letter-spacing: var(--text-heading-md-letter-spacing); }
+.ds-avatar--xl { --_size: var(--size-avatar-xl); font: var(--text-heading-lg); letter-spacing: var(--text-heading-lg-letter-spacing); }
+.ds-avatar--square { border-radius: var(--radius-md); }
+.ds-avatar--square.ds-avatar--lg, .ds-avatar--square.ds-avatar--xl { border-radius: var(--radius-lg); }
+
+.ds-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--motion-duration-150) var(--motion-easing-standard);
+}
+.ds-avatar__image[data-ready] { opacity: 1; }
+.ds-avatar__fallback { display: inline-flex; align-items: center; justify-content: center; line-height: 1; overflow: hidden; }
+.ds-avatar__fallback .ds-icon, .ds-avatar__fallback svg { font-size: var(--icon-size-md); }
+.ds-avatar--lg .ds-avatar__fallback .ds-icon, .ds-avatar--xl .ds-avatar__fallback .ds-icon { font-size: var(--icon-size-lg); }
+
+/* Presence: a dot on the bottom-end corner with a ring in the page color, so it reads on any photo. */
+.ds-avatar__status {
+  --_dot: calc(var(--_size) / 4);
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  box-sizing: content-box;
+  width: var(--_dot);
+  height: var(--_dot);
+  border: var(--border-width-sm) solid var(--color-background-surface-default);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-neutral-emphasis);
+}
+.ds-avatar--square .ds-avatar__status { transform: translate(30%, 30%); }
+[dir="rtl"] .ds-avatar--square .ds-avatar__status { transform: translate(-30%, 30%); }
+.ds-avatar__status--online { background-color: var(--color-background-success-emphasis); }
+.ds-avatar__status--away { background-color: var(--color-background-warning-emphasis); }
+.ds-avatar__status--busy { background-color: var(--color-background-danger-emphasis); }
+.ds-avatar__status--offline { background-color: var(--color-background-surface-default); box-shadow: inset 0 0 0 var(--border-width-md) var(--color-background-neutral-emphasis); }
+
+/* Group: overlapping stack. Each avatar gets a ring in the page color to separate it from the next. */
+.ds-avatar-group { display: inline-flex; align-items: center; flex-direction: row; }
+.ds-avatar-group > .ds-avatar { box-shadow: 0 0 0 calc(var(--border-width-sm) * 2) var(--color-background-surface-default); }
+.ds-avatar-group > .ds-avatar + .ds-avatar { margin-inline-start: calc(var(--_size) / -4); }
+.ds-avatar--overflow { background-color: var(--color-background-surface-subtle); box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-neutral-default); }
+.ds-avatar-group > .ds-avatar--overflow { box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-neutral-default), 0 0 0 calc(var(--border-width-sm) * 2) var(--color-background-surface-default); }
+
+@media (forced-colors: active) {
+  .ds-avatar { border: var(--border-width-sm) solid CanvasText; }
+  .ds-avatar__status { background-color: CanvasText; }
+}

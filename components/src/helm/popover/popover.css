@@ -1,0 +1,60 @@
+/* Popover. Semantic tokens only. hlm-popover-content renders inside a CDK overlay pane (.ds-popover-pane).
+ * data-side is the side the overlay actually used after collision handling. */
+.ds-popover-backdrop { background: transparent; }
+
+.ds-popover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack-md);
+  box-sizing: border-box;
+  max-width: min(var(--size-popover-width), 100vw - var(--space-inset-md) * 2);
+  max-height: calc(100dvh - var(--space-inset-md) * 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-inset-md);
+  border: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-surface-raised);
+  box-shadow: var(--shadow-elevation-md);
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-body-md);
+  letter-spacing: var(--text-body-md-letter-spacing);
+  outline: none;
+  animation: ds-popover-in var(--motion-duration-150) var(--motion-easing-enter);
+}
+.ds-popover--fixed { width: min(var(--size-popover-width), 100vw - var(--space-inset-md) * 2); }
+.ds-popover:focus-visible { box-shadow: var(--shadow-elevation-md), 0 0 0 var(--focus-ring-width) var(--color-border-primary-emphasis); }
+
+.ds-popover[data-side="bottom"] { --_from-y: calc(var(--space-inset-xs) * -1); }
+.ds-popover[data-side="top"] { --_from-y: var(--space-inset-xs); }
+.ds-popover[data-side="right"] { --_from-x: calc(var(--space-inset-xs) * -1); }
+.ds-popover[data-side="left"] { --_from-x: var(--space-inset-xs); }
+@keyframes ds-popover-in {
+  from { opacity: var(--opacity-100); transform: translate(var(--_from-x, 0), var(--_from-y, 0)); }
+}
+
+.ds-popover__header { display: grid; gap: var(--space-stack-xs); }
+.ds-popover--closable .ds-popover__header { padding-inline-end: var(--size-control-sm); }
+.ds-popover__title {
+  margin: 0;
+  color: var(--color-foreground-neutral-default);
+  font: var(--text-heading-md);
+  letter-spacing: var(--text-heading-md-letter-spacing);
+}
+.ds-popover__description {
+  margin: 0;
+  color: var(--color-foreground-neutral-subtle);
+  font: var(--text-body-sm);
+  letter-spacing: var(--text-body-sm-letter-spacing);
+}
+.ds-popover__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-inline-sm); }
+.ds-popover > .ds-popover__close {
+  position: absolute;
+  inset-block-start: var(--space-inset-xs);
+  inset-inline-end: var(--space-inset-xs);
+}
+
+@media (forced-colors: active) {
+  .ds-popover { border-color: CanvasText; }
+}

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "tokens.json",
-  "count": 415,
+  "count": 431,
   "tokens": [
     {
       "name": "color.white",
@@ -3443,6 +3443,38 @@
       "contrast": []
     },
     {
+      "name": "color.background.neutral.muted",
+      "cssVar": "--color-background-neutral-muted",
+      "type": "color",
+      "tier": "semantic",
+      "description": "Quiet neutral fill for placeholders and tracks.",
+      "use": "Skeleton placeholders, progress tracks, avatar fallbacks (initials or icon).",
+      "avoid": "Don't use for surfaces or containers; use surface.subtle. Don't use as a hover state.",
+      "aliasLight": "color.grey.200",
+      "aliasDark": "color.grey.900",
+      "light": "#e8eaec",
+      "dark": "#293239",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "color.background.neutral.inverse",
+      "cssVar": "--color-background-neutral-inverse",
+      "type": "color",
+      "tier": "semantic",
+      "description": "Inverted neutral fill: dark in light mode, light in dark mode.",
+      "use": "Tooltips and other small, short-lived labels that float over content.",
+      "avoid": "Don't use for large areas or anything that stays on screen; use surface.raised.",
+      "aliasLight": "color.grey.900",
+      "aliasDark": "color.grey.300",
+      "light": "#293239",
+      "dark": "#d8dcde",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
       "name": "color.background.disabled.default",
       "cssVar": "--color-background-disabled-default",
       "type": "color",
@@ -3504,7 +3536,12 @@
       "dark": "#2694d6",
       "provenance": "garden",
       "source": "@zendeskgarden/react-theming@9.16.1 dist/esm/elements/theme/index.js colors.variables",
-      "contrast": []
+      "contrast": [
+        {
+          "against": "color.background.neutral.muted",
+          "min": 3
+        }
+      ]
     },
     {
       "name": "color.background.primary.emphasis-hover",
@@ -3632,7 +3669,12 @@
       "dark": "#26a178",
       "provenance": "garden",
       "source": "@zendeskgarden/react-theming@9.16.1 dist/esm/elements/theme/index.js colors.variables",
-      "contrast": []
+      "contrast": [
+        {
+          "against": "color.background.neutral.muted",
+          "min": 3
+        }
+      ]
     },
     {
       "name": "color.background.success.emphasis-hover",
@@ -3696,7 +3738,12 @@
       "dark": "#d67305",
       "provenance": "garden",
       "source": "@zendeskgarden/react-theming@9.16.1 dist/esm/elements/theme/index.js colors.variables",
-      "contrast": []
+      "contrast": [
+        {
+          "against": "color.background.neutral.muted",
+          "min": 3
+        }
+      ]
     },
     {
       "name": "color.background.warning.emphasis-hover",
@@ -3760,7 +3807,12 @@
       "dark": "#eb5c69",
       "provenance": "garden",
       "source": "@zendeskgarden/react-theming@9.16.1 dist/esm/elements/theme/index.js colors.variables",
-      "contrast": []
+      "contrast": [
+        {
+          "against": "color.background.neutral.muted",
+          "min": 3
+        }
+      ]
     },
     {
       "name": "color.background.danger.emphasis-hover",
@@ -3876,6 +3928,10 @@
         {
           "against": "color.background.primary.subtle",
           "min": 4.5
+        },
+        {
+          "against": "color.background.neutral.muted",
+          "min": 4.5
         }
       ]
     },
@@ -3934,7 +3990,7 @@
       "type": "color",
       "tier": "semantic",
       "description": "Text and icons on any solid emphasis fill.",
-      "use": "Content on primary/success/warning/danger/neutral.emphasis backgrounds.",
+      "use": "Content on primary/success/warning/danger/neutral.emphasis and neutral.inverse backgrounds (tooltips).",
       "avoid": "Don't use on surfaces or subtle fills.",
       "aliasLight": "color.white",
       "aliasDark": "color.grey.1100",
@@ -4001,6 +4057,10 @@
         },
         {
           "against": "color.background.danger.emphasis-active",
+          "min": 4.5
+        },
+        {
+          "against": "color.background.neutral.inverse",
           "min": 4.5
         }
       ]
@@ -5488,6 +5548,214 @@
       "contrast": []
     },
     {
+      "name": "size.avatar.xs",
+      "cssVar": "--size-avatar-xs",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Extra small avatar (24px).",
+      "use": "Avatars in dense lists, table cells and stacked groups.",
+      "avoid": "Don't show status or initials longer than one letter at this size.",
+      "aliasLight": "space.6",
+      "aliasDark": "space.6",
+      "light": "24px",
+      "dark": "24px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.avatar.sm",
+      "cssVar": "--size-avatar-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Small avatar (32px).",
+      "use": "Avatars in comments, menus and compact headers.",
+      "avoid": "Don't use as a tap target on its own; wrap it in a button.",
+      "aliasLight": "space.8",
+      "aliasDark": "space.8",
+      "light": "32px",
+      "dark": "32px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.avatar.md",
+      "cssVar": "--size-avatar-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Default avatar (40px).",
+      "use": "Avatars next to names in lists and cards.",
+      "avoid": "Don't mix several sizes in one list.",
+      "aliasLight": "space.10",
+      "aliasDark": "space.10",
+      "light": "40px",
+      "dark": "40px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.avatar.lg",
+      "cssVar": "--size-avatar-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Large avatar (48px).",
+      "use": "Profile headers and account menus.",
+      "avoid": "Don't use in dense tables.",
+      "aliasLight": "space.12",
+      "aliasDark": "space.12",
+      "light": "48px",
+      "dark": "48px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.avatar.xl",
+      "cssVar": "--size-avatar-xl",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Extra large avatar (64px).",
+      "use": "Profile pages and onboarding.",
+      "avoid": "Don't use in lists.",
+      "aliasLight": "space.16",
+      "aliasDark": "space.16",
+      "light": "64px",
+      "dark": "64px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.tooltip.max-width",
+      "cssVar": "--size-tooltip-max-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Maximum tooltip width (240px).",
+      "use": "Caps tooltip lines so they stay short and scannable.",
+      "avoid": "Don't raise it to fit long text; long text belongs in a popover.",
+      "aliasLight": null,
+      "aliasDark": null,
+      "light": "240px",
+      "dark": "240px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.popover.width",
+      "cssVar": "--size-popover-width",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Default popover width (320px).",
+      "use": "Popover panels with a short form or a few lines of detail.",
+      "avoid": "Don't stretch a popover into a page; use a dialog.",
+      "aliasLight": null,
+      "aliasDark": null,
+      "light": "320px",
+      "dark": "320px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.progress.bar.sm",
+      "cssVar": "--size-progress-bar-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Thin progress bar (4px).",
+      "use": "Inline progress inside cards, table cells and uploads.",
+      "avoid": "Don't use for page-level loading where it needs to be noticed.",
+      "aliasLight": "space.1",
+      "aliasDark": "space.1",
+      "light": "4px",
+      "dark": "4px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.progress.bar.md",
+      "cssVar": "--size-progress-bar-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Default progress bar (8px).",
+      "use": "Standalone progress with a label above it.",
+      "avoid": "Don't put text inside a bar this thin.",
+      "aliasLight": "space.2",
+      "aliasDark": "space.2",
+      "light": "8px",
+      "dark": "8px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.progress.bar.lg",
+      "cssVar": "--size-progress-bar-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Thick progress bar (12px).",
+      "use": "Prominent progress, such as a setup or upload step on its own page.",
+      "avoid": "Don't use in dense layouts.",
+      "aliasLight": "space.3",
+      "aliasDark": "space.3",
+      "light": "12px",
+      "dark": "12px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.progress.ring.sm",
+      "cssVar": "--size-progress-ring-sm",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Small circular progress (24px).",
+      "use": "Inline spinners inside buttons, fields and table rows.",
+      "avoid": "Don't show a percentage inside; there isn't room.",
+      "aliasLight": "space.6",
+      "aliasDark": "space.6",
+      "light": "24px",
+      "dark": "24px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.progress.ring.md",
+      "cssVar": "--size-progress-ring-md",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Default circular progress (40px).",
+      "use": "Loading a card or a panel.",
+      "avoid": "Don't use several on one screen; prefer skeletons.",
+      "aliasLight": "space.10",
+      "aliasDark": "space.10",
+      "light": "40px",
+      "dark": "40px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
+      "name": "size.progress.ring.lg",
+      "cssVar": "--size-progress-ring-lg",
+      "type": "dimension",
+      "tier": "semantic",
+      "description": "Large circular progress (64px).",
+      "use": "Determinate progress with the percentage in the middle.",
+      "avoid": "Don't use for short waits under a second.",
+      "aliasLight": "space.16",
+      "aliasDark": "space.16",
+      "light": "64px",
+      "dark": "64px",
+      "provenance": "custom",
+      "source": null,
+      "contrast": []
+    },
+    {
       "name": "font.family.sans",
       "cssVar": "--font-family-sans",
       "type": "fontFamily",
@@ -6323,6 +6591,22 @@
       "dark": "300ms",
       "provenance": "garden",
       "source": "Garden component sources (rare usage)",
+      "contrast": []
+    },
+    {
+      "name": "motion.duration.1500",
+      "cssVar": "--motion-duration-1500",
+      "type": "duration",
+      "tier": "primitive",
+      "description": "Loop: one cycle of a continuous animation.",
+      "use": null,
+      "avoid": null,
+      "aliasLight": null,
+      "aliasDark": null,
+      "light": "1500ms",
+      "dark": "1500ms",
+      "provenance": "custom",
+      "source": "Defined by this system for looping loaders (skeleton pulse, indeterminate progress); set to 0ms under prefers-reduced-motion like every duration",
       "contrast": []
     },
     {

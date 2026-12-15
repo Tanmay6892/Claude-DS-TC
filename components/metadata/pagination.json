@@ -1,0 +1,332 @@
+{
+  "name": "Pagination",
+  "slug": "pagination",
+  "category": "Navigation",
+  "status": "beta",
+  "version": "0.1.0",
+  "summary": "Moves through a long list one page at a time: previous and next, page numbers with ellipses, and optionally a range summary and a page-size select. A nav landmark with aria-current on the current page.",
+  "import": "import { HlmPaginationImports } from '@ds/helm/pagination';   // imports: [HlmPaginationImports]",
+  "layers": {
+    "brain": "src/brain/pagination/brn-pagination.ts",
+    "helm": "src/helm/pagination/",
+    "styles": "src/helm/pagination/pagination.css"
+  },
+  "anatomy": [
+    {
+      "part": "Nav",
+      "description": "nav landmark with a list of buttons.",
+      "tokens": [
+        "space.inline.xs"
+      ]
+    },
+    {
+      "part": "Previous / Next",
+      "description": "Chevron and label; aria-disabled at the ends so focus isn't lost.",
+      "tokens": [
+        "color.foreground.neutral.default",
+        "color.foreground.neutral.disabled",
+        "icon-size.md"
+      ]
+    },
+    {
+      "part": "Page button",
+      "description": "32 or 40px square; the current page is tinted.",
+      "tokens": [
+        "size.control.sm",
+        "size.control.md",
+        "color.background.neutral.ghost-hover",
+        "color.background.primary.subtle",
+        "color.foreground.primary.emphasis",
+        "color.border.primary.subtle"
+      ]
+    },
+    {
+      "part": "Ellipsis",
+      "description": "Marks skipped pages. Hidden from assistive tech.",
+      "tokens": [
+        "color.foreground.neutral.subtle"
+      ]
+    },
+    {
+      "part": "Summary and page size",
+      "description": "21–40 of 312 (polite live region) and a Rows per page select.",
+      "tokens": [
+        "color.foreground.neutral.subtle",
+        "text.body.md"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "hlm-pagination",
+      "element": "nav + list of buttons (hosts BrnPagination)",
+      "description": "The whole control.",
+      "props": [
+        {
+          "name": "page / (pageChange)",
+          "type": "number",
+          "default": "1",
+          "description": "Current page, 1-based. Two-way: [(page)]."
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "default": "—",
+          "description": "Total items. With pageSize, gives the page count."
+        },
+        {
+          "name": "pageSize / (pageSizeChange)",
+          "type": "number",
+          "default": "10",
+          "description": "Items per page. Two-way: [(pageSize)]."
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "default": "—",
+          "description": "Number of pages. Overrides total / pageSize."
+        },
+        {
+          "name": "siblings",
+          "type": "number",
+          "default": "1",
+          "description": "Pages shown on each side of the current one."
+        },
+        {
+          "name": "boundaries",
+          "type": "number",
+          "default": "1",
+          "description": "Pages always shown at the start and end."
+        },
+        {
+          "name": "variant",
+          "type": "'pages' | 'compact'",
+          "default": "'pages'",
+          "description": "pages: numbers with ellipses. compact: 'Page 3 of 12' between previous and next."
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "default": "'md'",
+          "description": "Button height: 32px or 40px."
+        },
+        {
+          "name": "showLabels",
+          "type": "boolean",
+          "default": "true",
+          "description": "Previous/Next text next to the chevrons. Off: icon-only, same accessible names."
+        },
+        {
+          "name": "showSummary",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show '21–40 of 312' (needs total), announced politely on change."
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "default": "[]",
+          "description": "Options for a Rows per page select. Empty hides it."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "'Pagination'",
+          "description": "Name of the nav landmark. Make it specific when there are several."
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "default": "'Previous'",
+          "description": "Text and accessible name of the previous button."
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "default": "'Next'",
+          "description": "Text and accessible name of the next button."
+        },
+        {
+          "name": "pageLabel",
+          "type": "string",
+          "default": "'Page {n}'",
+          "description": "Accessible name of a page button."
+        },
+        {
+          "name": "pageSizeLabel",
+          "type": "string",
+          "default": "'Rows per page'",
+          "description": "Label of the page-size select."
+        },
+        {
+          "name": "positionLabel",
+          "type": "string",
+          "default": "'Page {page} of {count}'",
+          "description": "Compact text."
+        },
+        {
+          "name": "summaryLabel",
+          "type": "string",
+          "default": "'{first}–{last} of {total}'",
+          "description": "Summary text."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "pages",
+      "use": "Default. Tables and result lists where people jump to a page.",
+      "tokens": {
+        "current": "color.background.primary.subtle + color.foreground.primary.emphasis"
+      }
+    },
+    {
+      "name": "compact",
+      "use": "Narrow spaces: cards, side panels, phones.",
+      "tokens": {
+        "text": "color.foreground.neutral.default"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "name": "sm",
+      "height": "size.control.sm (32px)",
+      "text": "text.label.sm",
+      "icon": "icon-size.md",
+      "use": "Under tables and in cards."
+    },
+    {
+      "name": "md",
+      "height": "size.control.md (40px)",
+      "text": "text.label.md",
+      "icon": "icon-size.md",
+      "use": "Default: page-level lists."
+    }
+  ],
+  "states": [
+    {
+      "name": "rest",
+      "description": "Transparent buttons with neutral text."
+    },
+    {
+      "name": "hover",
+      "description": "color.background.neutral.ghost-hover."
+    },
+    {
+      "name": "focus-visible",
+      "description": "Focus ring (focus.ring.*), 1px spacer and 3px ring."
+    },
+    {
+      "name": "active",
+      "description": "color.background.neutral.ghost-active while pressed."
+    },
+    {
+      "name": "current",
+      "description": "aria-current=\"page\": primary.subtle fill, primary.emphasis text, primary.subtle border."
+    },
+    {
+      "name": "disabled",
+      "description": "Previous on page 1 and Next on the last page: aria-disabled, neutral.disabled text. Still focusable so focus isn't dropped."
+    }
+  ],
+  "guidelines": {
+    "when": [
+      "Lists and tables with more than one page of results.",
+      "When people need to return to a known position (page 7).",
+      "When the total is known and stable."
+    ],
+    "whenNot": [
+      "Feeds and activity streams: use load more or infinite scroll.",
+      "Fewer than two pages: hide it.",
+      "Steps of a process: use a stepper or progress."
+    ],
+    "do": [
+      "Put it directly below the list it controls.",
+      "Name the landmark after the list: Tickets pages.",
+      "Keep the page in the URL for page-level lists, so back and share work."
+    ],
+    "dont": [
+      "Move focus to the top of the list on every page change; the summary is announced instead.",
+      "Show more than seven page slots.",
+      "Hide previous/next at the ends; they are aria-disabled so the layout stays put."
+    ]
+  },
+  "content": [
+    "Previous and Next, not arrows alone, unless space is tight (then showLabels=false).",
+    "Summary: 21–40 of 312, with thousands separators from the locale.",
+    "Rows per page, not Page size."
+  ],
+  "accessibility": {
+    "role": "nav landmark named by aria-label, containing a list. The current page button has aria-current='page'. Page buttons are named 'Page 7'.",
+    "keyboard": [
+      {
+        "keys": "Tab / Shift+Tab",
+        "action": "Move between previous, page buttons, next and the page-size select."
+      },
+      {
+        "keys": "Enter / Space",
+        "action": "Go to that page."
+      }
+    ],
+    "notes": [
+      "Previous/Next use aria-disabled at the ends, so pressing Next on the last page doesn't drop focus to the body.",
+      "Ellipses are aria-hidden; the page numbers around them carry the meaning.",
+      "The summary is a polite live region, so the new range is announced after a click while focus stays on the button.",
+      "The current page's text on primary.subtle passes AA in both modes."
+    ]
+  },
+  "examples": [
+    {
+      "id": "pagination-basic",
+      "title": "With summary and page size",
+      "description": "312 items, 10 per page, summary and a Rows per page select.",
+      "file": "preview/examples/pagination/basic.ts"
+    },
+    {
+      "id": "pagination-compact",
+      "title": "Compact and small",
+      "description": "Page 3 of 12 for narrow spaces, icon-only steps, and the small size.",
+      "file": "preview/examples/pagination/compact.ts"
+    }
+  ],
+  "aiHints": [
+    "<hlm-pagination aria-label=\"Tickets pages\" [(page)]=\"page\" [total]=\"total\" [(pageSize)]=\"size\" />.",
+    "Load data in (pageChange); for routed lists, update the query string there.",
+    "showSummary needs total.",
+    "variant=\"compact\" below about 480px wide.",
+    "Hide the component when pageCount is 1 or less."
+  ],
+  "tokens": [
+    "border-width.sm",
+    "color.background.neutral.ghost-active",
+    "color.background.neutral.ghost-hover",
+    "color.background.primary.subtle",
+    "color.border.primary.emphasis",
+    "color.border.primary.subtle",
+    "color.foreground.neutral.default",
+    "color.foreground.neutral.disabled",
+    "color.foreground.neutral.subtle",
+    "color.foreground.primary.emphasis",
+    "focus.ring.offset",
+    "focus.ring.spacer-color",
+    "focus.ring.spacer-width",
+    "focus.ring.width",
+    "icon-size.md",
+    "motion.duration.100",
+    "motion.easing.standard",
+    "radius.md",
+    "size.control.md",
+    "size.control.sm",
+    "space.inline.lg",
+    "space.inline.sm",
+    "space.inline.xs",
+    "space.inset.sm",
+    "text.body.md",
+    "text.label.md",
+    "text.label.sm"
+  ],
+  "framework": "Angular 22 (standalone)",
+  "selector": "hlm-pagination"
+}

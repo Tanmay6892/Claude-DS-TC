@@ -1,0 +1,30 @@
+/* Tooltip. Semantic tokens only. The element is brn-tooltip-panel, rendered in a CDK overlay pane.
+ * data-side is the side the overlay actually used after collision handling. */
+.ds-tooltip {
+  display: block;
+  box-sizing: border-box;
+  max-width: var(--size-tooltip-max-width);
+  padding: var(--space-inset-xs) var(--space-inset-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background-neutral-inverse);
+  box-shadow: var(--shadow-elevation-sm);
+  color: var(--color-foreground-neutral-on-emphasis);
+  font: var(--text-body-sm);
+  letter-spacing: var(--text-body-sm-letter-spacing);
+  overflow-wrap: break-word;
+  pointer-events: auto;
+  animation: ds-tooltip-in var(--motion-duration-150) var(--motion-easing-enter);
+}
+.ds-tooltip[data-side="top"] { --_from-y: var(--space-inset-xs); }
+.ds-tooltip[data-side="bottom"] { --_from-y: calc(var(--space-inset-xs) * -1); }
+.ds-tooltip[data-side="left"] { --_from-x: var(--space-inset-xs); }
+.ds-tooltip[data-side="right"] { --_from-x: calc(var(--space-inset-xs) * -1); }
+@keyframes ds-tooltip-in {
+  from { opacity: var(--opacity-100); transform: translate(var(--_from-x, 0), var(--_from-y, 0)); }
+}
+/* Tooltips sit above menus and popovers that share the overlay container. */
+.brn-tooltip-pane { z-index: var(--z-index-tooltip); }
+
+@media (forced-colors: active) {
+  .ds-tooltip { border: var(--border-width-sm) solid CanvasText; }
+}

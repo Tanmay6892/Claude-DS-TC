@@ -1,0 +1,30 @@
+/* Skeleton. Semantic tokens only. Shapes use neutral.muted and pulse between full and reduced opacity.
+ * Under prefers-reduced-motion the pulse stops (the loop duration token is also 0ms there). */
+.ds-skeleton {
+  --_fill: var(--color-background-neutral-muted);
+  display: block;
+  box-sizing: border-box;
+  animation: ds-skeleton-pulse var(--motion-duration-1500) var(--motion-easing-standard) infinite;
+}
+.ds-skeleton--rect { width: 100%; min-height: var(--size-control-md); border-radius: var(--radius-md); background-color: var(--_fill); }
+.ds-skeleton--circle { --_size: var(--size-avatar-md); width: var(--_size); height: var(--_size); flex: none; border-radius: var(--radius-full); background-color: var(--_fill); }
+.ds-skeleton--xs { --_size: var(--size-avatar-xs); }
+.ds-skeleton--sm { --_size: var(--size-avatar-sm); }
+.ds-skeleton--lg { --_size: var(--size-avatar-lg); }
+.ds-skeleton--xl { --_size: var(--size-avatar-xl); }
+
+/* Text: each line is the height of a body-md line box, with the bar at roughly cap height. */
+.ds-skeleton--text { display: grid; gap: var(--space-stack-sm); width: 100%; }
+.ds-skeleton__line { display: block; height: var(--space-inset-md); border-radius: var(--radius-sm); background-color: var(--_fill); }
+.ds-skeleton__line:last-child:not(:first-child) { width: 60%; }
+
+@keyframes ds-skeleton-pulse {
+  50% { opacity: var(--opacity-800); }
+}
+.ds-skeleton--static { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton { animation: none; }
+}
+@media (forced-colors: active) {
+  .ds-skeleton--rect, .ds-skeleton--circle, .ds-skeleton__line { border: var(--border-width-sm) solid GrayText; }
+}
