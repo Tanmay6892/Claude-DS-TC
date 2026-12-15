@@ -13,6 +13,7 @@
     "tokens:validate": "node scripts/validate.mjs",
     "tokens:build": "node scripts/build.mjs",
     "components:build": "npm --prefix components run build",
-    "preview:build": "node preview/build-preview.mjs"
+    "preview:build": "node preview/build-preview.mjs",
+    "build:all": "node scripts/build.mjs && npm --prefix components run build && node preview/build-preview.mjs"
   }
 }

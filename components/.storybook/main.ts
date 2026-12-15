@@ -7,6 +7,12 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-themes', 'storybook-addon-pseudo-states'],
   framework: { name: '@storybook/angular', options: {} },
   docs: { defaultName: 'Docs' },
+  // Sidebar order (Storybook 11 reads story sorting from main.ts, not from preview parameters).
+  storySorts: [
+    {
+      order: ['Introduction', 'Foundations', ['Color', 'Typography', 'Space and size', 'Shape and elevation', 'Motion and layers'], 'Components', ['Actions', 'Forms', 'Feedback', 'Navigation', 'Data display']],
+    },
+  ],
   core: { disableTelemetry: true },
 };
 export default config;

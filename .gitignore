@@ -24,3 +24,4 @@ Thumbs.db
 
 # Storybook static build (npm run build-storybook)
 storybook-static/
+components/stories/generated/

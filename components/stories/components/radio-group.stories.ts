@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { FormsModule } from '@angular/forms';
 import { HlmFieldImports } from '@ds/helm/field';
 import { HlmRadioGroupImports } from '@ds/helm/radio-group';
@@ -9,25 +10,27 @@ import spec from '../../metadata/radio-group.json';
 import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
-type Args = { label: string; orientation: string; disabled: boolean; disableLast: boolean; invalid: boolean; required: boolean };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  label: string; orientation: string; disabled: boolean; disableLast: boolean; invalid: boolean; required: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Radio group',
   decorators: [moduleMetadata({ imports: [FormsModule, HlmFieldImports, HlmRadioGroupImports] })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: {
+  argTypes: { onChange: { table: { category: 'Events' }, description: 'Output (change). Logged in the Actions panel.' },
     label: { control: 'text' },
     ...argTypesFor(m, 'hlm-radio-group', ['orientation', 'disabled']),
     disableLast: { control: 'boolean', description: 'Disables only the last option (hlm-radio disabled).' },
     invalid: { control: 'boolean', description: 'Set on the parent hlm-field.' }, required: { control: 'boolean', description: 'Set on the parent hlm-field.' },
   },
-  args: { label: 'Priority', orientation: 'vertical', disabled: false, disableLast: false, invalid: false, required: false },
+  args: { onChange: fn(), label: 'Priority', orientation: 'vertical', disabled: false, disableLast: false, invalid: false, required: false },
   render: (args) => ({
     props: args,
     template: `
       <hlm-field [invalid]="invalid" [required]="required">
         <label hlmLabel>{{ label }}</label>
-        <hlm-radio-group [orientation]="orientation" [disabled]="disabled">
+        <hlm-radio-group [orientation]="orientation" [disabled]="disabled" (change)="onChange($any($event.target).value)">
           <hlm-radio value="low">Low</hlm-radio>
           <hlm-radio value="normal">Normal</hlm-radio>
           <hlm-radio value="high">High</hlm-radio>

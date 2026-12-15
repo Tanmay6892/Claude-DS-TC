@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { HlmAlertImports } from '@ds/helm/alert';
 import { HlmButtonImports } from '@ds/helm/button';
 import { AlertVariantsExample } from '../../preview/examples/alert/variants';
@@ -9,24 +10,26 @@ import spec from '../../metadata/alert.json';
 import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
 
 const m = spec as ComponentMeta;
-type Args = { title: string; description: string; variant: string; role: string; showIcon: boolean; dismissible: boolean; dismissLabel: string; withActions: boolean };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  title: string; description: string; variant: string; role: string; showIcon: boolean; dismissible: boolean; dismissLabel: string; withActions: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Feedback/Alert',
   decorators: [moduleMetadata({ imports: [HlmAlertImports, HlmButtonImports] }), (story) => ({ ...story(), template: `<div style="width: min(640px, 90vw)">${story().template}</div>` })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: {
+  argTypes: { onDismissed: { table: { category: 'Events' }, description: 'Output (dismissed). Logged in the Actions panel.' },
     title: { control: 'text', description: 'Content of [hlmAlertTitle].' },
     description: { control: 'text', description: 'Content of [hlmAlertDescription].' },
     ...argTypesFor(m, 'hlm-alert', ['variant', 'role', 'dismissible', 'dismissLabel']),
     showIcon: { control: 'boolean', description: 'Off sets [icon]="false". On uses the variant icon.' },
     withActions: { control: 'boolean', description: 'Adds a [hlmAlertActions] row with two buttons.' },
   },
-  args: { title: 'Your trial ends in 3 days', description: 'Add a payment method to keep your tickets, macros and settings.', variant: 'info', role: 'none', showIcon: true, dismissible: false, dismissLabel: 'Dismiss', withActions: false },
+  args: { onDismissed: fn(), title: 'Your trial ends in 3 days', description: 'Add a payment method to keep your tickets, macros and settings.', variant: 'info', role: 'none', showIcon: true, dismissible: false, dismissLabel: 'Dismiss', withActions: false },
   render: (args) => ({
     props: args,
     template: `
-      <hlm-alert [variant]="variant" [role]="role" [icon]="showIcon ? undefined : false" [dismissible]="dismissible" [dismissLabel]="dismissLabel">
+      <hlm-alert [variant]="variant" [role]="role" [icon]="showIcon ? undefined : false" [dismissible]="dismissible" [dismissLabel]="dismissLabel" (dismissed)="onDismissed()">
         <h3 hlmAlertTitle>{{ title }}</h3>
         <p hlmAlertDescription>{{ description }}</p>
         @if (withActions) {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
-import { userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { HlmButtonImports } from '@ds/helm/button';
 import { HlmDropdownMenuImports } from '@ds/helm/dropdown-menu';
 import { HlmIcon } from '@ds/helm/icon';
@@ -14,32 +14,34 @@ import spec from '../../metadata/dropdown-menu.json';
 import { argTypesFor, componentDocs, exampleStory, PSEUDO_FROM_DATA_STATE, type ComponentMeta } from '../_helpers';
 
 const m = spec as ComponentMeta;
-type Args = { side: string; align: string; destructiveItem: boolean; disabledItem: boolean; inset: boolean };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  side: string; align: string; destructiveItem: boolean; disabledItem: boolean; inset: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Actions/Dropdown Menu',
   decorators: [moduleMetadata({ imports: [HlmButtonImports, HlmDropdownMenuImports, HlmIcon] })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: {
+  argTypes: { onOpened: { table: { category: 'Events' }, description: 'Output (hlmDropdownMenuOpened). Logged in the Actions panel.' }, onClosed: { table: { category: 'Events' }, description: 'Output (hlmDropdownMenuClosed). Logged in the Actions panel.' }, onTriggered: { table: { category: 'Events' }, description: 'Output (triggered). Logged in the Actions panel.' },
     ...argTypesFor(m, '[hlmDropdownMenuTrigger]', ['side', 'align']),
     destructiveItem: { control: 'boolean', description: 'Shows a variant="destructive" item.' },
     disabledItem: { control: 'boolean', description: 'Disables the Billing item.' },
     inset: { control: 'boolean', description: 'inset on items and the label (aligns text with items that have indicators).' },
   },
-  args: { side: 'bottom', align: 'start', destructiveItem: true, disabledItem: true, inset: false },
+  args: { onOpened: fn(), onClosed: fn(), onTriggered: fn(), side: 'bottom', align: 'start', destructiveItem: true, disabledItem: true, inset: false },
   render: (args) => ({
     props: args,
     template: `
-      <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu" [side]="side" [align]="align">My account <hlm-icon name="chevron-down" /></button>
+      <button hlmBtn variant="secondary" [hlmDropdownMenuTrigger]="menu" [side]="side" [align]="align" (hlmDropdownMenuOpened)="onOpened()" (hlmDropdownMenuClosed)="onClosed()">My account <hlm-icon name="chevron-down" /></button>
       <ng-template #menu>
         <hlm-dropdown-menu>
           <hlm-dropdown-menu-label [inset]="inset">Signed in as Asha</hlm-dropdown-menu-label>
-          <button hlmDropdownMenuItem [inset]="inset">Profile <hlm-dropdown-menu-shortcut>⇧⌘P</hlm-dropdown-menu-shortcut></button>
-          <button hlmDropdownMenuItem [inset]="inset">Settings</button>
+          <button hlmDropdownMenuItem [inset]="inset" (triggered)="onTriggered('Profile')">Profile <hlm-dropdown-menu-shortcut>⇧⌘P</hlm-dropdown-menu-shortcut></button>
+          <button hlmDropdownMenuItem [inset]="inset" (triggered)="onTriggered('Settings')">Settings</button>
           <button hlmDropdownMenuItem [inset]="inset" [disabled]="disabledItem">Billing (admins only)</button>
           <hlm-dropdown-menu-separator />
-          @if (destructiveItem) { <button hlmDropdownMenuItem [inset]="inset" variant="destructive">Delete account</button> }
-          <button hlmDropdownMenuItem [inset]="inset">Sign out</button>
+          @if (destructiveItem) { <button hlmDropdownMenuItem [inset]="inset" variant="destructive" (triggered)="onTriggered('Delete account')">Delete account</button> }
+          <button hlmDropdownMenuItem [inset]="inset" (triggered)="onTriggered('Sign out')">Sign out</button>
         </hlm-dropdown-menu>
       </ng-template>`,
   }),
@@ -47,7 +49,15 @@ const meta: Meta<Args> = {
 export default meta;
 type Story = StoryObj<Args>;
 
-const openOnLoad: Story['play'] = async ({ canvasElement }) => { await userEvent.click(within(canvasElement).getAllByRole('button')[0]); };
+const openOnLoad: Story['play'] = async ({ canvasElement, args, step }) => {
+  await step('Open the menu from its trigger', async () => { await userEvent.click(within(canvasElement).getAllByRole('button')[0]); });
+  await step('Menu is shown with its items and opened fired', async () => {
+    const menu = await within(document.body).findByRole('menu');
+    await expect(menu).toBeVisible();
+    await expect(within(menu).getAllByRole('menuitem').length).toBeGreaterThan(3);
+    await expect(args['onOpened']).toHaveBeenCalled();
+  });
+};
 
 export const Playground: Story = {};
 export const DefaultItems: Story = { args: { destructiveItem: false, disabledItem: false } };

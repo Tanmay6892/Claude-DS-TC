@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { HlmFieldImports } from '@ds/helm/field';
 import { HlmCheckboxImports } from '@ds/helm/checkbox';
 import { CheckboxBasicExample } from '../../preview/examples/checkbox/basic';
@@ -8,25 +9,27 @@ import spec from '../../metadata/checkbox.json';
 import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
-type Args = { label: string; hint: string; checked: boolean; indeterminate: boolean; disabled: boolean; invalid: boolean; required: boolean };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  label: string; hint: string; checked: boolean; indeterminate: boolean; disabled: boolean; invalid: boolean; required: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Checkbox',
   decorators: [moduleMetadata({ imports: [HlmFieldImports, HlmCheckboxImports] })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: {
+  argTypes: { onChange: { table: { category: 'Events' }, description: 'Output (change). Logged in the Actions panel.' },
     label: { control: 'text' }, hint: { control: 'text' },
     checked: { control: 'boolean', description: 'Native checked state.' },
     ...argTypesFor(m, 'input[type=checkbox][hlmCheckbox]', ['indeterminate']),
     disabled: { control: 'boolean' },
     invalid: { control: 'boolean', description: 'Set on the parent hlm-field.' }, required: { control: 'boolean', description: 'Set on the parent hlm-field.' },
   },
-  args: { label: 'Notify requester when the ticket is solved', hint: '', checked: false, indeterminate: false, disabled: false, invalid: false, required: false },
+  args: { onChange: fn(), label: 'Notify requester when the ticket is solved', hint: '', checked: false, indeterminate: false, disabled: false, invalid: false, required: false },
   render: (args) => ({
     props: args,
     template: `
       <hlm-field orientation="horizontal" [invalid]="invalid" [required]="required">
-        <input type="checkbox" hlmCheckbox [checked]="checked" [indeterminate]="indeterminate" [disabled]="disabled" />
+        <input type="checkbox" hlmCheckbox [checked]="checked" [indeterminate]="indeterminate" [disabled]="disabled" (change)="onChange($any($event.target).checked)" />
         <label hlmLabel>{{ label }}</label>
         @if (hint) { <hlm-hint>{{ hint }}</hlm-hint> }
         @if (invalid) { <hlm-error>Accept the terms to continue.</hlm-error> }

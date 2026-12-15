@@ -8,7 +8,10 @@
     "build:preview": "ng build preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint:tokens": "node scripts/lint-tokens.mjs",
+    "storybook:sync": "node scripts/storybook-sync.mjs",
+    "prestorybook": "node scripts/storybook-sync.mjs",
     "storybook": "ng run storybook:storybook",
+    "prebuild-storybook": "node scripts/storybook-sync.mjs",
     "build-storybook": "ng run storybook:build-storybook"
   },
   "dependencies": {

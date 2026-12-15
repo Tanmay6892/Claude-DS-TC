@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { componentWrapperDecorator, moduleMetadata } from '@storybook/angular';
-import { userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import { HlmButtonImports } from '@ds/helm/button';
 import { HlmDialogImports } from '@ds/helm/dialog';
 import { HlmFieldImports } from '@ds/helm/field';
@@ -16,7 +16,9 @@ import spec from '../../metadata/dialog.json';
 import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
 
 const m = spec as ComponentMeta;
-type Args = { title: string; description: string; role: string; size: string; showClose: boolean; closeOnBackdrop: boolean; closeOnEscape: boolean; autoFocus: string; restoreFocus: boolean };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  title: string; description: string; role: string; size: string; showClose: boolean; closeOnBackdrop: boolean; closeOnEscape: boolean; autoFocus: string; restoreFocus: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Feedback/Dialog',
@@ -25,17 +27,17 @@ const meta: Meta<Args> = {
     componentWrapperDecorator((story) => `${story}<hlm-toaster />`),
   ],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: {
+  argTypes: { onOpened: { table: { category: 'Events' }, description: 'Output (opened). Logged in the Actions panel.' }, onClosed: { table: { category: 'Events' }, description: 'Output (closed). Logged in the Actions panel.' },
     title: { control: 'text' }, description: { control: 'text' },
     ...argTypesFor(m, 'hlm-dialog', ['role', 'closeOnBackdrop', 'closeOnEscape', 'restoreFocus']),
     autoFocus: { control: 'select', options: ['first-tabbable', 'dialog', 'first-heading'], description: 'Where focus goes on open.' },
     ...argTypesFor(m, 'hlm-dialog-content', ['size', 'showClose']),
   },
-  args: { title: 'Edit profile', description: 'Changes are visible to your team right away.', role: 'dialog', size: 'md', showClose: true, closeOnBackdrop: true, closeOnEscape: true, autoFocus: 'first-tabbable', restoreFocus: true },
+  args: { onOpened: fn(), onClosed: fn(), title: 'Edit profile', description: 'Changes are visible to your team right away.', role: 'dialog', size: 'md', showClose: true, closeOnBackdrop: true, closeOnEscape: true, autoFocus: 'first-tabbable', restoreFocus: true },
   render: (args) => ({
     props: args,
     template: `
-      <hlm-dialog [role]="role" [closeOnBackdrop]="closeOnBackdrop" [closeOnEscape]="closeOnEscape" [autoFocus]="autoFocus" [restoreFocus]="restoreFocus">
+      <hlm-dialog [role]="role" [closeOnBackdrop]="closeOnBackdrop" [closeOnEscape]="closeOnEscape" [autoFocus]="autoFocus" [restoreFocus]="restoreFocus" (opened)="onOpened()" (closed)="onClosed($event)">
         <button hlmBtn [variant]="role === 'alertdialog' ? 'danger' : 'secondary'" brnDialogTrigger>Open dialog</button>
         <hlm-dialog-content *brnDialogContent [size]="size" [showClose]="showClose">
           <hlm-dialog-header>
@@ -58,7 +60,17 @@ const meta: Meta<Args> = {
 export default meta;
 type Story = StoryObj<Args>;
 
-const openOnLoad: Story['play'] = async ({ canvasElement }) => { await userEvent.click(within(canvasElement).getByRole('button', { name: /open dialog/i })); };
+const openOnLoad: Story['play'] = async ({ canvasElement, args, step }) => {
+  await step('Open the dialog from its trigger', async () => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /open dialog/i }));
+  });
+  await step('Dialog is shown, labelled by its title, and opened fired', async () => {
+    const dialog = await within(document.body).findByRole(args.role === 'alertdialog' ? 'alertdialog' : 'dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleName(args.title);
+    await expect(args['onOpened']).toHaveBeenCalled();
+  });
+};
 
 export const Playground: Story = {};
 export const Dialog: Story = { parameters: describe(m, 'variants', 'dialog') };

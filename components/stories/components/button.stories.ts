@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { HlmButtonImports } from '@ds/helm/button';
 import { HlmIcon } from '@ds/helm/icon';
 import { ButtonHierarchyExample } from '../../preview/examples/button/hierarchy';
@@ -9,17 +10,19 @@ import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory,
 
 const m = spec as ComponentMeta;
 
-type Args = { label: string; variant: string; size: string; iconOnly: boolean; loading: boolean; loadingLabel: string; disabled: boolean; fullWidth: boolean; type: string };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  label: string; variant: string; size: string; iconOnly: boolean; loading: boolean; loadingLabel: string; disabled: boolean; fullWidth: boolean; type: string };
 
 const meta: Meta<Args> = {
   title: 'Components/Actions/Button',
   decorators: [moduleMetadata({ imports: [HlmButtonImports, HlmIcon] })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: { label: { control: 'text', description: 'Button text (projected content).' }, ...argTypesFor(m, 'hlmBtn', ['variant', 'size', 'loading', 'loadingLabel', 'disabled', 'fullWidth', 'type']) },
-  args: { label: 'Save changes', variant: 'primary', size: 'md', loading: false, loadingLabel: 'Loading', disabled: false, fullWidth: false, type: 'button' },
+  argTypes: { onClick: { table: { category: 'Events' }, description: 'Output (click). Logged in the Actions panel.' }, label: { control: 'text', description: 'Button text (projected content).' }, ...argTypesFor(m, 'hlmBtn', ['variant', 'size', 'loading', 'loadingLabel', 'disabled', 'fullWidth', 'type']) },
+  args: { onClick: fn(), label: 'Save changes', variant: 'primary', size: 'md', loading: false, loadingLabel: 'Loading', disabled: false, fullWidth: false, type: 'button' },
   render: (args) => ({
     props: args,
-    template: `<button hlmBtn [variant]="variant" [size]="size" [loading]="loading" [loadingLabel]="loadingLabel" [disabled]="disabled" [fullWidth]="fullWidth" [type]="type">{{ label }}</button>`,
+    template: `<button hlmBtn [variant]="variant" [size]="size" [loading]="loading" [loadingLabel]="loadingLabel" [disabled]="disabled" [fullWidth]="fullWidth" [type]="type" (click)="onClick($event)">{{ label }}</button>`,
   }),
 };
 export default meta;
