@@ -11,6 +11,7 @@ A token-first design system with an Angular component library. Designers, develo
 - **Theme:** switch between Light and Dark with the paintbrush button in the toolbar. It sets `data-color-scheme` on the page, which is exactly what `dist/tokens.css` switches on, so what you see is what ships.
 - **Foundations** shows every token, generated from `dist/tokens.flat.json` (built from `tokens.json`). Swatches and samples use the live CSS variables, so they follow the theme.
 - **Components** has one page per component, grouped as in the README: Actions, Forms, Feedback, Navigation and Data display. The **Docs** page of each component carries the usage guidance (when to use, do and don't, content rules, keyboard and accessibility) from `components/metadata/*.json`.
+- **States:** interactive components have a **States** story that shows rest, hover, focus-visible, active (pressed) and disabled side by side, plus single **Hover**, **Focus-visible** and **Active** stories. These are forced with the pseudo-states addon, so they're visible on the Docs pages and in both themes without touching the component. The toolbar's pseudo-states button forces a state on any other story.
 - **Controls** (bottom panel) change a story's inputs live. The **Playground** story of each component exposes the most inputs.
 - **Accessibility** (bottom panel) runs axe on the current story and lists any violations.
 

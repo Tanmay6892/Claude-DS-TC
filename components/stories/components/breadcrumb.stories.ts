@@ -4,7 +4,7 @@ import { HlmBreadcrumbImports } from '@ds/helm/breadcrumb';
 import { BreadcrumbBasicExample } from '../../preview/examples/breadcrumb/basic';
 import { BreadcrumbCollapsedExample } from '../../preview/examples/breadcrumb/collapsed';
 import spec from '../../metadata/breadcrumb.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { items: { label: string; href?: string }[]; maxVisible: number; moreLabel: string; ariaLabel: string };
@@ -38,3 +38,6 @@ export const Collapsed: Story = { args: { items: ITEMS, maxVisible: 4 }, paramet
 
 export const Composed = exampleStory(m, 'breadcrumb-basic', BreadcrumbBasicExample, 'breadcrumb-basic-example');
 export const CollapsedExample = exampleStory(m, 'breadcrumb-collapsed', BreadcrumbCollapsedExample, 'breadcrumb-collapsed-example');
+
+export const Hover: Story = { args: { items: ITEMS.slice(-3) }, parameters: forceState('hover', describe(m, 'states', 'hover')?.['docs']?.description?.story) };
+export const FocusVisible: Story = { name: 'Focus-visible', args: { items: ITEMS.slice(-3) }, parameters: forceState('focus-visible', describe(m, 'states', 'focus-visible')?.['docs']?.description?.story) };

@@ -5,7 +5,7 @@ import { HlmIcon } from '@ds/helm/icon';
 import { ButtonHierarchyExample } from '../../preview/examples/button/hierarchy';
 import { ButtonAsLinkExample } from '../../preview/examples/button/as-link';
 import spec from '../../metadata/button.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 
@@ -57,3 +57,11 @@ export const FullWidth: Story = {
 
 export const Hierarchy = exampleStory(m, 'button-hierarchy', ButtonHierarchyExample, 'button-hierarchy-example');
 export const AsLink = exampleStory(m, 'button-as-link', ButtonAsLinkExample, 'button-as-link-example');
+
+const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'danger', 'link'];
+export const States = statesStory({
+  rows: VARIANTS.map((v) => ({ label: v, cell: (s) => `<button hlmBtn variant="${v}"${s === 'disabled' ? ' disabled' : ''}>Save</button>` })),
+});
+export const Hover: Story = { parameters: forceState('hover', describe(m, 'states', 'hover')?.['docs']?.description?.story) };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible', describe(m, 'states', 'focus-visible')?.['docs']?.description?.story) };
+export const Active: Story = { parameters: forceState('active', describe(m, 'states', 'active')?.['docs']?.description?.story) };

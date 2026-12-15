@@ -1,18 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
+import { FormsModule } from '@angular/forms';
 import { HlmFieldImports } from '@ds/helm/field';
 import { HlmRadioGroupImports } from '@ds/helm/radio-group';
 import { RadioGroupBasicExample } from '../../preview/examples/radio-group/basic';
 import { RadioGroupHorizontalExample } from '../../preview/examples/radio-group/horizontal';
 import spec from '../../metadata/radio-group.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { label: string; orientation: string; disabled: boolean; disableLast: boolean; invalid: boolean; required: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Radio group',
-  decorators: [moduleMetadata({ imports: [HlmFieldImports, HlmRadioGroupImports] })],
+  decorators: [moduleMetadata({ imports: [FormsModule, HlmFieldImports, HlmRadioGroupImports] })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
   argTypes: {
     label: { control: 'text' },
@@ -48,3 +49,12 @@ export const Invalid: Story = { args: { invalid: true, required: true }, paramet
 
 export const WithReactiveForms = exampleStory(m, 'radio-group-basic', RadioGroupBasicExample, 'radio-group-basic-example');
 export const HorizontalExample = exampleStory(m, 'radio-group-horizontal', RadioGroupHorizontalExample, 'radio-group-horizontal-example');
+
+export const States = statesStory({
+  rows: [
+    { label: 'Unchecked', cell: (s) => `<hlm-radio-group aria-label="Unchecked (${s})"${s === 'disabled' ? ' disabled' : ''}><hlm-radio value="a">Option</hlm-radio></hlm-radio-group>` },
+    { label: 'Checked', cell: (s) => `<hlm-radio-group aria-label="Checked (${s})" [ngModel]="'a'"${s === 'disabled' ? ' disabled' : ''}><hlm-radio value="a">Option</hlm-radio></hlm-radio-group>` },
+  ],
+});
+export const Hover: Story = { parameters: forceState('hover', describe(m, 'states', 'hover')?.['docs']?.description?.story) };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible', describe(m, 'states', 'focus-visible')?.['docs']?.description?.story) };

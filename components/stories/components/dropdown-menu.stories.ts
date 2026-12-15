@@ -11,7 +11,7 @@ import { DropdownMenuSubmenuExample } from '../../preview/examples/dropdown-menu
 import { DropdownMenuEventsExample } from '../../preview/examples/dropdown-menu/events';
 import { DropdownMenuPlacementExample } from '../../preview/examples/dropdown-menu/placement';
 import spec from '../../metadata/dropdown-menu.json';
-import { argTypesFor, componentDocs, exampleStory, type ComponentMeta } from '../_helpers';
+import { argTypesFor, componentDocs, exampleStory, PSEUDO_FROM_DATA_STATE, type ComponentMeta } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { side: string; align: string; destructiveItem: boolean; disabledItem: boolean; inset: boolean };
@@ -62,3 +62,26 @@ export const RadioItems = exampleStory(m, 'menu-radio', DropdownMenuRadioExample
 export const Submenu = exampleStory(m, 'menu-submenu', DropdownMenuSubmenuExample, 'dropdown-menu-submenu-example');
 export const Events = exampleStory(m, 'menu-events', DropdownMenuEventsExample, 'dropdown-menu-events-example');
 export const Placement = exampleStory(m, 'menu-placement', DropdownMenuPlacementExample, 'dropdown-menu-placement-example');
+
+/** Item states on a menu rendered inline (no trigger), so every state is visible at once. */
+export const ItemStates: Story = {
+  name: 'Item states',
+  parameters: {
+    layout: 'padded',
+    controls: { disable: true },
+    pseudo: PSEUDO_FROM_DATA_STATE,
+    docs: { description: { story: 'Menu items highlight on :focus (the CDK moves focus on hover and with the arrow keys), darken while pressed, and an open submenu keeps its trigger highlighted. Forced here with the pseudo-states addon.' } },
+  },
+  render: () => ({
+    template: `
+      <hlm-dropdown-menu aria-label="Item states" style="width: 260px">
+        <button hlmDropdownMenuItem>Rest</button>
+        <button hlmDropdownMenuItem data-state="focus">Highlighted (focus / hover)</button>
+        <button hlmDropdownMenuItem data-state="focus active">Pressed</button>
+        <button hlmDropdownMenuItem disabled>Disabled</button>
+        <hlm-dropdown-menu-separator />
+        <button hlmDropdownMenuItem variant="destructive">Destructive</button>
+        <button hlmDropdownMenuItem variant="destructive" data-state="focus">Destructive, highlighted</button>
+      </hlm-dropdown-menu>`,
+  }),
+};

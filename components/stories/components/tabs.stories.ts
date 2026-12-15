@@ -5,7 +5,7 @@ import { TabsBasicExample } from '../../preview/examples/tabs/basic';
 import { TabsContainedExample } from '../../preview/examples/tabs/contained';
 import { TabsVerticalExample } from '../../preview/examples/tabs/vertical';
 import spec from '../../metadata/tabs.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { variant: string; orientation: string; activation: string; disableLast: boolean };
@@ -49,3 +49,14 @@ export const DisabledTab: Story = { args: { disableLast: true }, parameters: des
 export const Basic = exampleStory(m, 'tabs-basic', TabsBasicExample, 'tabs-basic-example', { parameters: { layout: 'padded' } });
 export const ContainedExample = exampleStory(m, 'tabs-contained', TabsContainedExample, 'tabs-contained-example', { parameters: { layout: 'padded' } });
 export const VerticalExample = exampleStory(m, 'tabs-vertical', TabsVerticalExample, 'tabs-vertical-example', { parameters: { layout: 'padded' } });
+
+export const States = statesStory({
+  states: ['rest', 'hover', 'focus-visible', 'disabled'],
+  rows: ['line', 'contained'].map((v) => ({
+    label: v,
+    cell: (s) => `<hlm-tabs variant="${v}" value="a"><hlm-tabs-list aria-label="${v} ${s}"><button hlmTabsTrigger="a">Selected</button><button hlmTabsTrigger="b"${s === 'disabled' ? ' disabled' : ''}>Other</button></hlm-tabs-list><div hlmTabsContent="a" style="display: none"></div><div hlmTabsContent="b" style="display: none"></div></hlm-tabs>`,
+  })),
+  description: 'Hover, focus-visible and disabled are applied to both triggers in each cell; the first is the selected tab.',
+});
+export const Hover: Story = { parameters: forceState('hover', describe(m, 'states', 'hover')?.['docs']?.description?.story) };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible', describe(m, 'states', 'focus-visible')?.['docs']?.description?.story) };

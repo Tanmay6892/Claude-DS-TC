@@ -7,7 +7,7 @@ import { InputSizesExample } from '../../preview/examples/input/sizes';
 import { InputStatesExample } from '../../preview/examples/input/states';
 import { InputNgModelExample } from '../../preview/examples/input/ngmodel';
 import spec from '../../metadata/input.json';
-import { argTypesFor, componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, argTypesFor, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { label: string; placeholder: string; value: string; type: string; size: string; disabled: boolean; readonly: boolean; invalid: boolean; required: boolean };
@@ -49,3 +49,14 @@ export const Types = exampleStory(m, 'input-types', InputTypesExample, 'input-ty
 export const Sizes = exampleStory(m, 'input-sizes', InputSizesExample, 'input-sizes-example');
 export const AllStates = exampleStory(m, 'input-states', InputStatesExample, 'input-states-example', { parameters: { layout: 'padded' } });
 export const WithNgModel = exampleStory(m, 'input-ngmodel', InputNgModelExample, 'input-ngmodel-example');
+
+export const States = statesStory({
+  states: ['rest', 'hover', 'focus-visible', 'disabled'],
+  minColumn: '180px',
+  rows: [
+    { label: 'Default', cell: (s) => `<input hlmInput aria-label="Subject (${s})" placeholder="Placeholder"${s === 'disabled' ? ' disabled' : ''} />` },
+    { label: 'Invalid', cell: (s) => `<hlm-field invalid><input hlmInput aria-label="Email (${s})" value="asha@"${s === 'disabled' ? ' disabled' : ''} /></hlm-field>` },
+  ],
+});
+export const Hover: Story = { parameters: forceState('hover') };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible') };

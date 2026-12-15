@@ -4,7 +4,7 @@ import { HlmFieldImports } from '@ds/helm/field';
 import { HlmSwitchImports } from '@ds/helm/switch';
 import { SwitchBasicExample } from '../../preview/examples/switch/basic';
 import spec from '../../metadata/switch.json';
-import { componentDocs, describe, exampleStory, type ComponentMeta } from '../_helpers';
+import { type ComponentMeta, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
 type Args = { label: string; hint: string; checked: boolean; disabled: boolean; invalid: boolean };
@@ -42,3 +42,12 @@ export const DisabledOn: Story = { args: { disabled: true, checked: true, label:
 export const Invalid: Story = { args: { invalid: true }, parameters: describe(m, 'states', 'invalid') };
 
 export const Basic = exampleStory(m, 'switch-basic', SwitchBasicExample, 'switch-basic-example');
+
+export const States = statesStory({
+  rows: [
+    { label: 'Off', cell: (s) => `<input type="checkbox" hlmSwitch aria-label="Off (${s})"${s === 'disabled' ? ' disabled' : ''} />` },
+    { label: 'On', cell: (s) => `<input type="checkbox" hlmSwitch checked aria-label="On (${s})"${s === 'disabled' ? ' disabled' : ''} />` },
+  ],
+});
+export const Hover: Story = { parameters: forceState('hover', describe(m, 'states', 'hover')?.['docs']?.description?.story) };
+export const FocusVisible: Story = { name: 'Focus-visible', parameters: forceState('focus-visible', describe(m, 'states', 'focus-visible')?.['docs']?.description?.story) };
