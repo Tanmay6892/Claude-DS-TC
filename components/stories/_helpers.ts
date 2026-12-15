@@ -21,7 +21,9 @@ export interface ComponentMeta {
   states?: { name: string; description: string }[];
 }
 
-const list = (items: string[] = []) => items.map((x) => `- ${x}`).join('\n');
+/** Markdown-safe text: wraps raw HTML tags such as <button> in backticks so they show instead of vanishing. */
+export const md = (text: string) => text.replace(/`[^`]*`|<\/?[a-zA-Z][^<>]*>/g, (t) => (t.startsWith('`') ? t : '`' + t + '`'));
+const list = (items: string[] = []) => items.map((x) => `- ${md(x)}`).join('\n');
 const section = (title: string, body: string) => (body.trim() ? `### ${title}\n\n${body}\n\n` : '');
 
 /** Markdown for the autodocs page: summary, import, usage guidance and accessibility. */
@@ -29,17 +31,17 @@ export function componentDocs(m: ComponentMeta): string {
   const g = m.guidelines ?? {};
   const a = m.accessibility ?? {};
   const keys = a.keyboard?.length
-    ? `| Keys | Action |\n|---|---|\n${a.keyboard.map((k) => `| ${k.keys} | ${k.action.replace(/\|/g, '\\|')} |`).join('\n')}`
+    ? `| Keys | Action |\n|---|---|\n${a.keyboard.map((k) => `| ${md(k.keys)} | ${md(k.action).replace(/\|/g, '\\|')} |`).join('\n')}`
     : '';
   return [
-    `${m.summary}\n\n**Status:** ${m.status} · **Version:** ${m.version} · **Selector:** \`${m.selector}\`\n`,
+    `${md(m.summary)}\n\n**Status:** ${m.status} · **Version:** ${m.version} · **Selector:** \`${m.selector}\`\n`,
     '```ts\n' + m.import + '\n```\n',
     section('When to use', list(g.when)),
     section('When not to use', list(g.whenNot)),
     section('Do', list(g.do)),
     section("Don't", list(g.dont)),
     section('Content', list(m.content)),
-    section('Accessibility', [a.role ? `**Role:** ${a.role}` : '', keys, list(a.notes)].filter(Boolean).join('\n\n')),
+    section('Accessibility', [a.role ? `**Role:** ${md(a.role)}` : '', keys, list(a.notes)].filter(Boolean).join('\n\n')),
     `Full reference: \`components/docs/${m.slug}.md\` · machine-readable spec: \`components/metadata/${m.slug}.json\`.`,
   ].join('\n');
 }
@@ -60,7 +62,7 @@ export function argTypesFor(m: ComponentMeta, partName: string, only?: string[])
       : /^string/.test(p.type) ? { type: 'text' as const }
       : false;
     out[p.name] = {
-      description: p.description,
+      description: md(p.description),
       control,
       ...(control && control.type === 'select' ? { options: literals } : {}),
       table: { type: { summary: p.type }, defaultValue: p.default ? { summary: p.default } : undefined, category: part.name },
@@ -79,7 +81,7 @@ export function exampleStory(m: ComponentMeta, id: string, component: Type<unkno
     ...extra,
     parameters: {
       controls: { disable: true },
-      docs: { description: { story: `${ex.description}\n\nSource: \`components/${ex.file}\`` } },
+      docs: { description: { story: `${md(ex.description)}\n\nSource: \`components/${ex.file}\`` } },
       ...extra.parameters,
     },
   };
@@ -89,7 +91,7 @@ export function exampleStory(m: ComponentMeta, id: string, component: Type<unkno
 export function describe(m: ComponentMeta, kind: 'variants' | 'states', name: string): StoryObj['parameters'] {
   const item = (m[kind] ?? []).find((v) => v.name === name) as { use?: string; description?: string } | undefined;
   const text = item?.use ?? item?.description;
-  return text ? { docs: { description: { story: text } } } : {};
+  return text ? { docs: { description: { story: md(text) } } } : {};
 }
 
 // ---------- Interaction states ----------

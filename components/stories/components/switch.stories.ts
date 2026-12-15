@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
+import { fn } from 'storybook/test';
 import { HlmFieldImports } from '@ds/helm/field';
 import { HlmSwitchImports } from '@ds/helm/switch';
 import { SwitchBasicExample } from '../../preview/examples/switch/basic';
@@ -7,24 +8,26 @@ import spec from '../../metadata/switch.json';
 import { type ComponentMeta, componentDocs, describe, exampleStory, forceState, statesStory } from '../_helpers';
 
 const m = spec as ComponentMeta;
-type Args = { label: string; hint: string; checked: boolean; disabled: boolean; invalid: boolean };
+type Args = {
+  [action: `on${string}`]: (...a: any[]) => void;
+  label: string; hint: string; checked: boolean; disabled: boolean; invalid: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Forms/Switch',
   decorators: [moduleMetadata({ imports: [HlmFieldImports, HlmSwitchImports] })],
   parameters: { docs: { description: { component: componentDocs(m) } } },
-  argTypes: {
+  argTypes: { onChange: { table: { category: 'Events' }, description: 'Output (change). Logged in the Actions panel.' },
     label: { control: 'text' }, hint: { control: 'text' },
     checked: { control: 'boolean', description: 'On or off (native checked).' },
     disabled: { control: 'boolean' },
     invalid: { control: 'boolean', description: 'Set on the parent hlm-field.' },
   },
-  args: { label: 'Desktop notifications', hint: '', checked: false, disabled: false, invalid: false },
+  args: { onChange: fn(), label: 'Desktop notifications', hint: '', checked: false, disabled: false, invalid: false },
   render: (args) => ({
     props: args,
     template: `
       <hlm-field orientation="horizontal" [invalid]="invalid">
-        <input type="checkbox" hlmSwitch [checked]="checked" [disabled]="disabled" />
+        <input type="checkbox" hlmSwitch [checked]="checked" [disabled]="disabled" (change)="onChange($any($event.target).checked)" />
         <label hlmLabel>{{ label }}</label>
         @if (hint) { <hlm-hint>{{ hint }}</hlm-hint> }
         @if (invalid) { <hlm-error>Turn this on to receive escalations.</hlm-error> }

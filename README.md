@@ -106,6 +106,30 @@ To look at it, serve that folder with any static server, for example `npx http-s
 
 **If something goes wrong:** `Unsupported engine` or Angular complaining about Node means your Node is too old (step 1). `Port 6006 is in use` means Storybook is already running in another terminal. If an install breaks halfway, delete `components/node_modules` and run `npm install` again.
 
+## How to add a component
+
+Storybook, the docs and the published site pick a new component up by themselves once its files are in place. Here is the whole path, using a made-up `avatar` component:
+
+1. **Code.** Add `components/src/helm/avatar/` with the component, an `index.ts` that exports `HlmAvatarImports`, and `avatar.css` that uses semantic tokens only. Add a brain folder in `components/src/brain/avatar/` only if it needs behaviour (keyboard, focus, ARIA).
+2. **Spec.** Add `components/metadata/avatar.json`. Copy `badge.json` and edit it: name, category (Actions, Forms, Feedback, Navigation or Data display), summary, guidelines, accessibility, and `layers.styles` pointing at `avatar.css`.
+3. **Examples.** Add one or more live examples in `components/preview/examples/avatar/` and list them under `examples` in the metadata file.
+4. **Build.** From the repo root run `npm run build:all`. This regenerates the component docs, `COMPONENTS.md`, `components.css` and the preview site.
+5. **Look at it.** `npm run storybook`. The component appears under its category with a Docs page (your usage guidance) and one story per example. That page is generated in `components/stories/generated/` because there is no hand-written stories file yet. Its CSS is loaded automatically.
+6. **Optional, recommended:** write `components/stories/components/avatar.stories.ts` (copy `badge.stories.ts`) to add a Playground with controls, one story per variant and a States story. The generated page is then replaced by yours.
+7. **Ship it.** Open a pull request. CI checks that the generated files are up to date, that every component folder has metadata, and that Storybook builds. When the PR is merged into `main`, GitHub Pages republishes Storybook in a couple of minutes.
+
+What's automatic and what isn't:
+
+| Step | Automatic? |
+|---|---|
+| Storybook finds a new stories file | Yes (`components/stories/**/*.stories.ts`) |
+| A component without a stories file still gets a Docs page and example stories | Yes, generated before every Storybook start and build |
+| The component's CSS loads in Storybook | Yes, from `layers.styles` in its metadata |
+| Foundations pages show new or changed tokens | Yes, after `npm run build:all` (they read `dist/tokens.flat.json`) |
+| Component docs, `COMPONENTS.md`, preview site | After `npm run build:all`; CI fails if you forget |
+| Playground, controls, variant and state stories | No: write `stories/components/<name>.stories.ts` |
+| Published Storybook | Yes, on every merge into `main` |
+
 ## Running the builds
 
 You need **Node 22** (see `.nvmrc`) for the component builds. The token scripts run on any Node 18+.
