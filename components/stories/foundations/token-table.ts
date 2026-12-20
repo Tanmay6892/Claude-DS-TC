@@ -29,19 +29,23 @@ export type Preview = 'color' | 'text' | 'font-size' | 'space' | 'size' | 'radiu
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host { display: block; color: var(--color-foreground-neutral-default); font: var(--text-body-md); }
-    h3 { font: var(--text-heading-md); margin: var(--space-stack-lg) 0 var(--space-stack-sm); }
-    table { width: 100%; border-collapse: collapse; }
-    th { text-align: start; font: var(--text-label-sm); color: var(--color-foreground-neutral-subtle); padding: var(--space-stack-xs) var(--space-inline-sm); border-bottom: var(--border-width-sm) solid var(--color-border-neutral-default); }
-    td { vertical-align: top; padding: var(--space-stack-sm) var(--space-inline-sm); border-bottom: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
-    code { font: var(--text-code-sm); }
-    .name { font: var(--text-label-md); }
-    .muted { color: var(--color-foreground-neutral-subtle); font: var(--text-body-sm); }
+    :host + :host h3 { margin-top: var(--space-stack-2xl); }
+    h3 { font: var(--text-heading-lg); margin: 0 0 var(--space-stack-md); }
+    h3 code { font: var(--text-code-md); color: var(--color-foreground-neutral-subtle); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; border: var(--border-width-sm) solid var(--color-border-neutral-subtle); border-radius: var(--radius-lg); overflow: hidden; }
+    th { text-align: start; font: var(--text-label-sm); color: var(--color-foreground-neutral-subtle); background: var(--color-background-surface-subtle); padding: var(--space-stack-sm) var(--space-inline-lg); border-bottom: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+    td { vertical-align: top; padding: var(--space-stack-md) var(--space-inline-lg); border-bottom: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: var(--color-background-neutral-ghost-hover); }
+    code { font: var(--text-code-sm); color: var(--color-foreground-neutral-subtle); }
+    .name { font: var(--text-label-md); margin-bottom: var(--space-stack-xs); }
+    .muted { color: var(--color-foreground-neutral-subtle); font: var(--text-body-sm); margin-top: var(--space-stack-xs); }
     .prev { width: 120px; }
-    .swatch { width: 56px; height: 32px; border-radius: var(--radius-md); border: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
-    .bar { height: 12px; background: var(--color-background-primary-emphasis); border-radius: var(--radius-sm); }
-    .box { width: 48px; height: 48px; background: var(--color-background-surface-raised); border: var(--border-width-sm) solid var(--color-border-neutral-default); }
-    .shadow { width: 64px; height: 40px; background: var(--color-background-surface-raised); border-radius: var(--radius-md); }
-    .motion { width: 16px; height: 16px; border-radius: 50%; background: var(--color-background-primary-emphasis); }
+    .swatch { width: 64px; height: 40px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-neutral-subtle); }
+    .bar { height: 8px; background: var(--color-background-primary-emphasis); border-radius: var(--radius-full); }
+    .box { width: 48px; height: 48px; background: var(--color-background-surface-subtle); border: var(--border-width-sm) solid var(--color-border-neutral-default); }
+    .shadow { width: 64px; height: 40px; background: var(--color-background-surface-raised); border-radius: var(--radius-lg); }
+    .motion { width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--color-background-primary-emphasis); }
   `,
   template: `
     @if (heading()) { <h3>{{ heading() }}</h3> }
@@ -90,7 +94,7 @@ export class TokenTable {
   styles: `
     :host { display: grid; gap: var(--space-stack-sm); color: var(--color-foreground-neutral-default); font: var(--text-body-sm); }
     .row { display: grid; grid-template-columns: 80px repeat(12, 1fr); gap: var(--space-inline-xs); align-items: center; }
-    .chip { height: 40px; border-radius: var(--radius-md); }
+    .chip { height: 40px; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-neutral-subtle); }
     .hue { font: var(--text-label-sm); }
     .step { font: var(--text-caption-md); color: var(--color-foreground-neutral-subtle); text-align: center; }
   `,

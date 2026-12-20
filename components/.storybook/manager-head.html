@@ -1,2 +1,56 @@
 <!-- Browser tab icon: the design system mark. Relative path so it works under /Claude-DS-TC/ on GitHub Pages. -->
 <link rel="icon" type="image/svg+xml" href="./ds-favicon.svg" />
+<!-- The design system's tokens, so the Storybook UI below uses the same CSS variables as the components.
+     The UI itself stays on the light theme; the toolbar's theme switch changes the stories and docs only. -->
+<link rel="stylesheet" href="./ds-tokens/tokens.css" />
+<script>document.documentElement.setAttribute('data-color-scheme', 'light');</script>
+<style>
+  /* Modern, minimal Storybook chrome. Base colours and fonts come from .storybook/theme.ts (also tokens);
+     these rules refine what the theme object can't reach. Storybook's own class names are not a public
+     API, so every rule here is cosmetic: if one stops matching after an upgrade, the UI still works. */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  /* Sidebar: neutral surface, hairline edge, quiet monochrome tree. */
+  .sidebar-container { background: var(--color-background-surface-subtle); border-right: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+  .sidebar-header { padding-block: var(--space-stack-xs); }
+
+  #storybook-explorer-tree .sidebar-item,
+  #storybook-explorer-tree .sidebar-subheading { border-radius: var(--radius-md); }
+  #storybook-explorer-tree .sidebar-item { font: var(--text-body-md); color: var(--color-foreground-neutral-default); }
+  #storybook-explorer-tree .sidebar-item:hover { background: var(--color-background-neutral-ghost-hover); }
+  #storybook-explorer-tree .sidebar-item svg { color: var(--color-foreground-neutral-subtle) !important; }
+
+  /* Top-level groups (Foundations, Components) read as small section labels, not tree rows. */
+  #storybook-explorer-tree .sidebar-subheading, #storybook-explorer-tree .sidebar-subheading span,
+  [data-testid="sticky-overlay"] button, [data-testid="sticky-overlay"] button span {
+    font: var(--text-label-sm); letter-spacing: var(--font-letter-spacing-wide); text-transform: uppercase;
+    color: var(--color-foreground-neutral-subtle);
+  }
+  #storybook-explorer-tree .sidebar-subheading:hover { background: transparent; color: var(--color-foreground-neutral-default); }
+  [data-testid="sticky-overlay"] button { background: var(--color-background-surface-subtle); }
+
+  /* Selected item: a tinted pill instead of a solid blue bar (Storybook paints it on ::before). */
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] {
+    color: var(--color-foreground-primary-emphasis) !important; font-weight: var(--font-weight-semibold) !important;
+  }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"]::before { background: var(--color-background-primary-subtle) !important; border-radius: var(--radius-md); }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] svg { color: var(--color-foreground-primary-default) !important; }
+  #storybook-explorer-tree .sidebar-item:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--border-width-md) var(--color-border-primary-emphasis); }
+  #storybook-explorer-tree [data-indent-line] { border-color: var(--color-border-neutral-subtle); }
+
+  /* Search: a plain field on the surface, with the system's focus ring. */
+  .search-field input { background: var(--color-background-surface-default); border-radius: var(--radius-lg); font: var(--text-body-md); color: var(--color-foreground-neutral-default); }
+  .search-field input::placeholder { color: var(--color-foreground-neutral-subtle); }
+  .search-field:focus-within input { box-shadow: var(--focus-ring-shadow); }
+
+  /* Toolbar and addon panel tabs: hairlines and a thin primary underline for the active tab. */
+  .sb-bar { box-shadow: inset 0 calc(-1 * var(--border-width-sm)) 0 var(--color-border-neutral-subtle) !important; }
+  .tablist .tabbutton { font: var(--text-label-md); color: var(--color-foreground-neutral-subtle); }
+  .tablist .tabbutton:hover { color: var(--color-foreground-neutral-default); }
+  .tablist .tabbutton-active { color: var(--color-foreground-primary-default); }
+
+  /* Controls table in the addon panel (the docs page copy is styled in preview-head.html). */
+  .docblock-argstable { font: var(--text-body-md); }
+  .docblock-argstable thead th { font: var(--text-label-sm); color: var(--color-foreground-neutral-subtle); }
+  .docblock-argstable code { font: var(--text-code-sm); background: var(--color-background-neutral-muted); border: 0; border-radius: var(--radius-md); }
+</style>
