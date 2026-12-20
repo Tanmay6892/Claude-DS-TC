@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/angular';
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import { registerIcons } from '@ds/helm/icon';
 import { ALL_ICONS } from '@ds/helm/icon/catalog.generated';
+import { dsTheme } from './theme';
 
 // Stories and docs examples refer to icons by name (<hlm-icon name="trash" />), which needs them registered.
 // The gallery shows every curated icon, so register them all here. Apps register only what they use.
@@ -42,7 +43,9 @@ const preview: Preview = {
     // backgrounds addon is off: switch light/dark with the theme toolbar instead.
     backgrounds: { disable: true },
     a11y: { test: 'todo' },
-    docs: { source: { transform: (code: string, ctx: { args?: Record<string, unknown> }) => withArgValues(code, ctx.args) } },
+    // Docs blocks start from the token theme; preview-head.html then binds colours to the CSS variables so
+    // docs pages follow the Light/Dark toolbar switch.
+    docs: { theme: dsTheme('light'), source: { transform: (code: string, ctx: { args?: Record<string, unknown> }) => withArgValues(code, ctx.args) } },
   },
   decorators: [
     // Sets data-color-scheme="light" | "dark" on <html>, which is what dist/tokens.css switches on.

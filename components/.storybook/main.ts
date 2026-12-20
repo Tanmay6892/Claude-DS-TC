@@ -14,7 +14,8 @@ const config: StorybookConfig = {
     },
   ],
   core: { disableTelemetry: true },
-  // Logo and favicon, served from the site root.
-  staticDirs: ['./public'],
+  // Logo and favicon, served from the site root. dist/tokens.css is served too, so the manager UI
+  // (manager-head.html) can style the sidebar and toolbar with the same CSS variables as the components.
+  staticDirs: ['./public', { from: '../../dist', to: '/ds-tokens' }],
 };
 export default config;

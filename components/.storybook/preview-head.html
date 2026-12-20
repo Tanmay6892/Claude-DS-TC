@@ -1,6 +1,95 @@
 <style>
-  /* Paint the story canvas and the story blocks on docs pages with the theme's surface tokens, so the
-     dark theme is shown on a dark surface. The docs page text itself stays on Storybook's light theme. */
+  /* Story canvas and docs pages, styled with the design system's tokens. Every value is a token CSS variable
+     from dist/tokens.css, so the whole page (not only the stories) follows the theme toolbar: switch to
+     Dark and the docs text, tables and code blocks switch with it. Base fonts and layout come from the
+     docs theme in .storybook/theme.ts. Storybook class names are not a public API: these rules are
+     cosmetic and fail soft after an upgrade. */
+
+  /* ---------- Canvas ---------- */
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   body.sb-show-main, .docs-story { background: var(--color-background-surface-default); color: var(--color-foreground-neutral-default); }
   body.sb-show-main { font: var(--text-body-md); }
+  body.sb-show-main.sb-main-padded { padding: var(--space-inset-xl); }
+
+  /* ---------- Docs page ---------- */
+  .sbdocs-wrapper { background: var(--color-background-surface-default) !important; padding: var(--space-stack-2xl) var(--space-inset-xl); }
+  .sbdocs-content { max-width: var(--size-page-max-width); color: var(--color-foreground-neutral-default); }
+
+  /* Typography: one clear title, sentence-sized section headings, calm body copy. */
+  .sbdocs-content :is(h1, h2, h3, h4, p, li, td, th, strong):not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) { color: var(--color-foreground-neutral-default) !important; }
+  .sbdocs-content h1.sbdocs-title { color: var(--color-foreground-neutral-default); font: var(--text-display-lg); letter-spacing: var(--font-letter-spacing-tight); margin: 0 0 var(--space-stack-sm); }
+  .sbdocs-content h2:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) {
+    font: var(--text-heading-xl); letter-spacing: var(--font-letter-spacing-tight); border: 0;
+    margin: var(--space-stack-2xl) 0 var(--space-stack-md); padding: 0;
+  }
+  .sbdocs-content h3:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) {
+    font: var(--text-heading-lg); margin: var(--space-stack-xl) 0 var(--space-stack-sm); padding: 0; border: 0;
+  }
+  .sbdocs-content h4:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) { font: var(--text-heading-md); margin: var(--space-stack-lg) 0 var(--space-stack-xs); }
+  .sbdocs-content :is(p, li):not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) { font: var(--text-body-md); }
+  .sbdocs-content ul:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) { padding-inline-start: var(--space-inline-xl); }
+  .sbdocs-content li:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) { margin-block: var(--space-stack-xs); }
+  .sbdocs-content li::marker { color: var(--color-foreground-neutral-disabled); }
+  .sbdocs-content a:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *) { color: var(--color-foreground-primary-default); text-decoration: none; }
+  .sbdocs-content a:not(.docs-story *):not(.sb-unstyled, .sb-unstyled *):hover { color: var(--color-foreground-primary-default-hover); text-decoration: underline; }
+  .sbdocs-content hr { border: 0; border-top: var(--border-width-sm) solid var(--color-border-neutral-subtle); }
+
+  /* Inline code: a quiet chip, no border. */
+  .sbdocs-content :not(pre) > code:not(.docs-story *) {
+    font: var(--text-code-md); background: var(--color-background-neutral-muted); color: var(--color-foreground-neutral-default);
+    border: 0; border-radius: var(--radius-md); padding: 0 var(--space-inline-xs);
+  }
+
+  /* Markdown tables (keyboard tables, Introduction): hairline rows, no zebra, no cell borders. */
+  .sbdocs-content table:not(.docblock-argstable):not(.docs-story *) { border-collapse: collapse; width: 100%; }
+  .sbdocs-content table:not(.docblock-argstable):not(.docs-story *) :is(th, td) {
+    border: 0; border-bottom: var(--border-width-sm) solid var(--color-border-neutral-subtle);
+    background: transparent; padding: var(--space-stack-sm) var(--space-inline-md); text-align: start;
+  }
+  .sbdocs-content table:not(.docblock-argstable):not(.docs-story *) th { font: var(--text-label-sm); color: var(--color-foreground-neutral-subtle); }
+  .sbdocs-content table:not(.docblock-argstable):not(.docs-story *) tr { background: transparent; border: 0; }
+
+  /* Story previews: a flat card with a hairline border instead of a drop shadow. */
+  .sbdocs-preview {
+    border: var(--border-width-sm) solid var(--color-border-neutral-subtle) !important; border-radius: var(--radius-lg) !important;
+    box-shadow: none !important; background: var(--color-background-surface-default); overflow: hidden;
+  }
+  .sbdocs-preview > div:first-child:not(.docs-story) { background: var(--color-background-surface-subtle); box-shadow: inset 0 calc(-1 * var(--border-width-sm)) 0 var(--color-border-neutral-subtle); }
+  .sbdocs-preview button:not(.docs-story *) { color: var(--color-foreground-neutral-subtle); }
+  .docs-story > div:first-child { padding: var(--space-inset-xl); }
+  /* Foundations: token tables and galleries sit straight on the page (see stories/foundations/page.ts). */
+  .sbdocs-preview.ds-canvas-bare { border: 0 !important; border-radius: 0 !important; background: transparent; overflow: visible; margin-block: var(--space-stack-lg); }
+  .sbdocs-preview.ds-canvas-bare .docs-story > div:first-child { padding: 0; }
+  .docblock-code-toggle { font: var(--text-label-sm) !important; color: var(--color-foreground-neutral-subtle) !important; background: var(--color-background-surface-default) !important; border-radius: var(--radius-md) 0 0 0 !important; }
+
+  /* Code blocks: recessed surface, hairline border, token syntax colours. */
+  .docblock-source {
+    background: var(--color-background-surface-recessed) !important; border: var(--border-width-sm) solid var(--color-border-neutral-subtle) !important;
+    border-radius: var(--radius-lg) !important; box-shadow: none !important; margin-block: var(--space-stack-md);
+  }
+  .sbdocs-preview .docblock-source { border: 0 !important; border-top: var(--border-width-sm) solid var(--color-border-neutral-subtle) !important; border-radius: 0 !important; margin: 0; }
+  .docblock-source > div, .docblock-source pre, .docblock-source code { border: 0 !important; box-shadow: none !important; margin: 0 !important; }
+  .docblock-source pre, .docblock-source code { font: var(--text-code-md) !important; color: var(--color-foreground-neutral-default); background: transparent !important; }
+  .docblock-source button { font: var(--text-label-sm); color: var(--color-foreground-neutral-subtle); background: var(--color-background-surface-default); border-radius: var(--radius-md) 0 0 0; box-shadow: none; }
+  .prismjs .token:is(.comment, .prolog, .doctype, .cdata) { color: var(--color-foreground-neutral-subtle) !important; font-style: normal; }
+  .prismjs .token:is(.keyword, .tag, .selector, .imports, .module) { color: var(--color-foreground-primary-default) !important; }
+  .prismjs .token:is(.string, .attr-value, .char) { color: var(--color-foreground-success-default) !important; }
+  .prismjs .token:is(.attr-name, .property, .function, .class-name, .maybe-class-name) { color: var(--color-foreground-primary-emphasis) !important; }
+  .prismjs .token:is(.punctuation, .operator, .attr-equals) { color: var(--color-foreground-neutral-subtle) !important; }
+
+  /* Args / controls table: hairline rows, quiet uppercase headers, surfaces from tokens. */
+  .docblock-argstable { font: var(--text-body-md); color: var(--color-foreground-neutral-default); }
+  .docblock-argstable :is(th, td) { color: var(--color-foreground-neutral-default) !important; }
+  .docblock-argstable thead th { font: var(--text-label-sm) !important; color: var(--color-foreground-neutral-subtle) !important; text-transform: none; }
+  .docblock-argstable tbody { box-shadow: none !important; border-radius: var(--radius-lg); outline: var(--border-width-sm) solid var(--color-border-neutral-subtle); outline-offset: calc(-1 * var(--border-width-sm)); }
+  .docblock-argstable tbody tr { background: var(--color-background-surface-default) !important; }
+  .docblock-argstable tbody tr:not(:first-child) { border-top: var(--border-width-sm) solid var(--color-border-neutral-subtle) !important; }
+  .docblock-argstable tbody td { background: transparent !important; border: 0 !important; }
+  .docblock-argstable tbody tr[title] td, .docblock-argstable tbody tr:has(> td[colspan]) td { background: var(--color-background-surface-subtle) !important; color: var(--color-foreground-neutral-subtle) !important; }
+  .docblock-argstable code { font: var(--text-code-sm); background: var(--color-background-neutral-muted) !important; color: var(--color-foreground-neutral-default) !important; border: 0 !important; border-radius: var(--radius-md); }
+  .docblock-argstable :is(input, textarea, select) {
+    background: var(--color-background-surface-default) !important; color: var(--color-foreground-neutral-default) !important;
+    box-shadow: inset 0 0 0 var(--border-width-sm) var(--color-border-neutral-default) !important; border-radius: var(--radius-md) !important;
+  }
+  .docblock-argstable :is(input, textarea, select):focus { box-shadow: var(--focus-ring-shadow) !important; }
 </style>
